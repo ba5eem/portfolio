@@ -217,6 +217,62 @@
    "verification": "loaded and inspected 2026-12-07"
   },
   {
+   "id": "atomic-object",
+   "url": "https://atomicobject.com",
+   "status": 200,
+   "dcl_ms": 1991,
+   "load_ms": 3223,
+   "finalUrl": "https://atomicobject.com/",
+   "title": "Custom Software Development Firm | Atomic Object",
+   "desc": "Atomic Object is a custom software development firm. We're employee-owned and have been building/enhancing/modernizing software since 2001.",
+   "h1": "Custom Software\nDevelopment + Design",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "urw-din",
+    "Merriweather"
+   ],
+   "textColors": [
+    "#2d2d2d",
+    "#4c4845",
+    "#ffffff",
+    "#f5f5f5"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#000000",
+    "#f9f9f9",
+    "#2d2d2d"
+   ],
+   "maxFont": 84,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 8091,
+   "navLinks": [
+    "Skip to main content",
+    "Offerings",
+    "Platforms",
+    "Industries",
+    "AI Software Development",
+    "New Product Development",
+    "Product Enhancement",
+    "Product Modernization",
+    "Web App",
+    "Mobile App"
+   ],
+   "libs": [
+    "gsap",
+    "webflow"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 2695,
+   "requests": 148,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
    "id": "awwwards",
    "url": "https://www.awwwards.com/websites/portfolio/",
    "status": 502,
@@ -246,6 +302,66 @@
    "requests": 1,
    "mobileOverflow": false,
    "verification": "NOT VERIFIED: 502 to headless browser"
+  },
+  {
+   "id": "basecamp",
+   "url": "https://basecamp.com",
+   "status": 200,
+   "dcl_ms": 2834,
+   "load_ms": 3159,
+   "finalUrl": "https://basecamp.com/",
+   "title": "Basecamp",
+   "desc": "Trusted by millions, Basecamp puts everything you need to get work done in one place. It\u2019s the calm, organized way to manage projects, work with clients, and co",
+   "h1": "Manage any project, coordinate every team. Master your company with Basecamp.",
+   "bodyBg": "#010000",
+   "fonts": [
+    "Graphik",
+    "Monaspace"
+   ],
+   "textColors": [
+    "#0000e9",
+    "#010000",
+    "#0000fe",
+    "#000000"
+   ],
+   "bgColors": [
+    "#010000",
+    "#0000102",
+    "#0000eb",
+    "#0000100"
+   ],
+   "maxFont": 49.7882,
+   "canvas": 1,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 9535,
+   "navLinks": [
+    "Have an account? Sign in",
+    "Want an account? Sign up free",
+    "Pricing & trial",
+    "Features",
+    "Paths",
+    "Works with AI agents",
+    "Rock-solid reliability",
+    "people are using Basecamp right now",
+    "Have an account? Sign in",
+    "Want an account? Sign up free"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 3518,
+   "requests": 121,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "baseem-dev",
+   "url": "https://baseem.dev",
+   "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://baseem.dev/",
+   "batch": "round-2",
+   "verification": "NOT VERIFIED: domain registered (Google Cloud DNS) but no A record \u2014 no site served"
   },
   {
    "id": "basement",
@@ -347,6 +463,42 @@
    "kb": 2436,
    "requests": 73,
    "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "brian-lovin",
+   "url": "https://brianlovin.com",
+   "status": 200,
+   "dcl_ms": 750,
+   "load_ms": 1153,
+   "finalUrl": "https://brianlovin.com/",
+   "title": "Brian Lovin",
+   "desc": "Brian Lovin is a software designer living in New York, currently designing AI products at Notion.",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Inter"
+   ],
+   "textColors": [
+    "#000000",
+    "#220000"
+   ],
+   "bgColors": [],
+   "maxFont": 16,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 99,
+   "requests": 23,
+   "mobileOverflow": false,
+   "batch": "round-2",
    "verification": "loaded and inspected 2026-12-07"
   },
   {
@@ -663,6 +815,60 @@
    "verification": "NOT VERIFIED: 502 to headless browser"
   },
   {
+   "id": "cultured-code",
+   "url": "https://culturedcode.com",
+   "status": 200,
+   "dcl_ms": 1443,
+   "load_ms": 2283,
+   "finalUrl": "https://culturedcode.com/things/",
+   "title": "Things - To-Do List App for Mac & iOS",
+   "desc": "Things is the award-winning personal task manager that helps you plan your day, manage your projects, and make real progress toward your goals.",
+   "h1": "Things",
+   "bodyBg": "#f2f5f7",
+   "fonts": [
+    "ui-sans-serif"
+   ],
+   "textColors": [
+    "#303336",
+    "#44474b",
+    "#55606e"
+   ],
+   "bgColors": [
+    "#f2f5f7",
+    "#ffffff",
+    "#fbfcfe",
+    "#4f91fb"
+   ],
+   "maxFont": 36,
+   "canvas": 0,
+   "webgl": false,
+   "video": 1,
+   "scrollH": 8622,
+   "navLinks": [
+    "Things",
+    "Features",
+    "Support",
+    "Blog"
+   ],
+   "libs": [
+    "gsap"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 530,
+   "requests": 65,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "cyclebyte-dev",
+   "url": "https://cyclebyte.dev",
+   "error": "page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://cyclebyte.dev/",
+   "batch": "round-2",
+   "verification": "NOT VERIFIED: domain registered (Squarespace DNS) but no A record \u2014 no site served"
+  },
+  {
    "id": "dan-luu",
    "url": "https://danluu.com",
    "status": 200,
@@ -745,6 +951,104 @@
    "kb": 210,
    "requests": 15,
    "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "datasette",
+   "url": "https://datasette.io",
+   "status": 200,
+   "dcl_ms": 1002,
+   "load_ms": 1338,
+   "finalUrl": "https://datasette.io/",
+   "title": "Datasette: An open source multi-tool for exploring and publishing data",
+   "h1": "",
+   "bodyBg": null,
+   "fonts": [
+    "Helvetica",
+    "monospace",
+    "Arial"
+   ],
+   "textColors": [
+    "#000000",
+    "#ffffff",
+    "#0000ff",
+    "#111111"
+   ],
+   "bgColors": [
+    "#8484f4",
+    "#2422a3",
+    "#ffffff",
+    "#000000"
+   ],
+   "maxFont": 30.4,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 15364,
+   "navLinks": [
+    "Uses",
+    "Documentation",
+    "Tutorials",
+    "Examples",
+    "Plugins",
+    "Tools",
+    "News",
+    "Next \u2192",
+    "\u2190 Previous",
+    "Next \u2192"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 86,
+   "requests": 19,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "dhh",
+   "url": "https://dhh.dk",
+   "status": 200,
+   "dcl_ms": 236,
+   "load_ms": 837,
+   "finalUrl": "https://dhh.dk/",
+   "title": "David Heinemeier Hansson (DHH)",
+   "desc": "Creator of Ruby on Rails, creator of Omarchy, co-owner of 37signals, best-selling author, Le Mans class-winning racing driver, investor in Danish startups, Shop",
+   "h1": "DAVID HEINEMEIER HANSSON",
+   "bodyBg": "#fbfaf9",
+   "fonts": [
+    "-apple-system"
+   ],
+   "textColors": [
+    "#231c33",
+    "#0074e4",
+    "#231c33"
+   ],
+   "bgColors": [],
+   "maxFont": 30.4,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 5800,
+   "navLinks": [
+    "creator of Ruby on Rails",
+    "creator of Omarchy",
+    "co-owner of 37signals",
+    "best-selling author",
+    "Le Mans class-winning racing driver",
+    "investor in Danish startups",
+    "Shopify board member",
+    "frequent podcast guest",
+    "family man"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "",
+   "kb": 504,
+   "requests": 6,
+   "mobileOverflow": false,
+   "batch": "round-2",
    "verification": "loaded and inspected 2026-12-07"
   },
   {
@@ -867,6 +1171,61 @@
    "verification": "loaded and inspected 2026-12-07"
   },
   {
+   "id": "evil-martians",
+   "url": "https://evilmartians.com",
+   "status": 200,
+   "dcl_ms": 1348,
+   "load_ms": 2274,
+   "finalUrl": "https://evilmartians.com/",
+   "title": "Evil Martians \u2014 product development consultancy for developer tools",
+   "desc": "Evil Martians is a developer tools consultancy that helps startups build AI agents, AI-native products, scale infrastructure, and reach product-market fit",
+   "h1": "Evil Martians",
+   "bodyBg": "#18000f",
+   "fonts": [
+    "Martian Grotesk",
+    "Martian Mono"
+   ],
+   "textColors": [
+    "#000000",
+    "#00005d",
+    "#00001e",
+    "#000050"
+   ],
+   "bgColors": [
+    "#0000157",
+    "#0000155",
+    "#00001e",
+    "#0000151"
+   ],
+   "maxFont": 100,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 5737,
+   "navLinks": [
+    "Brand guidelines",
+    "Services",
+    "Clients",
+    "Products",
+    "Open Source",
+    "Blog",
+    "Events",
+    "Podcast",
+    "Team",
+    "Careers"
+   ],
+   "libs": [
+    "astro"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 838,
+   "requests": 77,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
    "id": "explorables",
    "url": "https://explorabl.es",
    "status": 200,
@@ -903,6 +1262,98 @@
    "kb": 459,
    "requests": 21,
    "mobileOverflow": true,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "fathom",
+   "url": "https://usefathom.com",
+   "status": 200,
+   "dcl_ms": 702,
+   "load_ms": 987,
+   "finalUrl": "https://usefathom.com/",
+   "title": "Fathom Analytics: Privacy-First Google Analytics Alternative",
+   "desc": "Simple, cookieless website analytics. See your top pages, referrers, AI traffic and conversions on one dashboard. A privacy-first Google Analytics alternative.",
+   "h1": "The simple, privacy-first alternative to Google\u00a0Analytics",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "-apple-system",
+    "jb"
+   ],
+   "textColors": [
+    "#4e5551",
+    "#242925",
+    "#353b37",
+    "#6a51ec"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#f4f6f5",
+    "#eceeed",
+    "#6a51ec"
+   ],
+   "maxFont": 52,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 8318,
+   "navLinks": [
+    "Pricing",
+    "Start free trial",
+    "Sign in"
+   ],
+   "libs": [
+    "astro"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 236,
+   "requests": 19,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "field-io",
+   "url": "https://www.field.io",
+   "status": 200,
+   "dcl_ms": 2053,
+   "load_ms": 3990,
+   "finalUrl": "https://field.io/",
+   "title": "FIELD.IO \u2013 Creative Intelligence for a Living World",
+   "desc": "FIELD.IO is a Global Creative, Design + Innovation Studio\n\nWe design to fuel imagination and move minds.\nFusing creativity + technology to craft tomorrow\u2019s bran",
+   "h1": "Creative Intelligence \nfor a Living World",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "DM Sans",
+    "DM Mono"
+   ],
+   "textColors": [
+    "#000000",
+    "#8f8f8f",
+    "#ffffff",
+    "#8c8c8c"
+   ],
+   "bgColors": [
+    "#f7f7f7",
+    "#202020",
+    "#ffffff",
+    "#000000"
+   ],
+   "maxFont": 72,
+   "canvas": 0,
+   "webgl": false,
+   "video": 18,
+   "scrollH": 4730,
+   "navLinks": [],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 45023,
+   "requests": 88,
+   "mobileOverflow": false,
+   "batch": "round-2",
    "verification": "loaded and inspected 2026-12-07"
   },
   {
@@ -959,6 +1410,60 @@
    "verification": "loaded and inspected 2026-12-07"
   },
   {
+   "id": "fossify",
+   "url": "https://www.fossify.org",
+   "status": 200,
+   "dcl_ms": 393,
+   "load_ms": 1058,
+   "finalUrl": "https://www.fossify.org/",
+   "title": "Fossify - open-source Android apps",
+   "desc": "Open-source Android apps for gallery, calendar, files, documents, messages, phone, notes, camera, music, and more.",
+   "h1": "Fossify",
+   "bodyBg": "#fbfcf8",
+   "fonts": [
+    "system-ui"
+   ],
+   "textColors": [
+    "#3f4d45",
+    "#102019",
+    "#c6d4ca",
+    "#5b685f"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#fbfcf8",
+    "#17231c",
+    "#102019"
+   ],
+   "maxFont": 71.2,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 2470,
+   "navLinks": [
+    "Fossify",
+    "Apps",
+    "Install",
+    "Help",
+    "Contribute",
+    "Fund",
+    "About",
+    "GitHub",
+    "Apps",
+    "Install"
+   ],
+   "libs": [
+    "astro"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 424,
+   "requests": 17,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
    "id": "fourteen-islands",
    "url": "https://14islands.com",
    "status": 200,
@@ -1010,6 +1515,87 @@
    "kb": 12931,
    "requests": 100,
    "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "frank-chimero",
+   "url": "https://frankchimero.com",
+   "status": 200,
+   "dcl_ms": 713,
+   "load_ms": 949,
+   "finalUrl": "https://frankchimero.com/",
+   "title": "Frank Chimero \u00b7 Frank Chimero",
+   "desc": "Personal site of designer Frank Chimero",
+   "h1": "Frank Chimero\nNew York-based designer",
+   "bodyBg": "#3d4340",
+   "fonts": [
+    "Courier"
+   ],
+   "textColors": [
+    "#717d78",
+    "#eeeeee"
+   ],
+   "bgColors": [],
+   "maxFont": 13,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [
+    "Frank Chimero\nNew York-based designer",
+    "Studio Frank \nMy design practice",
+    "The Shape of Design \nBook \u00b7 2012"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 2,
+   "requests": 2,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "ghostty",
+   "url": "https://ghostty.org",
+   "status": 200,
+   "dcl_ms": 598,
+   "load_ms": 847,
+   "finalUrl": "https://ghostty.org/",
+   "title": "Ghostty",
+   "desc": "Ghostty is a fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration.",
+   "h1": null,
+   "bodyBg": "#0f0f11",
+   "fonts": [
+    "pretendardStdVariable",
+    "JetBrains Mono"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#c3c3c4",
+    "#3551f3",
+    "#959597"
+   ],
+   "bgColors": [
+    "#0f0f11",
+    "#303030",
+    "#4c4c50"
+   ],
+   "maxFont": 16,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 308,
+   "requests": 30,
+   "mobileOverflow": false,
+   "batch": "round-2",
    "verification": "loaded and inspected 2026-12-07"
   },
   {
@@ -1108,6 +1694,41 @@
    "requests": 28,
    "mobileOverflow": false,
    "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "hashicorp",
+   "url": "https://www.hashicorp.com",
+   "status": 429,
+   "dcl_ms": 267,
+   "load_ms": 268,
+   "finalUrl": "https://www.hashicorp.com/",
+   "title": "Vercel Security Checkpoint",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "-apple-system",
+    "ui-monospace"
+   ],
+   "textColors": [
+    "#666666",
+    "#0070f3",
+    "#000000"
+   ],
+   "bgColors": [],
+   "maxFont": 19.2,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 189,
+   "requests": 7,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "NOT VERIFIED: 429 Vercel security checkpoint"
   },
   {
    "id": "hello-monday",
@@ -1215,6 +1836,106 @@
    "requests": 110,
    "mobileOverflow": false,
    "verification": "NOT VERIFIED: 200 but bot-block page (\"Access is temporarily restricted\")"
+  },
+  {
+   "id": "hey",
+   "url": "https://www.hey.com",
+   "status": 200,
+   "dcl_ms": 2934,
+   "load_ms": 3345,
+   "finalUrl": "https://www.hey.com/",
+   "title": "HEY \u2014 A delightfully fresh take on email + calendar, from 37signals",
+   "desc": "Gmail, Outlook, and Apple got complacent and took their eye off the ball. Then along came HEY.",
+   "h1": "We finally fixed your\nemail + calendar!",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Moniker",
+    "Really Sans Large"
+   ],
+   "textColors": [
+    "#231c33",
+    "#5522fa",
+    "#ffffff",
+    "#edeae6"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#f9f7f5",
+    "#ffffff",
+    "#5522fa"
+   ],
+   "maxFont": 83.2,
+   "canvas": 0,
+   "webgl": false,
+   "video": 1,
+   "scrollH": 10323,
+   "navLinks": [
+    "Features",
+    "AI Agents & CLI",
+    "Calendar",
+    "For domains",
+    "Pricing",
+    "FAQs",
+    "Sign in",
+    "Try HEY free",
+    "Features",
+    "AI Agents & CLI"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 24569,
+   "requests": 113,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "iconfactory",
+   "url": "https://iconfactory.com",
+   "status": 200,
+   "dcl_ms": 967,
+   "load_ms": 3387,
+   "finalUrl": "https://iconfactory.com/",
+   "title": "The Iconfactory: Award-Winning App Design and Development",
+   "desc": "For over 25 years, the Iconfactory has made software beautiful. We craft icons, apps, and user experiences for clients large and small.",
+   "h1": "Iconfactory",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "myriad-pro"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#000000",
+    "#dc1d09",
+    "#76726f"
+   ],
+   "bgColors": [
+    "#f8f6f3",
+    "#f5f5f5",
+    "#fd6b06",
+    "#f7f3f2"
+   ],
+   "maxFont": 56.32,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 4978,
+   "navLinks": [
+    "Iconfactory",
+    "Services",
+    "Apps",
+    "Blog",
+    "Contact"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 9926,
+   "requests": 85,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
   },
   {
    "id": "igloo",
@@ -1335,6 +2056,61 @@
    "kb": 157,
    "requests": 28,
    "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "instrument",
+   "url": "https://www.instrument.com",
+   "status": 200,
+   "dcl_ms": 789,
+   "load_ms": 4582,
+   "finalUrl": "https://www.instrument.com/",
+   "title": "Instrument | A technology-led brand, product, & marketing agency | Instrument",
+   "desc": "We are a design and technology company helping brands unlock their full potential.",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Instrument-Sans",
+    "Instrument-Serif"
+   ],
+   "textColors": [
+    "#070708",
+    "#ffffff",
+    "#808080",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#070708",
+    "#ffffff",
+    "#ffffff"
+   ],
+   "maxFont": 64,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 6727,
+   "navLinks": [
+    "Skip Navigation",
+    "WORK",
+    "SERVICES",
+    "Brand",
+    "Marketing",
+    "Product",
+    "ABOUT",
+    "SEE MORE",
+    "CAREERS",
+    "LATEST"
+   ],
+   "libs": [
+    "three",
+    "nuxt"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 13388,
+   "requests": 193,
+   "mobileOverflow": false,
+   "batch": "round-2",
    "verification": "loaded and inspected 2026-12-07"
   },
   {
@@ -1465,6 +2241,54 @@
    "verification": "loaded and inspected 2026-12-07"
   },
   {
+   "id": "kagi",
+   "url": "https://kagi.com",
+   "status": 200,
+   "dcl_ms": 1316,
+   "load_ms": 1412,
+   "finalUrl": "https://kagi.com/",
+   "title": "Kagi Search - Better search results. No ads.",
+   "desc": "Better search results. No ads. We pull from the leading search engines, then re-rank everything and filter out spam.",
+   "h1": "Kagi Search",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "system-ui",
+    "Arial",
+    "Lufga",
+    "Helvetica"
+   ],
+   "textColors": [
+    "#18181a",
+    "#cfcfd1",
+    "#454549",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#fafafb",
+    "#18181a",
+    "#f5f5f5"
+   ],
+   "maxFont": 46,
+   "canvas": 0,
+   "webgl": false,
+   "video": 5,
+   "scrollH": 9502,
+   "navLinks": [
+    "Blog",
+    "Sign up for free",
+    "Sign in"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 206,
+   "requests": 44,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
    "id": "land-book",
    "url": "https://land-book.com",
    "status": 200,
@@ -1551,6 +2375,58 @@
    "kb": 54,
    "requests": 54,
    "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "levels-io",
+   "url": "https://levels.io",
+   "status": 200,
+   "dcl_ms": 1541,
+   "load_ms": 1557,
+   "finalUrl": "https://levels.io/",
+   "title": "@levelsio's blog",
+   "desc": "Bootstrapping startups while traveling the world.",
+   "h1": "Hi. I\u2019m @levelsio and you\u2019ve found my blog!",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "-apple-system",
+    "Arial"
+   ],
+   "textColors": [
+    "#16a2f9",
+    "#15171a",
+    "#738a94",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#e5eaf0",
+    "#ffffff",
+    "#f6f8fa",
+    "#16a2f9"
+   ],
+   "maxFont": 22.4,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 80191,
+   "navLinks": [
+    "home",
+    "stats",
+    "projects",
+    "rss",
+    "api",
+    "llms",
+    "mcp",
+    "investments",
+    "contact"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 174,
+   "requests": 36,
+   "mobileOverflow": false,
+   "batch": "round-2",
    "verification": "loaded and inspected 2026-12-07"
   },
   {
@@ -1749,6 +2625,58 @@
    "verification": "loaded and inspected 2026-12-07"
   },
   {
+   "id": "mainmatter",
+   "url": "https://mainmatter.com",
+   "status": 200,
+   "dcl_ms": 1125,
+   "load_ms": 1534,
+   "finalUrl": "https://mainmatter.com/",
+   "title": "Mainmatter",
+   "desc": "We know the code, tools, and practices that go into successful development. We partner with our clients to solve their toughest tech challenges by sharing our s",
+   "h1": "Customize your preferences",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Core Sans A"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#000000",
+    "#02ceba",
+    "#6200ee"
+   ],
+   "bgColors": [
+    "#6200ee",
+    "#02ceba",
+    "#000000",
+    "#ffffff"
+   ],
+   "maxFont": 64,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 5233,
+   "navLinks": [
+    "Mainmatter",
+    "Rust consulting",
+    "C to Rust migrations",
+    "Rust training",
+    "Ship at AI speed",
+    "Case studies",
+    "Strategic advice",
+    "Training and workshops",
+    "Ember",
+    "Svelte"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 314,
+   "requests": 27,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
    "id": "maxime-heckel",
    "url": "https://blog.maximeheckel.com",
    "status": 200,
@@ -1827,6 +2755,53 @@
    "verification": "NOT VERIFIED: 429 Vercel security checkpoint"
   },
   {
+   "id": "metalab",
+   "url": "https://www.metalab.com",
+   "status": 200,
+   "dcl_ms": 778,
+   "load_ms": 2082,
+   "finalUrl": "https://www.metalab.com/",
+   "title": "Metalab | We make interfaces",
+   "desc": "Metalab helps some of the world's top companies \u2014 like Slack and Google \n \u2014 design, build, and ship amazing products and services.",
+   "h1": "",
+   "bodyBg": "#000000",
+   "fonts": [
+    "Basis Grotesque Pro",
+    "PP Eiko"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#000000",
+    "#313033",
+    "#605d62"
+   ],
+   "bgColors": [
+    "#000000",
+    "#ffffff",
+    "#edf1f5",
+    "#b9b9b9"
+   ],
+   "maxFont": 88,
+   "canvas": 0,
+   "webgl": false,
+   "video": 3,
+   "scrollH": 900,
+   "navLinks": [
+    "Get in Touch"
+   ],
+   "libs": [
+    "lenis",
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 9270,
+   "requests": 99,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
    "id": "mit-senseable",
    "url": "https://senseable.mit.edu",
    "status": 502,
@@ -1856,6 +2831,52 @@
    "requests": 1,
    "mobileOverflow": false,
    "verification": "NOT VERIFIED: 502"
+  },
+  {
+   "id": "mitchell-hashimoto",
+   "url": "https://mitchellh.com",
+   "status": 200,
+   "dcl_ms": 434,
+   "load_ms": 1080,
+   "finalUrl": "https://mitchellh.com/",
+   "title": "Mitchell Hashimoto",
+   "desc": "Mitchell Hashimoto's personal website.",
+   "h1": "Mitchell Hashimoto",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Inter",
+    "PT Serif",
+    "NimbusSansBold"
+   ],
+   "textColors": [
+    "#10010b",
+    "#1b000c",
+    "#16a34a",
+    "#410008"
+   ],
+   "bgColors": [
+    "#22c55e"
+   ],
+   "maxFont": 17,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [
+    "About",
+    "Writing",
+    "Misc"
+   ],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 104,
+   "requests": 23,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
   },
   {
    "id": "moma",
@@ -1889,6 +2910,63 @@
    "requests": 12,
    "mobileOverflow": false,
    "verification": "NOT VERIFIED: 403 bot challenge"
+  },
+  {
+   "id": "mullvad",
+   "url": "https://mullvad.net",
+   "status": 200,
+   "dcl_ms": 1650,
+   "load_ms": 2337,
+   "finalUrl": "https://mullvad.net/en",
+   "title": "Mullvad VPN - Privacy is for the people",
+   "desc": "Free the internet from mass surveillance and censorship. Fight for privacy with Mullvad VPN and Mullvad Browser.",
+   "h1": "Privacy is for the people",
+   "bodyBg": "#192e45",
+   "fonts": [
+    "Open Sans",
+    "Source Sans Pro",
+    "Martian Mono Variable",
+    "Arial"
+   ],
+   "textColors": [
+    "#4a4a4a",
+    "#ffffff",
+    "#2f2f2f",
+    "#dbdbdb"
+   ],
+   "bgColors": [
+    "#f3f3f4",
+    "#294d73",
+    "#192e45",
+    "#f5f5f5"
+   ],
+   "maxFont": 80,
+   "canvas": 0,
+   "webgl": false,
+   "video": 1,
+   "scrollH": 7770,
+   "navLinks": [
+    "VPN",
+    "Browser",
+    "Browser extension",
+    "Pricing",
+    "Why privacy matters",
+    "Downloads",
+    "Tech blog & news",
+    "Open source",
+    "Check for leaks",
+    "Servers"
+   ],
+   "libs": [
+    "three"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 1782,
+   "requests": 85,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
   },
   {
    "id": "nasa-eyes",
@@ -2107,6 +3185,59 @@
    "verification": "NOT VERIFIED: 429 Vercel security checkpoint"
   },
   {
+   "id": "obsidian",
+   "url": "https://obsidian.md",
+   "status": 200,
+   "dcl_ms": 568,
+   "load_ms": 736,
+   "finalUrl": "https://obsidian.md/",
+   "title": "Obsidian - Sharpen your thinking",
+   "desc": "The free and flexible app for your private thoughts.",
+   "h1": "Sharpen your thinking.",
+   "bodyBg": "#0f0f0f",
+   "fonts": [
+    "ui-sans-serif",
+    "ui-monospace"
+   ],
+   "textColors": [
+    "#bcbcbc",
+    "#eeeeee",
+    "#b3b3b3",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#1f1f1f",
+    "#171717",
+    "#1e1e1e",
+    "#262626"
+   ],
+   "maxFont": 60,
+   "canvas": 2,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 6740,
+   "navLinks": [
+    "Download",
+    "Pricing",
+    "Sync",
+    "Publish",
+    "Enterprise",
+    "English",
+    "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+    "\u09ac\u09be\u0982\u09b2\u09be",
+    "Deutsch",
+    "Espa\u00f1ol"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 503,
+   "requests": 12,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
    "id": "obys",
    "url": "https://obys.agency",
    "status": 200,
@@ -2143,6 +3274,60 @@
    "kb": 1545,
    "requests": 26,
    "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "organic-maps",
+   "url": "https://organicmaps.app",
+   "status": 200,
+   "dcl_ms": 871,
+   "load_ms": 1052,
+   "finalUrl": "https://organicmaps.app/",
+   "title": "Organic Maps: Offline Hike, Bike, Trails and Navigation",
+   "desc": "Free offline maps for hiking, cycling and travel, with GPS navigation, track recording, route planning and public transport routes. No ads or tracking.",
+   "h1": "Organic Maps: Offline Hike, Bike, Trails and Navigation",
+   "bodyBg": null,
+   "fonts": [
+    "-apple-system",
+    "Arial",
+    "monospace"
+   ],
+   "textColors": [
+    "#000000",
+    "#0000ee",
+    "#008000",
+    "#ff0000"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#ececec",
+    "#dddddd",
+    "#efefef"
+   ],
+   "maxFont": 32,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 5433,
+   "navLinks": [
+    "News",
+    "Donate",
+    "Contribute",
+    "Help",
+    "GitHub",
+    "Afrikaans",
+    "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+    "Catal\u00e0",
+    "\u010ce\u0161tina",
+    "Cymraeg"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 2556,
+   "requests": 24,
+   "mobileOverflow": false,
+   "batch": "round-2",
    "verification": "loaded and inspected 2026-12-07"
   },
   {
@@ -2238,6 +3423,50 @@
    "verification": "loaded and inspected 2026-12-07"
   },
   {
+   "id": "oxide-rfd",
+   "url": "https://rfd.shared.oxide.computer",
+   "status": 200,
+   "dcl_ms": 1232,
+   "load_ms": 1232,
+   "finalUrl": "https://rfd.shared.oxide.computer/",
+   "title": "RFD | Oxide",
+   "desc": "Browse and search Oxide Computer Company Requests for Discussion (RFDs).",
+   "h1": "Requests for Discussion",
+   "bodyBg": "#0000104",
+   "fonts": [
+    "SuisseIntl",
+    "GT America Mono"
+   ],
+   "textColors": [
+    "#0000104",
+    "#0000104",
+    "#0000a3",
+    "#0000104"
+   ],
+   "bgColors": [
+    "#0000104",
+    "#0000104",
+    "#0000124",
+    "#0000b7"
+   ],
+   "maxFont": 36,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 8391,
+   "navLinks": [
+    "SIGN IN"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 110,
+   "requests": 18,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
    "id": "paco",
    "url": "https://paco.me",
    "status": 200,
@@ -2330,6 +3559,56 @@
    "verification": "loaded and inspected 2026-12-07"
   },
   {
+   "id": "pentagram",
+   "url": "https://www.pentagram.com",
+   "status": 200,
+   "dcl_ms": 702,
+   "load_ms": 6972,
+   "finalUrl": "https://www.pentagram.com/",
+   "title": "Pentagram \u2014 The world\u2019s largest independent design consultancy",
+   "desc": "Pentagram is the world\u2019s largest independent design consultancy. The firm is owned and run by 24 partners, each of whom are leaders in their individual fields.",
+   "h1": "Pentagram",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Plain"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#767676",
+    "#ffffff",
+    "#1a1a1a"
+   ],
+   "bgColors": [
+    "#000000",
+    "#222222",
+    "#e3e4e5",
+    "#1a1a1a"
+   ],
+   "maxFont": 52,
+   "canvas": 0,
+   "webgl": false,
+   "video": 21,
+   "scrollH": 25544,
+   "navLinks": [
+    "Pentagram",
+    "Work",
+    "About",
+    "News",
+    "Contact",
+    "Archive"
+   ],
+   "libs": [
+    "gsap"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en-US",
+   "kb": 21726,
+   "requests": 320,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
    "id": "planetscale",
    "url": "https://planetscale.com",
    "status": 200,
@@ -2378,6 +3657,58 @@
    "kb": 157,
    "requests": 75,
    "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "plausible",
+   "url": "https://plausible.io",
+   "status": 200,
+   "dcl_ms": 784,
+   "load_ms": 852,
+   "finalUrl": "https://plausible.io/",
+   "title": "Plausible Analytics | Simple, privacy-friendly Google Analytics alternative",
+   "desc": "Plausible is a lightweight and open-source Google Analytics alternative. Your website data is 100% yours and the privacy of your visitors is respected.",
+   "h1": "Easy to use and privacy-friendly Google Analytics alternative",
+   "bodyBg": "#f9fafb",
+   "fonts": [
+    "system-ui"
+   ],
+   "textColors": [
+    "#6b7280",
+    "#4b5563",
+    "#252f3f",
+    "#161e2e"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#f4f5f7",
+    "#252f3f",
+    "#161e2e"
+   ],
+   "maxFont": 48,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 6514,
+   "navLinks": [
+    "Simple analytics dashboard   Get all the important stats on one single page. No training necessary.",
+    "Lightweight script   Loads fast and won't affect your page speed or Core Web Vitals. A fraction of the size of Google Analytics.",
+    "Privacy-friendly analytics   Built with visitor privacy in mind. No cookie banner required.",
+    "Open source   The code is public and auditable. Verify exactly what we collect, and run it yourself if you want to.",
+    "EU-hosted   Built and hosted in the EU. Your data never leaves European-owned infrastructure.",
+    "Ecommerce",
+    "SaaS",
+    "Agencies",
+    "Creators & publishers",
+    "Public sector"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 98,
+   "requests": 15,
+   "mobileOverflow": false,
+   "batch": "round-2",
    "verification": "loaded and inspected 2026-12-07"
   },
   {
@@ -2988,6 +4319,221 @@
    "verification": "loaded and inspected 2026-12-07"
   },
   {
+   "id": "semplice",
+   "url": "https://www.semplice.com",
+   "status": 200,
+   "dcl_ms": 3363,
+   "load_ms": 6624,
+   "finalUrl": "https://www.semplice.com/",
+   "title": "Semplice 7 \u2014 Build your portfolio with pride",
+   "desc": "A customizable portfolio builder for designers and creatives.",
+   "h1": null,
+   "bodyBg": null,
+   "fonts": [
+    "Inter",
+    "Maison Neue Book",
+    "Maison Neue Light",
+    "Maison Neue Demi"
+   ],
+   "textColors": [
+    "#000000",
+    "#ffffff",
+    "#4c4c4c",
+    "#1573dd"
+   ],
+   "bgColors": [
+    "#000000",
+    "#ffffff",
+    "#ffd300",
+    "#ededed"
+   ],
+   "maxFont": 145,
+   "canvas": 0,
+   "webgl": false,
+   "video": 1,
+   "scrollH": 15303,
+   "navLinks": [
+    "SEMPLICE 7\nNEW",
+    "SHOWCASE",
+    "FEATURES",
+    "RESOURCES",
+    "01Reviews",
+    "02Why Semplice",
+    "03Video Tutorials",
+    "04Supply",
+    "05Developers",
+    "06Get Support"
+   ],
+   "libs": [
+    "gsap"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en-US",
+   "kb": 19363,
+   "requests": 109,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "sentry",
+   "url": "https://sentry.io",
+   "status": 200,
+   "dcl_ms": 2334,
+   "load_ms": 4620,
+   "finalUrl": "https://sentry.io/welcome/",
+   "title": "Application Performance Monitoring & Error Tracking Software | Sentry",
+   "desc": "Application performance monitoring for developers & software teams to see errors clearer, solve issues faster & continue learning continuously. Get started at s",
+   "h1": "Code breaks, fix it faster",
+   "bodyBg": "#1f1633",
+   "fonts": [
+    "Rubik",
+    "Monaco",
+    "Dammit Sans",
+    "IBM Plex Mono"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#6a737d",
+    "#e1e4e8",
+    "#9ecbff"
+   ],
+   "bgColors": [
+    "#150f23",
+    "#1f1633",
+    "#422082",
+    "#ffffff"
+   ],
+   "maxFont": 88,
+   "canvas": 1,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 8809,
+   "navLinks": [
+    "Error Monitoring",
+    "Logs",
+    "Seer\nNEW",
+    "Agent",
+    "Autofix",
+    "Session Replay",
+    "Metrics\nNEW",
+    "Tracing",
+    "Agent Tracing",
+    "Profiling"
+   ],
+   "libs": [
+    "astro"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 1135,
+   "requests": 72,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "simon-willison",
+   "url": "https://simonwillison.net",
+   "status": 200,
+   "dcl_ms": 677,
+   "load_ms": 1418,
+   "finalUrl": "https://simonwillison.net/",
+   "title": "Simon Willison\u2019s Weblog",
+   "h1": "Simon Willison\u2019s Weblog",
+   "bodyBg": "#fdfdfd",
+   "fonts": [
+    "Helvetica Neue",
+    "Arial",
+    "monospace",
+    "georgia"
+   ],
+   "textColors": [
+    "#000000",
+    "#0303bb",
+    "#666666",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#000000",
+    "#f4f4f4",
+    "#dddddd",
+    "#000000"
+   ],
+   "maxFont": 32,
+   "canvas": 0,
+   "webgl": false,
+   "video": 1,
+   "scrollH": 17106,
+   "navLinks": [
+    "About",
+    "Newsletter",
+    "TILs",
+    "Tools"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en-gb",
+   "kb": 1575,
+   "requests": 38,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "sindre-sorhus",
+   "url": "https://sindresorhus.com",
+   "status": 200,
+   "dcl_ms": 664,
+   "load_ms": 738,
+   "finalUrl": "https://sindresorhus.com/",
+   "title": "Sindre Sorhus",
+   "desc": "Full-time open-source developer and app maker: 64 apps for Mac, iPhone & iPad, Apple Watch, and Apple Vision, and Node.js packages and CLI tools.",
+   "h1": "Sindre Sorhus",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "-apple-system",
+    "ui-sans-serif"
+   ],
+   "textColors": [
+    "#000011e",
+    "#000011e",
+    "#000011e",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#000000",
+    "#000011e",
+    "#0000106",
+    "#0000108"
+   ],
+   "maxFont": 56.8775,
+   "canvas": 1,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 1473,
+   "navLinks": [
+    "\ud83e\udd84",
+    "Ask me",
+    "Apps",
+    "Blog",
+    "Now",
+    "About",
+    "Contact",
+    "Donate",
+    "All Apps",
+    "Free Apps"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 56,
+   "requests": 13,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
    "id": "siteinspire",
    "url": "https://www.siteinspire.com",
    "status": 429,
@@ -3072,6 +4618,48 @@
    "kb": 830,
    "requests": 23,
    "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "standard-notes",
+   "url": "https://standardnotes.com",
+   "status": 200,
+   "dcl_ms": 677,
+   "load_ms": 1053,
+   "finalUrl": "https://standardnotes.com/",
+   "title": "Standard Notes | End-To-End Encrypted Notes App",
+   "desc": "Standard Notes helps you gain control in a world that often feels out of control. Protect your life's work with end-to-end encryption, advanced security measure",
+   "h1": "Free your mind.",
+   "bodyBg": null,
+   "fonts": [
+    "Avenir Next",
+    "Lato"
+   ],
+   "textColors": [
+    "#000000",
+    "#313944",
+    "#086dd6",
+    "#181818"
+   ],
+   "bgColors": [
+    "#f8f9fc",
+    "#081828",
+    "#080818",
+    "#083858"
+   ],
+   "maxFont": 48,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 4780,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 706,
+   "requests": 30,
+   "mobileOverflow": false,
+   "batch": "round-2",
    "verification": "loaded and inspected 2026-12-07"
   },
   {
@@ -3172,6 +4760,61 @@
    "kb": 3546,
    "requests": 86,
    "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "supabase",
+   "url": "https://supabase.com",
+   "status": 200,
+   "dcl_ms": 1963,
+   "load_ms": 5030,
+   "finalUrl": "https://supabase.com/",
+   "title": "Supabase | The Postgres Development Platform",
+   "desc": "Build production-grade applications with a Postgres database, Authentication, instant APIs, Realtime, Functions, Storage and Vector embeddings. Start for free.",
+   "h1": "Build in a weekend\nScale to millions",
+   "bodyBg": "#0000151",
+   "fonts": [
+    "Inter",
+    "Manrope",
+    "Source Code Pro"
+   ],
+   "textColors": [
+    "#0000151",
+    "#0000151",
+    "#ffffff",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#0100151",
+    "#0000151",
+    "#000000"
+   ],
+   "maxFont": 46,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 7747,
+   "navLinks": [
+    "Pricing",
+    "Docs",
+    "Blog",
+    "116K",
+    "Sign in",
+    "Start your project",
+    "Dashboard",
+    "Pricing",
+    "Docs",
+    "Blog"
+   ],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 882,
+   "requests": 139,
+   "mobileOverflow": false,
+   "batch": "round-2",
    "verification": "loaded and inspected 2026-12-07"
   },
   {
@@ -3280,6 +4923,161 @@
    "verification": "loaded and inspected 2026-12-07"
   },
   {
+   "id": "thirtyseven-signals",
+   "url": "https://37signals.com",
+   "status": 200,
+   "dcl_ms": 1603,
+   "load_ms": 2094,
+   "finalUrl": "https://37signals.com/",
+   "title": "37signals",
+   "desc": "A catalog of ideas \u2014 signals \u2014 that drive us.",
+   "h1": "",
+   "bodyBg": "#cf6fb6",
+   "fonts": [
+    "Lab Grotesque"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#000000"
+   ],
+   "bgColors": [
+    "#cf6fb6"
+   ],
+   "maxFont": 34.4,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 2299,
+   "navLinks": [
+    "Signals",
+    "Basecamp",
+    "HEY",
+    "Fizzy",
+    "ONCE",
+    "1999",
+    "Books",
+    "Thoughts",
+    "Jobs",
+    "Updates"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 117,
+   "requests": 34,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "thoughtbot",
+   "url": "https://thoughtbot.com",
+   "status": 200,
+   "dcl_ms": 1250,
+   "load_ms": 1761,
+   "finalUrl": "https://thoughtbot.com/",
+   "title": "Design and Development agency building web and mobile products - thoughtbot",
+   "desc": "Looking for a nearby developer? Hire thoughtbot, a design and development agency that provides design and development services for mobile and web applications.",
+   "h1": "When the stakes are high, experience matters",
+   "bodyBg": "#201313",
+   "fonts": [
+    "PPMori",
+    "Cosmica",
+    "Jet Brains"
+   ],
+   "textColors": [
+    "#eae6e4",
+    "#faf9f9",
+    "#c1bab7",
+    "#ffe7a3"
+   ],
+   "bgColors": [
+    "#2f1c1c",
+    "#201313",
+    "#362c59",
+    "#e03131"
+   ],
+   "maxFont": 49.5,
+   "canvas": 0,
+   "webgl": false,
+   "video": 4,
+   "scrollH": 8416,
+   "navLinks": [
+    "Skip to main content",
+    "We're live\n  \n  \n    Live on Twitch!\n  \n  \n    \n      \n    thoughtbot is livestreaming\n    Work alongside the thoughtbot team as we collaborate with each other and our clients, live. Ask us anything, we're live right now!",
+    "Case Studies",
+    "Blog",
+    "Let\u2019s Talk",
+    "We're live\n  \n  \n    Live on Twitch!\n  \n  \n    \n      \n    thoughtbot is livestreaming\n    Work alongside the thoughtbot team as we collaborate with each other and our clients, live. Ask us anything, we're live right now!",
+    "Let\u2019s get started!",
+    "View all Services",
+    "Ruby on Rails",
+    "Hotwire"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 7059,
+   "requests": 191,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "thoughtworks",
+   "url": "https://www.thoughtworks.com",
+   "status": 200,
+   "dcl_ms": 2413,
+   "load_ms": 5908,
+   "finalUrl": "https://www.thoughtworks.com/",
+   "title": "Thoughtworks: A leading technology consultancy | Thoughtworks",
+   "desc": "We are laser-focused on transforming your digital journey so you can make extraordinary impact today, tomorrow and beyond. ",
+   "h1": "Change the economics of how your business runs and grows",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Inter",
+    "Bitter",
+    "Material Symbols Outlined"
+   ],
+   "textColors": [
+    "#000000",
+    "#71777d",
+    "#ffffff",
+    "#555555"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#edf1f3",
+    "#163c4d",
+    "#bd4257"
+   ],
+   "maxFont": 48,
+   "canvas": 23,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 6560,
+   "navLinks": [
+    "Menu",
+    "Close",
+    "English",
+    "English",
+    "Portugu\u00eas",
+    "English",
+    "English",
+    "Espa\u00f1ol",
+    "English",
+    "Chinese"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 3197,
+   "requests": 196,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
    "id": "tldraw",
    "url": "https://tldraw.dev",
    "status": 200,
@@ -3375,6 +5173,119 @@
    "kb": 7505,
    "requests": 140,
    "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "ustwo",
+   "url": "https://ustwo.com",
+   "status": 200,
+   "dcl_ms": 3032,
+   "load_ms": 3558,
+   "finalUrl": "https://ustwo.com/",
+   "title": "ustwo | Digital Product Studio",
+   "desc": "For 20 years we\u2019ve been imagining and launching breakthrough digital experiences so that businesses can grow with confidence in their future.",
+   "h1": "DIGITAL\nPRODUCTS\nPEOPLE STICK WITH",
+   "bodyBg": null,
+   "fonts": [
+    "ABC Diatype",
+    "ABC Diatype Condensed",
+    "DM Mono"
+   ],
+   "textColors": [
+    "#2b2b2b",
+    "#ffffff",
+    "#f6f6f6",
+    "#000000"
+   ],
+   "bgColors": [
+    "#9eb9d6",
+    "#a3d9ff",
+    "#2b2b2b",
+    "#f6f6f6"
+   ],
+   "maxFont": 196.272,
+   "canvas": 2,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 5763,
+   "navLinks": [
+    "Skip to content",
+    "Read more",
+    "Home",
+    "Services",
+    "Work",
+    "AI",
+    "Insights",
+    "Our story",
+    "Contact us"
+   ],
+   "libs": [
+    "astro"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 505,
+   "requests": 20,
+   "mobileOverflow": false,
+   "batch": "round-2",
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "vanschneider",
+   "url": "https://vanschneider.com",
+   "status": 200,
+   "dcl_ms": 1706,
+   "load_ms": 4777,
+   "finalUrl": "https://vanschneider.com/",
+   "title": "Tobias van Schneider \u2014 Creative Direction - House of van Schneider",
+   "desc": "I create, therefore I am. I'm Tobias van Schneider a designer born in Germany, raised in Austria & currently living and working in New York City.",
+   "h1": "I CREATE;\nTHEREFORE\nI AM",
+   "bodyBg": "#afafaf",
+   "fonts": [
+    "MaisonNeue-Book",
+    "MaisonNeue-Demi",
+    "MaisonNeue-Light",
+    "MaisonNeue-Medium"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#3f4244",
+    "#000000",
+    "#909395"
+   ],
+   "bgColors": [
+    "#020202",
+    "#ffffff",
+    "#1e1e1e",
+    "#000000"
+   ],
+   "maxFont": 129.996,
+   "canvas": 0,
+   "webgl": false,
+   "video": 12,
+   "scrollH": 34518,
+   "navLinks": [
+    "01ThreeRooms",
+    "02Essays",
+    "03Mixtapes",
+    "04The praxis",
+    "05Artifacts",
+    "06Photo archive",
+    "Reading Recommendations",
+    "Inspiring Quotes",
+    "Essentials",
+    "ThreeRooms"
+   ],
+   "libs": [
+    "gsap",
+    "lottie"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 37266,
+   "requests": 173,
+   "mobileOverflow": false,
+   "batch": "round-2",
    "verification": "loaded and inspected 2026-12-07"
   },
   {

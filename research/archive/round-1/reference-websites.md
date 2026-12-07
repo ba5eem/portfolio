@@ -4,7 +4,7 @@
 
 ## How this list was built
 
-Every site below was **opened in a real browser (headless Chromium via Playwright)** at a 1440×900 desktop viewport and again at a 390×844 phone viewport, given 4 seconds to settle after load, and then inspected programmatically. For each site I recorded the computed fonts (weighted by amount of text), the dominant text and background colours, whether a WebGL canvas was running, video count, transferred bytes, load time, presence of `prefers-reduced-motion` rules, horizontal overflow on mobile, and heuristic library detection. Raw data: [`data/crawl-results.json`](data/crawl-results.json). Screenshots: [`screenshots/`](screenshots/) (`<id>-desktop.jpg`, `<id>-mobile.jpg`).
+Every site below was **opened in a real browser (headless Chromium via Playwright)** at a 1440×900 desktop viewport and again at a 390×844 phone viewport, given 4 seconds to settle after load, and then inspected programmatically. For each site I recorded the computed fonts (weighted by amount of text), the dominant text and background colours, whether a WebGL canvas was running, video count, transferred bytes, load time, presence of `prefers-reduced-motion` rules, horizontal overflow on mobile, and heuristic library detection. Raw data: [`../../data/crawl-results.json`](../../data/crawl-results.json). Screenshots: [`screenshots/`](../../screenshots/) (`<id>-desktop.jpg`, `<id>-mobile.jpg`).
 
 **80 sites attempted, 70 verified.** Ten could not be inspected because they block automated browsers (listed at the end). That is itself a finding: several design galleries and luxury brands now sit behind bot walls.
 

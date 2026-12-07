@@ -67,7 +67,7 @@ Two axes matter most to your dual audience:
 
 ## 4. Measured comparison
 
-**[Finding]** From [`data/crawl-results.json`](data/crawl-results.json), captured 2026-12-07 (weights are floor estimates):
+**[Finding]** From [`../../data/crawl-results.json`](../../data/crawl-results.json), captured 2026-12-07 (weights are floor estimates):
 
 | Group | n | Median weight | Median load event | Running WebGL | Detectable reduced-motion rules | Mobile overflow |
 |---|---|---|---|---|---|---|

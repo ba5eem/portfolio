@@ -2,7 +2,7 @@
 
 **Phase 1 — Cyclebyte portfolio research** · 2026-12-07
 
-This document distils patterns from the 70 verified sites in [reference-websites.md](reference-websites.md) and the measured data in [`data/crawl-results.json`](data/crawl-results.json). Labels: **[Finding]** (observed/measured or sourced) and **[Opinion]** (creative judgement).
+This document distils patterns from the 70 verified sites in [reference-websites.md](reference-websites.md) and the measured data in [`../../data/crawl-results.json`](../../data/crawl-results.json). Labels: **[Finding]** (observed/measured or sourced) and **[Opinion]** (creative judgement).
 
 ---
 
