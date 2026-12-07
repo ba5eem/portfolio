@@ -1,0 +1,28 @@
+/* Exhibition shell styles: neutral, so the concepts carry the colour. */
+:root{color-scheme:light dark;--bg:light-dark(#F1F0EC,#0D0E0F);--ink:light-dark(#121314,#ECEBE6);--mut:light-dark(#62646A,#979AA0);--fine:light-dark(#D8D7D1,#26282B);--card:light-dark(#FFFFFF,#16171A);--acc:light-dark(#2B48C9,#94A6FF);--hot:light-dark(#C2410C,#FF8A4C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.mono{font:500 12.5px/1.5 "JetBrains Mono",ui-monospace,monospace}
+.mut{color:var(--mut)}
+.w{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--fine);flex-wrap:wrap}
+.top a{text-decoration:none}
+.top nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.btn{background:none;border:1.5px solid var(--ink);padding:9px 14px;cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.p{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1.big{font:700 clamp(52px,9vw,150px)/.86 "Inter Tight",system-ui,sans-serif;letter-spacing:-.055em;margin:0}
+.h2{font:700 13px "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;margin:64px 0 16px;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+table.sc{width:100%;border-collapse:collapse;font-size:14.5px}
+table.sc th,table.sc td{padding:9px 8px;border-bottom:1px solid var(--fine);text-align:center}
+table.sc th:first-child,table.sc td:first-child{text-align:left}
+table.sc thead th{font:600 11px "JetBrains Mono",monospace;color:var(--mut);vertical-align:bottom}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--fine);margin-top:70px;padding:22px 0 50px;color:var(--mut);font-size:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+footer b{color:var(--ink);display:block;margin-bottom:4px}
+@media(max-width:800px){footer{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

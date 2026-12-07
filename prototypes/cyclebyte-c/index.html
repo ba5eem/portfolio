@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyclebyte — The Cycle</title>
+<meta name="description" content="Prototype C for cyclebyte.dev: a company explained as a six-phase engineering cycle on a large instrument ring that turns as you scroll or drag, with real project evidence for each phase.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  confident, methodical, warm in the signed parts
+   IDEA   a precision instrument dial: the company is a loop that never stops at "launch"
+   PICTURE the ring — 360 fine ticks, eight bold ones, six phase arcs — turning to each phase
+   COLOUR deep graphite night or bright paper; each phase brings its own colour
+   TYPE   Schibsted Grotesk (900 display, 400 text) + JetBrains Mono
+   LAYOUT sticky ring left, phases scroll right; on phones the ring is a sticky band on top */
+:root{color-scheme:light dark;--bg:light-dark(#F7F7F4,#0C0D0D);--ink:light-dark(#111312,#EDEDE8);--mut:light-dark(#5F6462,#9A9F9C);--fine:light-dark(#D9DBD6,#262928);--card:light-dark(#FFFFFF,#151716);--ph:#3D6BE0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font:500 12.5px/1.5 "JetBrains Mono",monospace}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px max(3vw,16px);gap:14px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:900;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+nav.top ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+nav.top ul a{text-decoration:none;font-weight:500;font-size:15px}
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding:90px max(4vw,16px) 40px;max-width:1400px;margin:0 auto}
+.hero h1{font-weight:900;font-size:clamp(52px,7vw,112px);line-height:.9;letter-spacing:-.045em;margin:0 0 22px}
+.hero h1 span{color:var(--ph);transition:color .6s}
+.hero p{font-size:clamp(19px,1.7vw,23px);max-width:30em;margin:0 0 26px}
+.hero .two{display:flex;gap:12px;flex-wrap:wrap}
+.hero .two a{padding:14px 20px;border:1.5px solid var(--ink);text-decoration:none;font-weight:700;border-radius:999px;min-height:44px}
+.hero .two a:first-child{background:var(--ink);color:var(--bg)}
+.hero .fine{font-size:14px;color:var(--mut);margin-top:16px}
+.ringwrap{position:relative;aspect-ratio:1;width:min(100%,640px);justify-self:center;touch-action:none;cursor:grab}
+.ringwrap:active{cursor:grabbing}
+.ringwrap svg{width:100%;height:100%;display:block}
+.ring text{font:500 12px "JetBrains Mono",monospace;fill:var(--mut)}
+.ring .ph{font:900 15px "Schibsted Grotesk",sans-serif;fill:var(--ink);letter-spacing:.02em}
+.ring .ph.on{fill:var(--ph)}
+.ringc{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.ringc b{display:block;font-weight:900;font-size:clamp(30px,4vw,54px);letter-spacing:-.03em;color:var(--ph);transition:color .5s}
+.ringc span{font:500 12px "JetBrains Mono",monospace;color:var(--mut)}
+.hint{font:500 12px "JetBrains Mono",monospace;color:var(--mut);text-align:center;margin-top:6px}
+.cycle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1400px;margin:0 auto;padding:0 max(4vw,16px)}
+.stick{position:sticky;top:0;height:100svh;display:grid;place-items:center}
+.phases{padding:20vh 0 30vh}
+.phase{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding:30px 0;opacity:.25;transition:opacity .5s}
+.phase.on{opacity:1}
+.phase .k{font:700 13px "JetBrains Mono",monospace;color:var(--c)}
+.phase h2{font-weight:900;font-size:clamp(48px,6vw,92px);line-height:.9;letter-spacing:-.045em;margin:6px 0 18px;color:var(--c)}
+.phase p{font-size:19px;max-width:30em;margin:0 0 16px}
+.phase ul{margin:0 0 20px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.phase li{border:1.5px solid var(--fine);padding:6px 12px;border-radius:999px;font-size:15px}
+.ev{background:var(--card);border-left:4px solid var(--c);padding:16px 18px;max-width:34em}
+.ev .mono{color:var(--mut)}
+.ev b{display:block;font-size:19px;margin:4px 0}
+.ev a{font-weight:700;color:var(--c)}
+.apps{max-width:1400px;margin:0 auto;padding:80px max(4vw,16px);border-top:1px solid var(--fine)}
+.apps h2,.co h2{font-weight:900;font-size:clamp(36px,4vw,60px);letter-spacing:-.04em;line-height:.95;margin:0 0 14px}
+.row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:26px}
+.app{background:var(--card);padding:16px;border-radius:18px;display:grid;gap:6px;text-decoration:none}
+.app .g{color:var(--ink)}
+.app b{font-size:19px}
+.app span{font:500 11.5px "JetBrains Mono",monospace;color:var(--mut)}
+.co{max-width:1400px;margin:0 auto;padding:60px max(4vw,16px) 90px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;border-top:1px solid var(--fine)}
+.co dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0}
+.co dl div{border-top:1px solid var(--fine);padding:12px 12px 12px 0}
+.co dt{font:500 12px "JetBrains Mono",monospace;color:var(--mut)}.co dd{margin:4px 0 0}
+.sig{font-size:20px;max-width:28em}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding-top:80px;min-height:auto}
+ .ringwrap{width:min(86vw,440px)}
+ .cycle{grid-template-columns:1fr}
+ .stick{height:auto;top:56px;z-index:5;background:var(--bg);padding:6px 0;border-bottom:1px solid var(--fine)}
+ .stick .ringwrap{width:150px}
+ .stick .ringc b{font-size:20px}.stick .ringc span{display:none}
+ .stick .hint{display:none}
+ .phases{padding:4vh 0 10vh}.phase{min-height:auto;padding:46px 0;opacity:1}
+ .row{grid-template-columns:repeat(2,minmax(0,1fr))}.co{grid-template-columns:1fr}
+ nav.top ul{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Main"><a class="brand" href="#" id="brand">Cyclebyte</a>
+  <ul><li><a href="#cycle">How it works</a></li><li><a href="#apps">Apps</a></li><li><a href="#company">Company</a></li><li><a href="#company">Contact</a></li></ul>
+  <button onclick="toggleTheme()" style="all:unset;cursor:pointer" aria-label="Toggle theme">◐</button></nav>
+
+<section class="hero">
+  <div>
+    <h1>Software doesn't end at <span>launch.</span></h1>
+    <p>Cyclebyte is a small software company that understands, designs, builds, verifies, operates and evolves software for organisations — one loop, run by the engineer who answers for it.</p>
+    <div class="two"><a href="#cycle">Walk the cycle</a><a href="#apps">Cyclebyte Apps</a></div>
+    <p class="fine">Client work is paid, scoped and contracted. Cyclebyte Apps are free, with privacy claims verified per app.</p>
+  </div>
+  <div><div class="ringwrap" id="r0" aria-hidden="true"></div><p class="hint">drag the ring</p></div>
+</section>
+
+<section class="cycle" id="cycle">
+  <div class="stick"><div><div class="ringwrap" id="r1" role="img" aria-label="Cycle ring showing the current phase"></div><p class="hint">scroll or drag · every phase links to real work</p></div></div>
+  <div class="phases" id="phases"></div>
+</section>
+
+<section class="apps" id="apps">
+  <h2>Cyclebyte Apps</h2>
+  <p style="max-width:40em;font-size:19px">The cycle applied to Cyclebyte's own products. Free, no ads, no subscriptions, no in-app purchases; each app's privacy claims are listed on its label and verified per app.</p>
+  <div class="row" id="row"></div>
+</section>
+
+<section class="co" id="company">
+  <div><h2>Talk to the engineer</h2><p class="sig">"There's no account manager. If we work together, you'll talk to me from the first call to the handover — and after."</p><p class="mono" style="color:var(--mut)">— Baseem Missaghi, founder · projects@cyclebyte.dev (placeholder)</p></div>
+  <dl>
+    <div><dt>Company</dt><dd>Cyclebyte LLC</dd></div><div><dt>Based</dt><dd>Cebu, Philippines · UTC+8</dd></div>
+    <div><dt>Client engagements</dt><dd>None published yet</dd></div><div><dt>Registrations</dt><dd>None published</dd></div>
+    <div><dt>First step</dt><dd>A paid, fixed-length discovery</dd></div><div><dt>You own</dt><dd>Code, accounts, docs</dd></div>
+  </dl>
+</section>
+<script src="../shared/projects.js"></script>
+<script src="../shared/cyclebyte.js"></script>
+<script>
+{
+document.getElementById("brand").insertAdjacentHTML("afterbegin",cbMark(26));
+const dark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const PH=[
+ {n:"Understand",c:["#2F5BD3","#7FA2FF"],d:"What problem, for whom, under which constraints. Written down before anything is built.",g:["Discovery workshop","Written specification","Constraints & risks","Fixed-price plan"],e:["CB-005 · Conspectus","A written specification with an owner-decisions section that overrides everything else","Kept current as decisions changed: hosting moved twice, an export format was dropped, a reporting limit was added."]},
+ {n:"Design",c:["#7A3FC7","#C4A0FF"],d:"Architecture chosen against alternatives, with each significant decision recorded so it survives people and time.",g:["Architecture","Decision records","Data model","Threat model"],e:["CB-005 · Conspectus","46 architecture decision records","Including the rule that the internet-facing API never touches Docker — an orchestrator is the only process with the socket."]},
+ {n:"Build",c:["#C4561C","#FF9A5C"],d:"Milestones with acceptance criteria. AI coding agents work under written rules; a person reviews everything.",g:["Milestones","Acceptance criteria","Code you own","Weekly demos"],e:["CB-004 · Matchroom","Game rules in pure TypeScript with explicit dice","So any position can be replayed exactly in a test. 169 tests in 27 suites at release-candidate preparation."]},
+ {n:"Verify",c:["#14805A","#5FD6A1"],d:"Nothing is called tested unless the test ran. Hostile input, real devices, accessibility, failure paths.",g:["Unit & journey tests","Adversarial tests","Accessibility checks","Evidence reports"],e:["CB-005 · Conspectus","An adversarial suite found a real crash","A JSON payload nested ~20,000 levels deep crashed the API on every protocol. Now refused past 32 levels."]},
+ {n:"Operate",c:["#B8324F","#FF8CA3"],d:"Production is where the truth is. Monitoring, backups, certificates, incidents — and a runbook you keep.",g:["Deployment","Monitoring","Backups","Runbooks"],e:["CB-005 · Conspectus","Production found three things the laptop couldn't","Including a wildcard certificate that was never requested. Runs on a $16/month host."]},
+ {n:"Evolve",c:["#8A6A00","#E3C04D"],d:"Software outlives its first version. Cyclebyte plans for the next one, or hands over cleanly to whoever builds it.",g:["Roadmap","Maintenance terms","Handover","Migration"],e:["CB-001 → CB-006","Logreader (2018) became Pelorus (2026)","A ship-radio decoder on a Raspberry Pi turned into the engine of a maritime game, seven years later."]}];
+const N=PH.length;
+let rot=0,cur=0;
+function ringSVG(){const S=640,c=S/2,R=280;let o=`<svg viewBox="0 0 ${S} ${S}" class="ring"><g id="rot">`;
+ for(let i=0;i<360;i+=2){const a=i*Math.PI/180,big=i%45===0,L=big?26:(i%10===0?12:6);o+=`<line x1="${c+Math.cos(a)*R}" y1="${c+Math.sin(a)*R}" x2="${c+Math.cos(a)*(R-L)}" y2="${c+Math.sin(a)*(R-L)}" stroke="currentColor" stroke-opacity="${big?1:.35}" stroke-width="${big?4:1}" stroke-linecap="round"/>`}
+ PH.forEach((p,i)=>{const a0=(i/N)*Math.PI*2-Math.PI/2+.04,a1=((i+1)/N)*Math.PI*2-Math.PI/2-.04,r=R-46;
+  o+=`<path data-a="${i}" d="M${c+Math.cos(a0)*r} ${c+Math.sin(a0)*r} A${r} ${r} 0 0 1 ${c+Math.cos(a1)*r} ${c+Math.sin(a1)*r}" fill="none" stroke-width="10" stroke-linecap="round"/>`;
+  const am=(a0+a1)/2,rt=R-82;o+=`<text class="ph" data-t="${i}" x="${c+Math.cos(am)*rt}" y="${c+Math.sin(am)*rt}" text-anchor="middle" dominant-baseline="middle" transform="rotate(${am*180/Math.PI+90} ${c+Math.cos(am)*rt} ${c+Math.sin(am)*rt})">${p.n.toUpperCase()}</text>`});
+ o+=`</g><path d="M${c-12} 14 L${c+12} 14 L${c} 34Z" fill="var(--ph)"/></svg>`;return o}
+const rings=["r0","r1"].map(id=>{const el=document.getElementById(id);el.innerHTML=ringSVG()+`<div class="ringc"><div><span>phase</span><b id="${id}n"></b><span id="${id}i"></span></div></div>`;el.style.color="var(--ink)";return el});
+function paint(){const d=dark();const col=PH[cur].c[d?1:0];document.documentElement.style.setProperty("--ph",col);
+ rings.forEach(el=>{el.querySelector("#rot").setAttribute("transform",`rotate(${rot} 320 320)`);
+  el.querySelectorAll("path[data-a]").forEach(p=>{const i=+p.dataset.a;p.setAttribute("stroke",i===cur?col:"var(--fine)")});
+  el.querySelectorAll("text[data-t]").forEach(t=>t.classList.toggle("on",+t.dataset.t===cur));
+  el.querySelector("b").textContent=PH[cur].n;el.querySelector(".ringc span:last-child").textContent=`${cur+1} of ${N}`});
+ phases.forEach((p,i)=>p.classList.toggle("on",i===cur));}
+const box=document.getElementById("phases");
+box.innerHTML=PH.map((p,i)=>`<article class="phase" data-i="${i}" style="--c:${p.c[0]}"><span class="k">${String(i+1)} / ${N}</span><h2>${p.n}</h2><p>${p.d}</p><ul>${p.g.map(x=>`<li>${x}</li>`).join("")}</ul><div class="ev"><span class="mono">Evidence · ${p.e[0]}</span><b>${p.e[1]}</b>${p.e[2]}${i===3?` <a href="project.html">See the cycle on Elevé →</a>`:""}</div></article>`).join("");
+const phases=[...box.children];
+const fixCol=()=>phases.forEach((el,i)=>el.style.setProperty("--c",PH[i].c[dark()?1:0]));fixCol();
+new MutationObserver(()=>{fixCol();paint()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+const toRot=i=>-(i+.5)*360/N;
+/* scroll drives the ring */
+let target=toRot(0),raf=0;
+function onScroll(){const r=box.getBoundingClientRect(),vh=innerHeight;const prog=Math.min(1,Math.max(0,(vh*.5-r.top)/(r.height-vh*.3)));
+ const f=prog*N;cur=Math.min(N-1,Math.floor(f));target=-Math.min(N-.5,Math.max(.5,f))*360/N;if(!raf)raf=requestAnimationFrame(step)}
+function step(){raf=0;const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;rot=reduce?toRot(cur):rot+(target-rot)*.14;paint();if(!reduce&&Math.abs(target-rot)>.1)raf=requestAnimationFrame(step)}
+addEventListener("scroll",onScroll,{passive:true});
+/* drag to turn */
+rings.forEach(el=>{let drag=null;
+ el.addEventListener("pointerdown",e=>{const b=el.getBoundingClientRect();drag={cx:b.left+b.width/2,cy:b.top+b.height/2,a:Math.atan2(e.clientY-(b.top+b.height/2),e.clientX-(b.left+b.width/2)),r:rot};el.setPointerCapture(e.pointerId)});
+ el.addEventListener("pointermove",e=>{if(!drag)return;const a=Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx);rot=drag.r+(a-drag.a)*180/Math.PI;const k=(((-rot-180/N)%360)+360)%360;cur=Math.round(k/(360/N))%N;target=rot;paint()});
+ el.addEventListener("pointerup",()=>{if(!drag)return;drag=null;if(el.id==="r1"||innerWidth<=900){phases[cur].scrollIntoView({behavior:"smooth",block:"center"})}else{target=toRot(cur);if(!raf)raf=requestAnimationFrame(step)}})});
+rot=toRot(0);paint();
+document.getElementById("row").innerHTML=PROJECTS.map(p=>`<a class="app" href="${p.slug==="eleve"?"project.html":"#apps"}"><span class="g">${glyph(p.id,40)}</span><b>${p.name}</b><span>${p.id} · ${p.status.split("·")[0]}</span></a>`).join("");
+}
+</script>
+</body>
+</html>

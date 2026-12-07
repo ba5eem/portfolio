@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logreader — Field Notes</title>
+<meta name="description" content="Prototype B project page: the 2018 Logreader AIS-to-AR project as a field journal entry with a working AIS radio message decoder.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a field journal entry, honest about what was mine and when
+   IDEA   one long notebook page with a working instrument taped into it
+   PICTURE the decoder: a real radio sentence unpacked bit by bit into a ship
+   COLOUR pad green, graphite, ballpoint blue, highlighter; field colours for the bit strip
+   TYPE   Instrument Serif, Caveat, Source Serif 4, JetBrains Mono for bits
+   LAYOUT one page, 900px, instrument full width inside it */
+:root{color-scheme:light dark;--paper:light-dark(#EAF1E1,#141A17);--grid:light-dark(#CFDEC4,#223029);--ink:light-dark(#24282A,#E4EAE2);--mut:light-dark(#566057,#9BAA9F);--pen:light-dark(#1F3DA8,#9DB4FF);--red:light-dark(#C8483A,#FF8F80);--hi:light-dark(#F7E463,#5C5320);--desk:light-dark(#D5DECD,#0C100E);--card:light-dark(#F6F9F2,#1A211D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
+a{color:var(--pen)}
+.page{max-width:960px;margin:24px auto 60px;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;padding:clamp(22px,5vw,64px) clamp(18px,5vw,64px) clamp(22px,5vw,64px) clamp(34px,7vw,90px);position:relative;border-radius:4px}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:clamp(18px,4vw,54px);border-left:1.5px solid var(--red);opacity:.55}
+.top{display:flex;justify-content:space-between;max-width:960px;margin:16px auto 0;padding:0 16px;font:500 12px "JetBrains Mono",monospace;color:var(--mut)}
+.top a{color:inherit;text-decoration:none}.top button{all:unset;cursor:pointer}
+.date{font:700 24px Caveat,cursive;color:var(--pen)}
+h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(52px,8vw,100px);line-height:.92;margin:4px 0 18px}
+h1 i,h2 i{color:var(--pen)}
+h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1.05;margin:48px 0 12px}
+p{max-width:38em;margin:0 0 14px}
+mark{background:linear-gradient(transparent 55%,var(--hi) 55%);color:inherit}
+.hand{font:500 24px/1.25 Caveat,cursive;color:var(--pen)}
+.label{display:inline-block;border:1.5px solid var(--ink);padding:10px 14px;font:500 12px/1.6 "JetBrains Mono",monospace;background:var(--card);margin:8px 0 10px}
+.inst{background:var(--card);border:1.5px solid var(--ink);padding:clamp(14px,3vw,26px);margin:22px 0;box-shadow:6px 6px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
+.inst h3{margin:0 0 4px;font-family:"Instrument Serif",serif;font-weight:400;font-size:28px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.row button{font:500 13px "JetBrains Mono",monospace;padding:10px 12px;min-height:44px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.row button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.row button:focus-visible,textarea:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+textarea{width:100%;font:500 16px/1.4 "JetBrains Mono",monospace;padding:12px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);resize:vertical;min-height:52px}
+.ck{font:500 13px "JetBrains Mono",monospace;margin:6px 0 12px}
+.ck .ok{color:#2E7D32}.ck .bad{color:var(--red)}
+:root[data-theme=dark] .ck .ok{color:#7DDB8A}
+.armor{display:flex;flex-wrap:wrap;gap:2px;font:700 14px "JetBrains Mono",monospace;margin:8px 0}
+.armor span{display:inline-grid;place-items:center;width:22px;height:26px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);background:var(--paper)}
+.armor span.on{background:var(--hi);border-color:var(--ink)}
+.bits{display:grid;grid-template-columns:repeat(56,minmax(0,1fr));gap:1px;margin:10px 0 4px}
+.bits i{height:16px;display:block;opacity:.9;transition:transform .15s,opacity .15s}
+.bits i.z{opacity:.35}
+.bits.focus i{opacity:.12}.bits.focus i.f{opacity:1;transform:scaleY(1.25)}
+.bitsnote{font:500 11.5px "JetBrains Mono",monospace;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+td,th{padding:7px 8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);text-align:left;vertical-align:top}
+th{font:700 11.5px "JetBrains Mono",monospace;color:var(--mut)}
+td.sw{width:14px}td.sw i{display:block;width:12px;height:12px}
+td.b{font:500 12px "JetBrains Mono",monospace;overflow-wrap:anywhere;color:var(--mut)}
+td.v{font-weight:600;white-space:nowrap}
+tr{cursor:default}tr.f td{background:color-mix(in srgb,var(--hi) 45%,transparent)}
+.result{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;margin-top:18px;align-items:start}
+.radar{width:100%;aspect-ratio:1;border:1.5px solid var(--ink);background:var(--paper)}
+.radar circle,.radar line{fill:none;stroke:color-mix(in srgb,var(--ink) 30%,transparent)}
+.radar .ship{fill:var(--pen);stroke:none}
+.radar text{font:700 18px Caveat,cursive;fill:var(--pen)}
+.err{color:var(--red);font:500 13px "JetBrains Mono",monospace}
+.photo{background:#fff;padding:10px 10px 32px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);transform:rotate(-1.2deg);position:relative;margin:26px 0}
+.photo img{display:block;width:100%}
+.photo span{position:absolute;bottom:7px;left:12px;font:700 17px Caveat,cursive;color:#555}
+.lineage{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin:18px 0}
+.lineage div{border:1.5px solid var(--ink);padding:12px;background:var(--card)}
+.lineage b{font-family:"Instrument Serif",serif;font-weight:400;font-size:24px;display:block}
+.lineage span{font:500 12px "JetBrains Mono",monospace;color:var(--mut)}
+.lineage .arrow{font:700 30px Caveat,cursive;color:var(--pen);border:0;background:none;padding:0}
+.notebox{border-left:3px solid var(--pen);padding:6px 0 6px 16px;margin:18px 0}
+@media(max-width:700px){.result{grid-template-columns:1fr}.bits{grid-template-columns:repeat(28,minmax(0,1fr))}.bits i{height:12px}.lineage{grid-template-columns:1fr}.lineage .arrow{transform:rotate(90deg);justify-self:center}td.b{display:none}th.b{display:none}}
+@media(prefers-reduced-motion:reduce){.bits i{transition:none}}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">← field notes</a><button onclick="toggleTheme()">day / night</button></div>
+<article class="page">
+  <div class="date">Honolulu · 2018–2019</div>
+  <h1>Logreader: ship <i>radio</i> to AR</h1>
+  <div class="label">CB-001 · research prototype · team context<br>dAISy VHF receiver · Raspberry Pi Zero W · Node.js · iPhone AR</div>
+  <p>Ships broadcast their identity, position, speed and heading over VHF radio using the Automatic Identification System. Out on a bridge wing or a pier, matching distant hulls to a table of coordinates is guesswork. <mark>I wanted a phone to put a label on each ship you could see.</mark></p>
+  <p>The pipeline: a dual-channel USB dAISy receiver on a headless Raspberry Pi Zero W reads raw 168-bit messages; a decoder unpacks them six bits at a time; a registry of 64,119 vessels, sharded across 14 country-prefix modules so the single 1 GHz core wouldn't stall, turns numbers into names; and each ship is projected into metres around the observer for the AR camera.</p>
+
+  <section class="inst" aria-labelledby="dh">
+    <h3 id="dh">Try it: decode a radio message</h3>
+    <p class="hand" style="margin:0">this is the same unpacking the Pi did, running in your browser</p>
+    <div class="row" id="presets">
+      <button data-p="0" aria-pressed="true">Real test vector</button>
+      <button data-p="1" aria-pressed="false">Synthetic: Honolulu Harbor</button>
+      <button data-p="2" aria-pressed="false">Synthetic: Cebu port</button>
+    </div>
+    <label for="in" class="bitsnote">!AIVDM sentence — edit it and watch the checksum</label>
+    <textarea id="in" spellcheck="false" rows="2"></textarea>
+    <div class="ck" id="ck"></div>
+    <div class="bitsnote">payload characters → 6-bit values</div>
+    <div class="armor" id="armor"></div>
+    <div class="bitsnote">168 bits, coloured by field — hover a row to find its bits</div>
+    <div class="bits" id="bits" aria-hidden="true"></div>
+    <div class="result">
+      <div style="overflow-x:auto"><table><thead><tr><th></th><th>Field</th><th class="b">Bits</th><th>Value</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div><svg class="radar" id="radar" viewBox="0 0 260 260" role="img" aria-label="Ship heading and speed"></svg><p class="bitsnote" id="where"></p></div>
+    </div>
+    <p class="bitsnote" style="margin-top:10px">The real test vector is the widely used gpsd example sentence. The two harbour sentences are generated in the page with fictional MMSIs; they are not recorded traffic.</p>
+  </section>
+
+  <h2>What I'd <i>defend</i></h2>
+  <div class="notebox"><p><b>Sharding the registry.</b> One table of 64,119 vessels in memory was too much for the Pi. Splitting it by the MMSI's country prefix (the first three digits) meant each lookup touched one small module.</p></div>
+  <div class="notebox"><p><b>Metres, not degrees.</b> AR wants a local frame. Positions go through spherical Mercator into right-handed metre space around the observer — x East, −z North.</p></div>
+
+  <h2>What I'd do <i>differently</i></h2>
+  <p>The original 2018 math projected through Mercator, which distorts distances away from the equator. The 2026 exhibition compares it with a modern East-North-Up tangent plane, and keeps the original quirks visible rather than quietly fixing history.</p>
+  <figure class="photo"><img alt="Diagram from the 2026 exhibition: geodetic coordinates to spherical Mercator to AR space" data-img="ais-mercator"><span>from the 2026 exhibition (aisToAR)</span></figure>
+
+  <h2>Who did <i>what</i></h2>
+  <p>Logreader was built in a team research setting in Honolulu, with a written report, demos and a keynote. The notes in the original repository describe my work on the decoder, the GPS and AR pieces, and the report. <mark>The exact division of work will be confirmed before this page is published.</mark></p>
+  <p class="hand">AI note: the 2018–19 code predates AI coding assistants. The 2026 exhibition rebuild is AI-assisted, and says so.</p>
+
+  <h2>Where it <i>went</i></h2>
+  <div class="lineage">
+    <div><b>Logreader</b><span>CB-001 · 2018 · Pi + radio + AR</span></div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div><b>Pelorus</b><span>CB-006 · 2026 · a game with the same AIS math inside</span></div>
+  </div>
+  <p>Seven years later the decoder, the projection and the checksum check became the engine of a children's maritime game. That's my favourite kind of line in a notebook.</p>
+  <p class="bitsnote">Product page on cyclebyte.dev → · 2026 exhibition repository: github.com/ba5eem/aisToAR</p>
+</article>
+<script src="../shared/projects.js"></script>
+<script src="../shared/ais.js"></script>
+<script>
+{
+document.querySelectorAll("img[data-img]").forEach(i=>i.src=IMG(i.dataset.img));
+const P=["!AIVDM,1,1,,B,177KQJ5000G?tO`K>RA1wUbN0TKH,0*5C",
+ AIS.encode({mmsi:366999123,status:5,sog:0,lon:-157.8711,lat:21.3069,cog:0,hdg:92,sec:12}),
+ AIS.encode({mmsi:548000777,status:0,sog:11.4,lon:123.9105,lat:10.2930,cog:214.5,hdg:215,sec:41,channel:"B"})];
+const COL=["#6C8EBF","#9AA0A6","#1F3DA8","#C8483A","#B07CC6","#E39B2D","#7A7A7A","#2E8B57","#3BAE7E","#D96B9B","#8E6C3A","#5E9FA8","#BDBDBD"];
+const $=id=>document.getElementById(id),inp=$("in");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(f,v)=>{switch(f.k){case"mmsi":return v.mmsi+" · "+v.country;case"status":return v.status;case"sog":return v.sog==null?"n/a":v.sog+" kn";case"lon":return v.lon.toFixed(5)+"°";case"lat":return v.lat.toFixed(5)+"°";case"cog":return v.cog==null?"n/a":v.cog+"°";case"hdg":return v.hdg==null?"n/a":v.hdg+"°";case"acc":return f.raw?"high":"low";case"rot":return f.raw===-128?"no information":f.raw;default:return f.raw}};
+function run(){
+ let d;try{d=AIS.decode(inp.value)}catch(e){$("ck").innerHTML=`<span class="err">${esc(e.message)}</span>`;return}
+ $("ck").innerHTML=`checksum given ${d.given} · computed ${d.computed} · <span class="${d.ok?"ok":"bad"}">${d.ok?"valid ✓":"mismatch ✕ — the Pi would drop this"}</span>`;
+ $("armor").innerHTML=[...d.payload].map((c,i)=>`<span data-i="${i}" title="${(c.charCodeAt(0)-48>40?c.charCodeAt(0)-56:c.charCodeAt(0)-48)}">${esc(c)}</span>`).join("");
+ $("bits").innerHTML=[...d.bits.slice(0,168)].map((b,i)=>{const fi=d.fields.findIndex(f=>i>=f.o&&i<f.o+f.l);return `<i data-f="${fi}" class="${b==="0"?"z":""}" style="background:${COL[fi]}"></i>`}).join("");
+ $("tb").innerHTML=d.fields.map((f,i)=>`<tr data-f="${i}"><td class="sw"><i style="background:${COL[i]}"></i></td><td>${f.label}</td><td class="b">${f.bits}</td><td class="v">${esc(fmt(f,d.v))}</td></tr>`).join("");
+ const v=d.v,h=(v.hdg??v.cog??0)*Math.PI/180,len=30+Math.min(v.sog||0,20)*4;
+ $("radar").innerHTML=`<circle cx="130" cy="130" r="110"/><circle cx="130" cy="130" r="70"/><circle cx="130" cy="130" r="30"/><line x1="130" y1="14" x2="130" y2="246"/><line x1="14" y1="130" x2="246" y2="130"/>
+  <line x1="130" y1="130" x2="${(130+Math.sin(h)*len).toFixed(1)}" y2="${(130-Math.cos(h)*len).toFixed(1)}" style="stroke:var(--pen);stroke-width:2;stroke-dasharray:4 4"/>
+  <g transform="translate(130 130) rotate(${(h*180/Math.PI).toFixed(1)})"><path class="ship" d="M0 -16 L7 10 L0 6 L-7 10Z"/></g><text x="16" y="250">N ↑ · ${v.sog??0} kn</text>`;
+ $("where").textContent=`${v.lat.toFixed(4)}°, ${v.lon.toFixed(4)}° · MID ${v.mid} (${v.country}) — the country prefix decided which registry shard to open.`;
+}
+const bitsEl=$("bits");
+$("tb").addEventListener("mouseover",e=>{const r=e.target.closest("tr");if(!r)return;bitsEl.classList.add("focus");bitsEl.querySelectorAll("i").forEach(i=>i.classList.toggle("f",i.dataset.f===r.dataset.f));document.querySelectorAll("#tb tr").forEach(x=>x.classList.toggle("f",x===r))});
+$("tb").addEventListener("mouseleave",()=>{bitsEl.classList.remove("focus");document.querySelectorAll("#tb tr").forEach(x=>x.classList.remove("f"))});
+$("presets").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#presets button").forEach(x=>x.setAttribute("aria-pressed",x===b));inp.value=P[+b.dataset.p];run()};
+inp.addEventListener("input",run);
+inp.value=P[0];run();
+}
+</script>
+</body>
+</html>

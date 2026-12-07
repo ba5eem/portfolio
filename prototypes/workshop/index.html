@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyclebyte — Open Workshop</title>
+<meta name="description" content="Ecosystem companion page: Cyclebyte as an open workshop, with a split-flap status board of every catalogued project and a logbook of recorded milestones.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a workshop with the door open: what is on the bench today
+   IDEA   the company page is a status board, not a brochure
+   PICTURE a split-flap board that settles on each project's recorded status
+   COLOUR board black with amber flaps; paper in light mode
+   TYPE   Space Grotesk + JetBrains Mono
+   LAYOUT board, then the logbook; rows become cards on phones */
+:root{color-scheme:light dark;--bg:light-dark(#EFEDE6,#0B0B0A);--ink:light-dark(#151513,#ECEAE2);--mut:light-dark(#66645C,#8F8C82);--board:light-dark(#1A1A18,#141412);--flap:light-dark(#262623,#1E1E1B);--amb:#F2B33D;--grn:#5FD38D;--fine:light-dark(#D3D0C6,#2A2925)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font:500 12.5px/1.5 "JetBrains Mono",monospace}
+.w{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:20px;text-decoration:none}
+nav .links{display:flex;gap:18px;align-items:center}
+nav button{all:unset;cursor:pointer}
+h1{font-weight:700;font-size:clamp(44px,7vw,104px);line-height:.92;letter-spacing:-.04em;margin:40px 0 14px;max-width:11em}
+.lead{font-size:clamp(19px,1.8vw,23px);max-width:34em;margin:0 0 34px;color:var(--mut)}
+.lead b{color:var(--ink);font-weight:500}
+.board{background:var(--board);color:#EDE8DA;border-radius:10px;padding:20px 22px 14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.bh{display:flex;justify-content:space-between;font:700 11px "JetBrains Mono",monospace;color:#8E897A;letter-spacing:.08em;padding-bottom:10px;border-bottom:1px solid #2C2B27}
+.row{display:grid;grid-template-columns:5.5rem 13rem minmax(0,1fr) 12.5rem 1.2rem;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #2C2B27;text-decoration:none;color:inherit}
+.row:last-child{border-bottom:0}
+.row:hover .fl span,.row:focus-visible .fl span{background:#34332E}
+.row:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+.head{color:#8E897A;font:700 10.5px "JetBrains Mono",monospace;letter-spacing:.08em;border-bottom:1px solid #2C2B27}
+.fl{display:flex;flex-wrap:nowrap;gap:2px}
+.fl.sm{flex-wrap:wrap}
+.fl span{display:inline-grid;place-items:center;width:.82em;height:1.32em;background:var(--flap);border-radius:2px;font:700 19px "JetBrains Mono",monospace;color:#EDE8DA;position:relative;transition:background .2s}
+.fl span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0006}
+.fl.sm span{font-size:14px;width:.8em}
+.fl.am span{color:var(--amb)}
+.st{font:500 14px/1.35 "JetBrains Mono",monospace;color:#CFC9B8}
+.lamp{width:12px;height:12px;border-radius:50%;background:#3A3832;justify-self:end}
+.lamp.on{background:var(--grn);box-shadow:0 0 10px var(--grn)}
+.lamp.wip{background:var(--amb);box-shadow:0 0 10px var(--amb);animation:blink 2.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:#8E897A;font:500 11.5px "JetBrains Mono",monospace;padding-top:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+section{padding:70px 0 0}
+h2{font-weight:700;font-size:clamp(32px,3.6vw,48px);letter-spacing:-.03em;margin:0 0 6px}
+.log{list-style:none;margin:20px 0 0;padding:0;border-top:2px solid var(--ink)}
+.log li{display:grid;grid-template-columns:9em 6em minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--fine)}
+.log time{font:700 13px "JetBrains Mono",monospace}
+.log .id{font:500 12.5px "JetBrains Mono",monospace;color:var(--mut)}
+.door{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:70px 0 90px}
+.door a{border:1.5px solid var(--ink);padding:20px;text-decoration:none;border-radius:4px}
+.door a:hover{background:var(--ink);color:var(--bg)}
+.door b{display:block;font-size:21px;margin-top:4px}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.row .c-no{grid-column:1}.row .c-lamp{grid-column:2;grid-row:1}.row .c-name{grid-column:1/-1}.row .c-st,.row .c-pl{grid-column:1/-1}.head{display:none}.log li{grid-template-columns:1fr;gap:2px}.door{grid-template-columns:1fr}nav .links a{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+  <nav><a class="brand" href="#" id="brand">Cyclebyte</a><div class="links mono"><a href="#board">Bench</a><a href="#log">Logbook</a><a href="#door">Bring a project</a><button onclick="toggleTheme()" aria-label="Toggle theme">◐</button></div></nav>
+  <h1>The workshop door is open.</h1>
+  <p class="lead">Cyclebyte is one engineer's software company. <b>Everything on the bench is listed here, with its real status</b>: what is live, what is waiting on review, what is still being built. Client work is paid, scoped and contracted; none is published yet.</p>
+  <div class="board" id="board" role="table" aria-label="Project status board">
+    <div class="bh"><span>CYCLEBYTE · ON THE BENCH</span><span id="clock">UTC+8</span></div>
+    <div class="row head" role="row"><span role="columnheader">NO.</span><span role="columnheader">PROJECT</span><span role="columnheader">LAST RECORDED</span><span role="columnheader">PLATFORM</span><span></span></div>
+    <div id="rows"></div>
+    <div class="legend"><span><i style="background:var(--grn)"></i>live</span><span><i style="background:var(--amb)"></i>in progress or in review</span><span><i style="background:#3A3832"></i>archived</span><span>Statuses from each repository · 2026-12</span></div>
+  </div>
+
+  <section id="log">
+    <h2>Logbook</h2>
+    <p class="lead" style="margin:0">Only milestones recorded in a repository. Undated entries stay undated.</p>
+    <ol class="log" id="logl"></ol>
+  </section>
+
+  <div class="door" id="door">
+    <a href="../baseem-b/index.html"><span class="mono">baseem.dev</span><b>The engineer's field notes →</b></a>
+    <a href="https://github.com/ba5eem"><span class="mono">Source</span><b>Public repositories →</b></a>
+    <a href="#"><span class="mono">projects@cyclebyte.dev (placeholder)</span><b>Bring a project to the bench →</b></a>
+  </div>
+</div>
+<script src="../shared/projects.js"></script>
+<script src="../shared/cyclebyte.js"></script>
+<script>
+{
+document.getElementById("brand").insertAdjacentHTML("afterbegin",cbMark(26));
+const REC={
+ "CB-001":["Archived 2018–19 · 2026 exhibition rebuild","off","PI · iPHONE"],
+ "CB-002":["In development · design mockups only","wip","iOS"],
+ "CB-003":["Live at eleve.cyclebyte.dev","on","WEB · iPHONE"],
+ "CB-004":["Web live · iOS release candidate","wip","iPHONE · WEB"],
+ "CB-005":["Live · iOS guest app in App Store review","wip","WEB · iOS"],
+ "CB-006":["In development · ~6,000 lines of Swift","wip","iPHONE · iPAD"]};
+const flap=(t,cls="")=>`<span class="fl ${cls}" data-t="${t}" aria-label="${t}">${[...t].map(()=>"<span> </span>").join("")}</span>`;
+document.getElementById("rows").innerHTML=PROJECTS.map(p=>{const r=REC[p.id];return `<a class="row" role="row" href="${p.slug==="conspectus"?"../cyclebyte-b/project.html":p.slug==="matchroom"?"../cyclebyte-a/project.html":p.slug==="eleve"?"../cyclebyte-c/project.html":p.slug==="logreader"?"../baseem-b/project.html":"#"}"><span class="c-no">${flap(p.id.replace("CB-",""),"am")}</span><span class="c-name">${flap(p.name.toUpperCase().normalize("NFD").replace(/[̀-ͯ]/g,""))}</span><span class="c-st st">${r[0]}</span><span class="c-pl">${flap(r[2],"sm")}</span><span class="c-lamp lamp ${r[1]}" title="${r[1]}"></span></a>`}).join("");
+const CH="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll(".fl").forEach((f,k)=>{const t=f.dataset.t,cells=[...f.children];cells.forEach((c,i)=>{const target=t[i]===" "?" ":t[i];if(reduce){c.textContent=target;return}let n=6+((i*7+k*3)%9);const tick=()=>{if(n--<=0){c.textContent=target;return}c.textContent=CH[Math.floor(Math.random()*CH.length)];setTimeout(tick,45+k*4)};setTimeout(tick,120+k*60+i*25)})});
+const L=[["2018–2019","CB-001","Logreader built with a research team in Honolulu: ship radio decoded on a Raspberry Pi, shown in iPhone AR."],
+ ["Undated","CB-002","Portion Size PWA: the predecessor whose 36 capabilities Nouri carries over."],
+ ["2026","CB-006","Pelorus begins, growing a maritime game from Logreader's AIS work."],
+ ["2026","CB-003","Elevé goes live on the web, MIT-licensed, with no account."],
+ ["2026","CB-004","Matchroom web version live; iOS build reaches release candidate."],
+ ["2026-12-05","CB-005","Conspectus iOS guest app submitted to App Store review."]];
+document.getElementById("logl").innerHTML=L.slice().reverse().map(e=>`<li><time>${e[0]}</time><span class="id">${e[1]}</span><span>${e[2]}</span></li>`).join("");
+}
+</script>
+</body>
+</html>

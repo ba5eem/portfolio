@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseem — Field Notes</title>
+<meta name="description" content="Prototype B for baseem.dev: a sideways engineering notebook of dated field notes and self-drawing sketches.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  curious, warm, first person, a little playful
+   IDEA   an engineering computation pad: green grid paper, red margin, ballpoint notes
+   PICTURE each spread carries a sketch that draws itself in pencil when you turn to it
+   COLOUR pad green paper, graphite ink, ballpoint blue, one highlighter
+   TYPE   Instrument Serif (headings), Caveat (handwritten notes), Source Serif 4 (text)
+   LAYOUT horizontal spreads (two pages) that snap; one page per screen on phones */
+:root{color-scheme:light dark;--paper:light-dark(#EAF1E1,#141A17);--grid:light-dark(#CFDEC4,#223029);--ink:light-dark(#24282A,#E4EAE2);--mut:light-dark(#566057,#9BAA9F);--pen:light-dark(#1F3DA8,#9DB4FF);--red:light-dark(#C8483A,#FF8F80);--hi:light-dark(#F7E463,#5C5320);--desk:light-dark(#D5DECD,#0C100E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+a{color:var(--pen)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(3vw,16px);flex-wrap:wrap}
+.bar .who{font-family:"Instrument Serif",serif;font-size:24px;line-height:1}
+.bar .who small{font:500 12px "JetBrains Mono",monospace;color:var(--mut);margin-left:10px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs button{all:unset;cursor:pointer;font:700 19px Caveat,cursive;color:var(--mut);padding:6px 12px 4px;border-radius:6px 6px 0 0;background:color-mix(in srgb,var(--paper) 55%,transparent);white-space:nowrap}
+.tabs button[aria-current=true]{background:var(--paper);color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--pen)}
+.book{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:0;padding:0 max(3vw,16px)}
+.book::-webkit-scrollbar{display:none}
+.spread{flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template-columns:1fr 1fr;padding:6px 0 10px}
+.page{background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;padding:clamp(22px,3.4vw,52px);position:relative;overflow:auto;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.page.l{border-radius:4px 0 0 4px;border-right:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.page.l::before{content:"";position:absolute;top:0;bottom:0;left:clamp(14px,2.2vw,34px);border-left:1.5px solid var(--red);opacity:.55}
+.page.r{border-radius:0 4px 4px 0;box-shadow:inset 18px 0 22px -18px rgba(0,0,0,.18)}
+.date{font:700 22px Caveat,cursive;color:var(--pen)}
+h1,h2{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.01em;margin:0 0 14px}
+h1{font-size:clamp(54px,7vw,104px);line-height:.92}
+h1 i,h2 i{color:var(--pen)}
+h2{font-size:clamp(34px,3.6vw,52px);line-height:1}
+p{margin:0 0 14px;max-width:34em}
+.hand{font:500 24px/1.25 Caveat,cursive;color:var(--pen)}
+mark{background:linear-gradient(transparent 55%,var(--hi) 55%);color:inherit;padding:0 2px}
+.sticky{position:absolute;right:8%;bottom:10%;width:230px;background:var(--hi);color:#2a2510;padding:16px 18px;transform:rotate(2.5deg);font:700 22px/1.2 Caveat,cursive;box-shadow:0 8px 18px -10px rgba(0,0,0,.4)}
+:root[data-theme=dark] .sticky{color:#F5EFC8}
+.sketch{width:100%;height:100%;min-height:260px}
+.sketch path,.sketch circle,.sketch line,.sketch rect{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sketch .pen{stroke:var(--pen)}
+.sketch .fillhi{fill:var(--hi);stroke:none;opacity:.9}
+.sketch text{font:700 20px Caveat,cursive;fill:var(--pen);stroke:none}
+.draw path,.draw circle,.draw line,.draw rect{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.drawn path,.drawn circle,.drawn line,.drawn rect{transition:stroke-dashoffset 1.6s cubic-bezier(.6,.1,.3,1);stroke-dashoffset:0}
+.photo{background:#fff;padding:10px 10px 30px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);transform:rotate(-2deg);max-width:260px;position:relative}
+.photo img{display:block;width:100%}
+.photo::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;transform:translateX(-50%) rotate(3deg);background:color-mix(in srgb,var(--hi) 60%,#fff);opacity:.75}
+.photo span{position:absolute;bottom:6px;left:10px;font:700 17px Caveat,cursive;color:#555}
+.label{border:1.5px solid var(--ink);background:color-mix(in srgb,var(--paper) 80%,#fff);padding:10px 12px;font:500 12px/1.5 "JetBrains Mono",monospace;max-width:300px;margin-top:14px}
+.label b{font-family:"Instrument Serif",serif;font-weight:400;font-size:22px;display:block}
+.more{display:inline-block;margin-top:10px;font:700 22px Caveat,cursive;color:var(--pen);text-decoration:none;border-bottom:2px solid var(--pen)}
+.drawer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.spec{border:1.5px solid var(--ink);padding:12px;background:color-mix(in srgb,var(--paper) 70%,#fff);display:grid;gap:6px;text-decoration:none;color:inherit;transition:transform .2s}
+:root[data-theme=dark] .spec,:root[data-theme=dark] .label{background:color-mix(in srgb,var(--paper) 85%,#000)}
+.spec:hover{transform:rotate(-1deg) translateY(-2px)}
+.spec .g{color:var(--ink)}
+.spec b{font-family:"Instrument Serif",serif;font-weight:400;font-size:22px}
+.spec span{font:500 11.5px/1.4 "JetBrains Mono",monospace;color:var(--mut)}
+ul.q{list-style:none;padding:0;margin:0}
+ul.q li{font:500 25px/1.25 Caveat,cursive;padding:8px 0 8px 30px;position:relative}
+ul.q li::before{content:"?";position:absolute;left:0;color:var(--red);font-weight:700}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:6px max(3vw,16px) 12px;gap:12px}
+.foot button{all:unset;cursor:pointer;font:700 22px Caveat,cursive;color:var(--ink);padding:8px 14px;min-height:28px}
+.foot button:focus-visible{outline:2px solid var(--pen)}
+.foot .pg{font:500 12px "JetBrains Mono",monospace;color:var(--mut)}
+@media(max-width:820px){
+ body{overflow:auto;display:block;height:auto}
+ .book{display:block;overflow:visible;padding:0 12px}
+ .spread{grid-template-columns:1fr;padding:0 0 18px}
+ .page.l,.page.r{border-radius:4px;border-right:0;box-shadow:none}
+ .page.r{margin-top:2px}
+ .tabs{display:none}.foot{display:none}
+ .sticky{position:relative;right:auto;bottom:auto;margin:22px 0 0 auto}
+ .drawer{grid-template-columns:1fr 1fr}
+ .sketch{min-height:220px}
+}
+@media(prefers-reduced-motion:reduce){.drawn path,.drawn circle,.drawn line,.drawn rect{transition:none}.spec{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="who">Baseem Missaghi<small>software engineer · open to full-time roles</small></div>
+  <nav class="tabs" id="tabs" aria-label="Notebook sections"></nav>
+  <button onclick="toggleTheme()" style="all:unset;cursor:pointer;font:500 12px 'JetBrains Mono',monospace;color:var(--mut)">day / night</button>
+</header>
+
+<main class="book" id="book" tabindex="0" aria-label="Notebook, scroll sideways">
+  <section class="spread" data-tab="Cover">
+    <div class="page l">
+      <div class="date">kept since 2017</div>
+      <h1>Field notes<br>on <i>building</i><br>things</h1>
+      <p>I'm a software engineer. These are the notes I keep while building: what I was curious about, what broke, and what I'd do differently. Turn the page →</p>
+    </div>
+    <div class="page r">
+      <svg class="sketch draw" viewBox="0 0 520 420" data-sk="cover"></svg>
+      <div class="sticky">US citizen · Cebu, UTC+8<br>open to full-time roles<br>hello@baseem.dev</div>
+    </div>
+  </section>
+
+  <section class="spread" data-tab="Honolulu 2018">
+    <div class="page l">
+      <div class="date">Honolulu · 2018</div>
+      <h2>Can you <i>see</i> a ship's radio?</h2>
+      <p>Every ship broadcasts who and where it is on 162 MHz. On a bridge wing you still have to match a table of coordinates to the hulls you can see. I wanted the phone to do the matching.</p>
+      <p>A tiny Raspberry Pi, a radio receiver and a lot of bit-twiddling: <mark>168-bit messages, unpacked six bits at a time</mark>, looked up in a registry of 64,119 vessels split into 14 pieces so a 1 GHz chip wouldn't stall.</p>
+      <a class="more" href="project.html">Read the full entry →</a>
+    </div>
+    <div class="page r"><svg class="sketch draw" viewBox="0 0 520 420" data-sk="radio"></svg>
+      <div class="label"><b>Logreader</b>CB-001 · research prototype · 2018–19<br>Pi Zero W · dAISy · Node.js · iPhone AR</div></div>
+  </section>
+
+  <section class="spread" data-tab="Isolation">
+    <div class="page l">
+      <div class="date">2026 · Conspectus</div>
+      <h2>Build it, then <i>destroy</i> it, with proof</h2>
+      <p>Researchers need a live map of their devices for a few days, then their data, then nothing left behind. So every event gets its own little world: database, worker, network, volume.</p>
+      <p>When it ends, each piece is removed and checked. <mark>The receipt is signed</mark>, so anyone can verify it offline. I learned more about disks than I meant to: provisioning was slow because of fsync, not CPU.</p>
+      <p class="hand">AI agent wrote most of the code. I wrote the rules it couldn't break.</p>
+    </div>
+    <div class="page r"><svg class="sketch draw" viewBox="0 0 520 420" data-sk="boxes"></svg>
+      <div class="label"><b>Conspectus</b>CB-005 · live · 46 decision records</div></div>
+  </section>
+
+  <section class="spread" data-tab="Matchroom">
+    <div class="page l">
+      <div class="date">2026 · Matchroom</div>
+      <h2>A hundred <i>opponents</i>, none of them real</h2>
+      <p>An offline backgammon app with a proper engine — Open Sage, used under its open licence — and a roster of 100 fictional players calibrated to different strengths.</p>
+      <p>The rule I liked most: <mark>dice are explicit</mark> in the game logic, so any position can be replayed exactly in a test. 169 tests in 27 suites at release-candidate time.</p>
+    </div>
+    <div class="page r" style="display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center">
+      <svg class="sketch draw" viewBox="0 0 520 420" data-sk="board"></svg>
+      <figure class="photo" style="width:150px;margin:0"><img alt="Matchroom match screen on iPhone" data-img="mr-board"><span>the real thing</span></figure>
+    </div>
+  </section>
+
+  <section class="spread" data-tab="Nouri">
+    <div class="page l">
+      <div class="date">2026 · Nouri</div>
+      <h2>Every meal is a <i>shape</i></h2>
+      <p>Food diaries feel like accounting. What if logging lunch dropped shapes onto a plate instead — the nutrition science one tap away for anyone curious?</p>
+      <p>It works offline with the whole USDA food database inside (6,754 foods). <mark>The original data called solid fats "fat"</mark>; I matched real saturated fat by food code instead.</p>
+    </div>
+    <div class="page r" style="display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center">
+      <figure class="photo" style="width:170px;margin:0"><img alt="Nouri design mockup: Today screen with a plate" data-img="nouri-today"><span>design mockup</span></figure>
+      <svg class="sketch draw" viewBox="0 0 520 420" data-sk="plate"></svg>
+    </div>
+  </section>
+
+  <section class="spread" data-tab="Specimens">
+    <div class="page l">
+      <div class="date">the drawer</div>
+      <h2>Specimens</h2>
+      <p>Everything, labelled. Numbers are shared with cyclebyte.dev, where the same projects are described for the people who use them.</p>
+      <p class="hand">Kinds: research prototype · independent product. No client work shown here yet.</p>
+    </div>
+    <div class="page r"><div class="drawer" id="drawer"></div></div>
+  </section>
+
+  <section class="spread" data-tab="Questions">
+    <div class="page l">
+      <div class="date">still open</div>
+      <h2>Questions I'm <i>chasing</i></h2>
+      <ul class="q">
+        <li>How far can one engineer and AI agents go while every claim stays checkable?</li>
+        <li>What's the smallest honest system that survives production?</li>
+        <li>Can a game teach real radio protocols to a seven-year-old?</li>
+      </ul>
+    </div>
+    <div class="page r">
+      <h2>Write to me</h2>
+      <p>I'm looking for a full-time role on a team that ships software people depend on.</p>
+      <p style="font-size:22px">hello@baseem.dev <small style="color:var(--mut)">(placeholder)</small><br><a href="https://github.com/ba5eem">github.com/ba5eem</a><br>Résumé (PDF)</p>
+      <p class="hand">Also: I run Cyclebyte, a small software company → cyclebyte.dev</p>
+    </div>
+  </section>
+</main>
+<footer class="foot"><button id="prev" aria-label="Previous spread">← back</button><span class="pg" id="pg"></span><button id="next" aria-label="Next spread">turn →</button></footer>
+
+<script src="../shared/projects.js"></script>
+<script>
+{
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const j=(v,a=2.2)=>(v+(rnd()-.5)*a).toFixed(1);
+/* rough line: two slightly different passes, like a pencil */
+const L=(x1,y1,x2,y2,c="")=>{let o="";for(let p=0;p<2;p++){const mx=(x1+x2)/2,my=(y1+y2)/2;o+=`<path class="${c}" d="M${j(x1)} ${j(y1)} Q${j(mx,4)} ${j(my,4)} ${j(x2)} ${j(y2)}"/>`}return o};
+const C=(cx,cy,r,c="")=>{let d="";for(let i=0;i<=26;i++){const a=i/24*Math.PI*2,rr=r+(rnd()-.5)*r*.06;d+=(i?"L":"M")+(cx+Math.cos(a)*rr).toFixed(1)+" "+(cy+Math.sin(a)*rr).toFixed(1)}return `<path class="${c}" d="${d}"/>`};
+const R=(x,y,w,h,c="")=>L(x,y,x+w,y,c)+L(x+w,y,x+w,y+h,c)+L(x+w,y+h,x,y+h,c)+L(x,y+h,x,y,c);
+const T=(x,y,t)=>`<text x="${x}" y="${y}">${t}</text>`;
+const SK={
+ cover:()=>{seed=3;let o=L(20,300,500,300)+L(40,318,480,318)+C(400,180,46,"pen");
+  o+=L(120,300,140,262)+L(140,262,250,262)+L(250,262,270,300)+R(170,226,56,36)+L(198,226,198,196)+L(198,196,214,204);
+  for(let i=1;i<4;i++)o+=`<path d="M${198+i*14} ${190-i*12} q${i*10} ${-i*6} ${i*20} 0" />`;
+  for(let i=0;i<6;i++)o+=L(40+i*70,345+(i%2)*8,80+i*70,345+(i%2)*8);
+  return o+T(270,140,"ships talk on 162 MHz")+T(40,395,"→ everything starts with a question")},
+ radio:()=>{seed=5;let o="";const xs=[40,150,260,370];const lab=["dAISy radio","Pi Zero W","decoder + 14 shards","iPhone AR"];
+  xs.forEach((x,i)=>{o+=R(x,160,96,70,i===3?"pen":"");o+=T(x,262,lab[i]);if(i<3)o+=L(x+96,195,x+110,195)+L(x+104,189,x+110,195)+L(x+104,201,x+110,195)});
+  for(let i=1;i<4;i++)o+=`<path class="pen" d="M${88-i*12} ${150-i*10} q${i*12} ${-i*14} ${i*24} 0"/>`;
+  o+=L(388,180,448,180,"pen")+L(400,200,436,200,"pen")+C(418,214,6,"pen");
+  return o+T(30,90,"!AIVDM,1,1,,B,177KQJ5…")+T(300,340,"x East, −z North")+L(300,348,470,348)},
+ boxes:()=>{seed=9;let o=R(40,60,180,280)+T(54,52,"control plane — always on");
+  ["API","orchestrator","control db"].forEach((t,i)=>{o+=R(60,90+i*80,140,54);o+=T(76,124+i*80,t)});
+  o+=R(290,90,180,210,"pen")+T(300,82,"one event");["postgis","worker","network","volume"].forEach((t,i)=>{o+=R(306,106+i*46,148,34,"pen");o+=T(316,130+i*46,t)});
+  o+=L(200,170,290,170)+L(282,164,290,170)+L(282,176,290,170)+L(280,330,480,380,"pen")+L(480,330,280,380,"pen");
+  return o+T(300,404,"…then gone, 404 ✓ ×4")},
+ board:()=>{seed=13;let o=R(30,50,460,320)+L(260,50,260,370);
+  for(let i=0;i<12;i++){const x=40+i*37+(i>5?22:0);o+=`<path d="M${j(x)} 52 L${j(x+16)} 190 L${j(x+32)} 52"/>`;o+=`<path d="M${j(x)} 368 L${j(x+16)} 230 L${j(x+32)} 368"/>`}
+  [[56,72],[56,100],[56,128],[204,72],[204,100]].forEach(p=>o+=C(p[0],p[1],12,"pen"));
+  o+=R(330,190,30,30)+R(370,196,30,30)+C(345,205,3)+C(380,206,3)+C(390,216,3);
+  return o+T(300,410,"dice are explicit → replayable")},
+ plate:()=>{seed=17;let o=C(250,210,150)+C(250,210,124);
+  o+=`<path class="fillhi" d="M190 170 q20 -40 50 -6 q30 30 -8 54 q-50 10 -42 -48z"/>`;
+  o+=C(300,170,28,"pen")+L(220,260,280,250,"pen")+L(280,250,262,290,"pen")+L(262,290,220,260,"pen")+C(310,250,20);
+  return o+T(40,400,"lunch = shapes, not numbers")+T(360,60,"6,754 foods, offline")}
+};
+const sks=[...document.querySelectorAll("svg[data-sk]")];
+sks.forEach(s=>{s.innerHTML=SK[s.dataset.sk]();s.querySelectorAll("path,circle,line,rect").forEach(e=>{try{e.style.setProperty("--len",Math.ceil(e.getTotalLength()+2))}catch(_){} })});
+document.querySelectorAll("img[data-img]").forEach(i=>i.src=IMG(i.dataset.img));
+document.getElementById("drawer").innerHTML=PROJECTS.map(p=>`<a class="spec" href="${p.slug==="logreader"?"project.html":"#"}"><span class="g">${glyph(p.id,44)}</span><b>${p.name}</b><span>${p.id} · ${p.years}<br>${p.kindLabel}</span></a>`).join("");
+
+const book=document.getElementById("book"),spreads=[...book.querySelectorAll(".spread")],tabs=document.getElementById("tabs"),pg=document.getElementById("pg");
+tabs.innerHTML=spreads.map((s,i)=>`<button data-i="${i}">${s.dataset.tab}</button>`).join("");
+const go=i=>{i=Math.max(0,Math.min(spreads.length-1,i));spreads[i].scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",inline:"center",block:"nearest"})};
+const cur=()=>Math.round(book.scrollLeft/book.clientWidth);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=spreads.indexOf(e.target);e.target.querySelectorAll("svg.draw").forEach(s=>s.classList.add("drawn"));
+ tabs.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-current",k===i));pg.textContent=`spread ${i+1} of ${spreads.length}`}}),{root:innerWidth>820?book:null,threshold:.55});
+spreads.forEach(s=>io.observe(s));
+tabs.onclick=e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)};
+document.getElementById("prev").onclick=()=>go(cur()-1);document.getElementById("next").onclick=()=>go(cur()+1);
+addEventListener("keydown",e=>{if(innerWidth<=820)return;if(e.key==="ArrowRight"){e.preventDefault();go(cur()+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(cur()-1)}});
+let lock=0;book.addEventListener("wheel",e=>{if(innerWidth<=820||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const pgEl=e.target.closest(".page");if(pgEl&&pgEl.scrollHeight>pgEl.clientHeight+4)return;e.preventDefault();const t=Date.now();if(t-lock<650)return;lock=t;go(cur()+(e.deltaY>0?1:-1))},{passive:false});
+}
+</script>
+</body>
+</html>

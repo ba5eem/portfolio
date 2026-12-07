@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyclebyte — Capability Statement</title>
+<meta name="description" content="Prototype B for cyclebyte.dev: a Swiss-style capability statement as a website, with an open vendor checklist and a toggle that turns the page into an A4 document.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  institutional, exact, unafraid of gaps
+   IDEA   a government-style capability statement set in International Typographic Style
+   PICTURE the giant wordmark over a strict grid, and the vendor checklist that admits what isn't done
+   COLOUR white, black, Swiss red, one grey
+   TYPE   Archivo (expanded 800 for display, normal width for text) + JetBrains Mono for identifiers
+   LAYOUT 12-column grid, flush left; "A4" mode re-flows the same content into a printable sheet */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0E0E0E);--ink:light-dark(#0A0A0A,#F2F2F0);--mut:light-dark(#6B6B6B,#9C9C98);--red:light-dark(#D7001F,#FF5468);--rule:light-dark(#0A0A0A,#F2F2F0);--fine:light-dark(#E3E3E3,#2A2A2A);--desk:light-dark(#DADAD6,#050505)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,Helvetica,Arial,sans-serif;font-stretch:100%;overflow-x:clip;transition:background .5s}
+a{color:inherit}
+.mono{font:500 12.5px/1.5 "JetBrains Mono",monospace}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px max(3vw,16px);flex-wrap:wrap}
+.bar b{font-stretch:125%;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.bar nav{display:flex;gap:18px;flex-wrap:wrap}
+.bar nav a{text-decoration:none;font-weight:600;font-size:15px}
+.mode{display:flex;border:2px solid var(--ink)}
+.mode button{all:unset;cursor:pointer;padding:8px 12px;font:700 12.5px "JetBrains Mono",monospace;min-height:20px}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mode button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.doc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;padding:0 max(3vw,16px);max-width:1440px;margin:0 auto;transition:all .6s cubic-bezier(.6,.1,.2,1)}
+.mast{grid-column:1/-1;padding:40px 0 18px;border-bottom:3px solid var(--rule)}
+.mast h1{font-stretch:125%;font-weight:900;font-size:clamp(40px,14.5vw,220px);line-height:.8;letter-spacing:-.045em;margin:0}
+.mast .cs{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:20px;flex-wrap:wrap}
+.mast .cs p{font-size:clamp(20px,2vw,28px);line-height:1.2;max-width:28em;margin:0;font-weight:500}
+.mast .tag{font:700 13px "JetBrains Mono",monospace;background:var(--red);color:#fff;padding:6px 10px;white-space:nowrap}
+section{grid-column:span 12;display:grid;grid-template-columns:subgrid;border-bottom:1px solid var(--rule);padding:28px 0 34px}
+section>.n{grid-column:1/3;font-stretch:125%;font-weight:800;font-size:clamp(40px,5vw,72px);line-height:.85;color:var(--red)}
+section>.h{grid-column:3/6}
+section>.b{grid-column:6/-1}
+section h2{font-stretch:110%;font-weight:800;font-size:clamp(24px,2.2vw,32px);line-height:1.05;margin:4px 0 0;letter-spacing:-.01em}
+section p{margin:0 0 12px;max-width:44em}
+.comp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.comp div{border-top:2px solid var(--rule);padding:12px 0 16px}
+.comp b{display:block;font-size:19px;font-weight:700}
+.comp span{color:var(--mut);font-size:15px}
+.comp a{font:500 12px "JetBrains Mono",monospace;color:var(--red)}
+.diff{list-style:none;margin:0;padding:0;counter-reset:d}
+.diff li{display:grid;grid-template-columns:3em minmax(0,1fr);border-top:1px solid var(--fine);padding:12px 0;counter-increment:d}
+.diff li::before{content:counter(d,upper-alpha);font-weight:800;color:var(--red);font-stretch:125%}
+.diff b{font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font:700 11.5px "JetBrains Mono",monospace;padding:8px 10px 8px 0;border-bottom:2px solid var(--rule)}
+td{padding:11px 10px 11px 0;border-bottom:1px solid var(--fine);vertical-align:top}
+td.id{font:700 12px "JetBrains Mono",monospace;white-space:nowrap}
+td a{color:var(--red);font-weight:700}
+.scroll{overflow-x:auto}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.chk div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;border-top:1px solid var(--fine);padding:10px 0;align-items:baseline}
+.chk em{font:700 11.5px "JetBrains Mono",monospace;font-style:normal;white-space:nowrap;padding:3px 7px;border:1.5px solid currentColor}
+.chk .y em{color:var(--ink);background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chk .n em{color:var(--red)}
+.chk .p em{color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.steps div{border-top:6px solid var(--ink);padding:10px 12px 0 0}
+.steps div:nth-child(3){border-color:var(--red)}
+.steps b{display:block;font-stretch:115%;font-weight:800;font-size:18px}
+.steps span{font-size:14.5px;color:var(--mut)}
+.contact{overflow-wrap:anywhere;font-stretch:125%;font-weight:800;font-size:clamp(22px,3.4vw,48px);line-height:1;letter-spacing:-.02em}
+footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding:16px 0 40px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+/* A4 mode: the same document, re-flowed to a printable sheet */
+body.a4{background:var(--desk)}
+body.a4 .doc{max-width:794px;background:var(--bg);margin:28px auto 60px;padding:44px 48px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);gap:0 14px;font-size:12.5px;line-height:1.4}
+body.a4 .mast{padding:0 0 10px}
+body.a4 .mast h1{font-size:96px}
+body.a4 .mast .cs p{font-size:15px}
+body.a4 section{padding:12px 0 14px}
+body.a4 section>.n{font-size:28px}
+body.a4 section h2{font-size:15px}
+body.a4 section>.h{grid-column:3/5}body.a4 section>.b{grid-column:5/-1}
+body.a4 .comp b,body.a4 .steps b{font-size:13px}body.a4 .comp span,body.a4 .steps span{font-size:11.5px}
+body.a4 table{font-size:11.5px}body.a4 .contact{font-size:24px}
+body.a4 .hideA4{display:none}
+body.a4 .a4note{display:block}
+.a4note{display:none;grid-column:1/-1;font:500 10.5px "JetBrains Mono",monospace;color:var(--mut);padding-top:10px}
+@media(max-width:900px){section>.n{grid-column:1/-1;margin-bottom:6px}section>.h{grid-column:1/-1;margin-bottom:12px}section>.b{grid-column:1/-1}.steps{grid-template-columns:1fr 1fr}.chk,.comp{grid-template-columns:1fr}body.a4 .doc{padding:22px 18px;margin:12px}body.a4 .mast h1{font-size:64px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <b>Cyclebyte</b>
+  <nav class="hideA4"><a href="#s2">Capabilities</a><a href="#s4">Performance</a><a href="#s6">Vendor checklist</a><a href="#s7">Contact</a></nav>
+  <div class="mode" role="group" aria-label="View as"><button id="mw" aria-pressed="true">Web</button><button id="ma" aria-pressed="false">A4 document</button><button onclick="toggleTheme()" aria-label="Toggle theme">◐</button></div>
+</div>
+<main class="doc" id="doc">
+  <div class="mast">
+    <h1>Cyclebyte</h1>
+    <div class="cs"><p>Capability statement. A small, founder-led software company that designs, builds, verifies and maintains software for organisations — and publishes its own apps as evidence.</p><span class="tag">Rev. 2026-12</span></div>
+  </div>
+
+  <section id="s1"><div class="n">01</div><div class="h"><h2>Overview</h2></div><div class="b">
+    <p>Cyclebyte LLC is run by its founder, software engineer Baseem Missaghi, from Cebu, Philippines (UTC+8), available across US and Asia-Pacific working hours. There's no sales layer: the person who scopes your project is the person who builds it.</p>
+    <p class="mono" style="color:var(--mut)">Size: one founder-engineer. Subcontractors, if ever used, will be named in the contract.</p></div></section>
+
+  <section id="s2"><div class="n">02</div><div class="h"><h2>Core competencies</h2></div><div class="b comp">
+    <div><b>Field and IoT data systems</b><span>Ingestion that doesn't lose data, live maps, alerts, archives.</span><br><a href="project.html">Evidence: CB-005 Conspectus →</a></div>
+    <div><b>Mobile apps</b><span>Native iOS and React Native, offline-first, on-device data.</span><br><a href="#s4">Evidence: CB-004, CB-002, CB-006</a></div>
+    <div><b>Research software</b><span>Isolation, provenance, deletion with proof, reproducible outputs.</span><br><a href="project.html">Evidence: CB-005</a></div>
+    <div><b>Web applications</b><span>Guided workflows, accessible interfaces, static-first delivery.</span><br><a href="#s4">Evidence: CB-003 Elevé</a></div>
+    <div><b>Maintenance and rescue</b><span>Taking over existing software, documenting it, making it safe to change.</span><br><span class="mono" style="color:var(--mut)">No public evidence yet</span></div>
+    <div><b>Infrastructure</b><span>Docker, single-host production, TLS, monitoring, backups.</span><br><a href="project.html">Evidence: CB-005</a></div>
+  </div></section>
+
+  <section id="s3"><div class="n">03</div><div class="h"><h2>Differentiators</h2></div><div class="b"><ul class="diff">
+    <li><span><b>You own everything.</b> Code, accounts, infrastructure and documentation are in your name from day one. No lock-in.</span></li>
+    <li><span><b>Verified, not asserted.</b> Nothing is reported as tested unless the test ran; every figure says where it was measured.</span></li>
+    <li><span><b>Decisions written down.</b> Significant choices are recorded as decision records you keep. Conspectus has 46.</span></li>
+    <li><span><b>Privacy by design.</b> The same standards as Cyclebyte's own apps: collect only what the work needs.</span></li>
+    <li><span><b>AI with accountability.</b> AI coding agents speed up implementation under written rules; a person reviews and answers for every line.</span></li>
+  </ul></div></section>
+
+  <section id="s4"><div class="n">04</div><div class="h"><h2>Past performance</h2><p class="mono" style="color:var(--mut);margin-top:10px">Independent products — not client engagements. No client engagements are published yet.</p></div><div class="b scroll"><table>
+    <thead><tr><th>Ref.</th><th>Work</th><th>Scope</th><th>Status</th></tr></thead>
+    <tbody id="pp"></tbody></table></div></section>
+
+  <section id="s5"><div class="n">05</div><div class="h"><h2>How an engagement runs</h2></div><div class="b"><div class="steps">
+    <div><b>Discover</b><span>Paid, fixed-length. You keep the written plan.</span></div>
+    <div><b>Build</b><span>In milestones with acceptance criteria.</span></div>
+    <div><b>Verify</b><span>Tests, review, accessibility and security checks.</span></div>
+    <div><b>Hand over</b><span>Docs, runbooks, credentials, walkthrough.</span></div>
+    <div><b>Maintain</b><span>Optional, on defined terms.</span></div>
+  </div></div></section>
+
+  <section id="s6"><div class="n">06</div><div class="h"><h2>Vendor checklist</h2><p style="margin-top:10px">What procurement usually asks for, and the honest state of each.</p></div><div class="b chk" id="chk"></div></section>
+
+  <section id="s7"><div class="n">07</div><div class="h"><h2>Contact</h2></div><div class="b"><p class="contact">projects@cyclebyte.dev</p><p class="mono" style="color:var(--mut)">Placeholder address. Founder: Baseem Missaghi → baseem.dev</p></div></section>
+  <p class="a4note">This A4 view is the same content as the website, re-flowed. In production it would be the downloadable capability statement (tagged PDF), generated from the same source so the two never disagree.</p>
+  <footer><span>Cyclebyte LLC</span><span class="mono">Catalogue numbers are shared with baseem.dev</span></footer>
+</main>
+<script src="../shared/projects.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rows=[["CB-005","Conspectus","Isolated IoT research platform: per-event stacks, four ingestion protocols, signed deletion receipts. Designed, built and operated on a $16/month host.","Live"],
+ ["CB-004","Matchroom","Offline iOS backgammon with a bundled engine, 100 calibrated opponents and a journaled save system.","iOS RC · web live"],
+ ["CB-003","Elevé","Guided job-application workflow, web and iPhone, with an evidence-backed matching engine.","Live"],
+ ["CB-002","Nouri","Native iOS food diary with the USDA FNDDS database bundled for offline use.","In development"],
+ ["CB-006","Pelorus","iPhone and iPad maritime simulation game with an AIS codec and deterministic engine.","In development"],
+ ["CB-001","Logreader","2018–19 research prototype: VHF ship radio decoded on a Raspberry Pi, shown in iPhone AR.","Archived"]];
+document.getElementById("pp").innerHTML=rows.map(r=>`<tr><td class="id">${r[0]}</td><td>${r[0]==="CB-005"?`<a href="project.html">${r[1]}</a>`:`<b>${r[1]}</b>`}</td><td>${esc(r[2])}</td><td class="mono" style="white-space:nowrap">${r[3]}</td></tr>`).join("");
+const C=[["y","Legal entity","Cyclebyte LLC"],["p","State of formation and EIN","To confirm"],["p","W-9","On request, once confirmed"],["n","SAM.gov registration","Not registered"],["n","UEI / CAGE","None"],["p","NAICS codes","Selected at registration"],["n","Insurance (GL / E&O / cyber)","Not published"],["p","Security overview","In preparation"],["n","HECVAT Lite","Not completed"],["p","Accessibility statement","In preparation"],["y","Client IP ownership","Client owns deliverables"],["y","Product privacy labels","Per app, verification pending"]];
+const T={y:"Published",n:"Not available",p:"In preparation"};
+document.getElementById("chk").innerHTML=C.map(c=>`<div class="${c[0]}"><span><b>${c[1]}</b><br><span style="color:var(--mut);font-size:14.5px">${c[2]}</span></span><em>${T[c[0]]}</em></div>`).join("");
+const mw=document.getElementById("mw"),ma=document.getElementById("ma");
+const set=a=>{const f=()=>{document.body.classList.toggle("a4",a);mw.setAttribute("aria-pressed",!a);ma.setAttribute("aria-pressed",a)};document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches?document.startViewTransition(f):f();scrollTo({top:0})};
+mw.onclick=()=>set(false);ma.onclick=()=>set(true);
+}
+</script>
+</body>
+</html>

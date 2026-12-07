@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conspectus — Design Doc</title>
+<meta name="description" content="Prototype A project page: Conspectus written as an engineering design document with an interactive event lifecycle.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  an engineer explaining a system to a peer
+   IDEA   an RFD with numbered figures you can operate
+   PICTURE Figure 1: the event lifecycle — a stack is born, serves, and is destroyed with a receipt
+   COLOUR paper, ink, blue pencil; red only for destruction
+   TYPE   Newsreader + JetBrains Mono
+   LAYOUT 66ch column, figures break out wider */
+:root{color-scheme:light dark;--bg:light-dark(#FCFCFA,#0F1013);--ink:light-dark(#121212,#ECECE6);--mut:light-dark(#5B5B57,#A3A39C);--rule:light-dark(#E2E2DC,#2A2B30);--blue:light-dark(#2337C6,#93A1FF);--red:light-dark(#B3261E,#FF8A80);--card:light-dark(#fff,#15161B);--hl:light-dark(#E9ECFF,#1C2140)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Newsreader,Georgia,serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--blue);text-underline-offset:3px}
+.mono{font:500 12.5px/1.5 "JetBrains Mono",ui-monospace,monospace}
+.col{max-width:calc(66ch + 32px);margin:0 auto;padding:0 16px}
+.wide{max-width:1120px;margin:0 auto;padding:0 16px}
+.top{display:flex;justify-content:space-between;padding:20px 16px;max-width:1120px;margin:0 auto;color:var(--mut)}
+.top a{text-decoration:none}
+header.doc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:end;margin:40px auto 32px}
+header .g{color:var(--ink);view-transition-name:g-cons}
+h1{font-weight:400;font-size:clamp(48px,7vw,96px);line-height:.95;letter-spacing:-.03em;margin:0;view-transition-name:title}
+.meta{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 auto 40px}
+.meta div{padding:10px 12px 12px 0}.meta dt{color:var(--mut)}.meta dd{margin:2px 0 0;font-size:15px}
+h2{font-weight:500;font-size:28px;letter-spacing:-.01em;margin:64px 0 14px;display:flex;gap:14px;align-items:baseline}
+h2 .n{font:600 14px "JetBrains Mono",monospace;color:var(--blue)}
+p{margin:0 0 18px}.lead{font-size:22px;line-height:1.5}
+figure{margin:40px auto;border-top:1px solid var(--ink);padding-top:14px}
+figcaption{color:var(--mut);font-size:15px;margin-top:12px;max-width:66ch}
+figcaption b{font:600 12px "JetBrains Mono",monospace;color:var(--ink);margin-right:6px}
+.states{display:flex;gap:0;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.states button{all:unset;cursor:pointer;flex:1 0 auto;padding:10px 12px;border-bottom:2px solid var(--rule);font:500 12px "JetBrains Mono",monospace;color:var(--mut);white-space:nowrap}
+.states button.done{color:var(--ink);border-color:var(--ink)}
+.states button.cur{color:var(--blue);border-color:var(--blue)}
+.states button.cur.kill{color:var(--red);border-color:var(--red)}
+.states button:focus-visible{outline:2px solid var(--blue)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:stretch;min-height:300px}
+.box{border:1px solid var(--rule);background:var(--card);padding:14px;position:relative}
+.box h4{margin:0 0 10px;font:600 12px "JetBrains Mono",monospace;color:var(--mut);font-weight:600}
+.svc{border:1px solid var(--ink);padding:8px 10px;margin-bottom:8px;font-size:15px;display:flex;justify-content:space-between;gap:8px;background:var(--bg)}
+.svc span{color:var(--mut);font:500 11.5px "JetBrains Mono",monospace;white-space:nowrap}
+.res{border:1px dashed var(--rule);padding:8px 10px;margin-bottom:8px;font-size:15px;display:flex;justify-content:space-between;gap:8px;transition:opacity .5s,transform .5s,border-color .3s,background .3s}
+.res.on{border:1px solid var(--blue);background:var(--hl)}
+.res.gone{opacity:.35;transform:translateX(6px)}
+.res .st{font:500 11.5px "JetBrains Mono",monospace;white-space:nowrap}
+.res.gone .st{color:var(--red)}
+.ev{font-size:15px;color:var(--mut);margin:0 0 6px}
+.ev b{color:var(--ink);font-weight:600}
+.rcpt{font:500 12px/1.6 "JetBrains Mono",monospace;white-space:pre-wrap;color:var(--ink);opacity:0;transition:opacity .6s}
+.rcpt.on{opacity:1}
+.ctl{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.ctl button{font:600 13px "JetBrains Mono",monospace;padding:12px 16px;min-height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctl button.pri{background:var(--ink);color:var(--bg)}
+.ctl button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.dec{border-top:1px solid var(--rule);padding:18px 0;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:8px}
+.dec .n{font:600 13px "JetBrains Mono",monospace;color:var(--blue);padding-top:5px}
+.dec h3{font-size:21px;font-weight:500;margin:0 0 6px}
+.dec p{margin:0 0 6px}.dec .alt{color:var(--mut);font-size:16px}.dec .alt s{color:var(--red)}
+.chart .row{display:grid;grid-template-columns:12em minmax(0,1fr) 7em;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.chart .bar{height:14px;position:relative}
+.chart .bar i{position:absolute;top:0;bottom:0;background:var(--ink)}
+.chart .bar i.rng{background:var(--blue)}
+.chart .bar i.old{background:transparent;border:1.5px solid var(--red)}
+.chart .v{font:500 12.5px "JetBrains Mono",monospace;text-align:right;white-space:nowrap}
+.shot{width:100%;display:block;border:1px solid var(--rule)}
+.wrong li{margin-bottom:12px}
+.ai{background:var(--hl);border-left:3px solid var(--blue);padding:18px 20px;margin:20px 0}
+.ai h3{margin:0 0 8px;font:600 12.5px "JetBrains Mono",monospace;color:var(--blue)}
+.ai dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 14px;margin:0}
+.ai dt{font:600 12px "JetBrains Mono",monospace;padding-top:4px}.ai dd{margin:0;font-size:17px}
+.bridge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:56px 0 100px}
+.bridge a{background:var(--bg);padding:20px;text-decoration:none;display:block}
+.bridge a:hover{background:var(--hl)}
+.bridge b{font-size:22px;font-weight:500;display:block}
+@media(max-width:820px){.stage{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){body{font-size:17px}header.doc{grid-template-columns:1fr;gap:12px}.chart .row{grid-template-columns:1fr 5.5em}.chart .row .bar{grid-column:1/-1;grid-row:2}.bridge{grid-template-columns:1fr}.ai dl{grid-template-columns:1fr}.lead{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top mono"><a href="index.html">← RFD 0001 · Baseem Missaghi</a><button onclick="toggleTheme()" style="all:unset;cursor:pointer">Light / dark</button></div>
+<div class="col">
+  <header class="doc"><div class="g" id="g"></div><h1>Conspectus</h1></header>
+  <dl class="meta mono">
+    <div><dt>Appendix</dt><dd>A · CB-005</dd></div>
+    <div><dt>State</dt><dd>Live · iOS in review</dd></div>
+    <div><dt>Role</dt><dd>Owner, architect, operator</dd></div>
+    <div><dt>Implementation</dt><dd>With Claude Code</dd></div>
+  </dl>
+  <p class="lead">Field researchers need a shared live map of their devices for a few days, then their data, then nothing left behind. General IoT platforms are long-lived and keep data forever. Conspectus inverts that: every research event gets its own environment that exists only for the event's window and is destroyed with proof.</p>
+
+  <h2><span class="n">§1</span>Constraints</h2>
+  <p>Isolation and deletion are the product: researchers have to trust that their data isn't mixed with anyone else's and is really gone afterwards. The budget is tiny — production ended as a $16/month Droplet with 1 vCPU and 2 GiB. Development was Docker-only on an 8 GB laptop, and the repository was public from the first commit.</p>
+</div>
+
+<figure class="wide" aria-labelledby="f1c">
+  <div class="states" id="states" role="tablist" aria-label="Event lifecycle"></div>
+  <div class="stage">
+    <div class="box"><h4>Control plane — always on</h4>
+      <div class="svc">API <span>Fastify · no Docker socket</span></div>
+      <div class="svc">Orchestrator <span>only socket holder</span></div>
+      <div class="svc">Control database <span>desired state</span></div>
+      <div class="svc">Traefik <span>wildcard TLS</span></div>
+    </div>
+    <div class="box"><h4 id="stackh">Event stack — coastal drone survey (demo)</h4>
+      <div id="res"></div>
+      <p class="ev" id="ev"></p>
+    </div>
+    <div class="box"><h4>Deletion receipt</h4><div class="rcpt" id="rcpt"></div></div>
+  </div>
+  <div class="ctl"><button class="pri" id="next">Advance state →</button><button id="play">Play lifecycle</button><button id="reset">Reset</button></div>
+  <figcaption id="f1c"><b>Figure 1</b>The event lifecycle. The API records desired state; the orchestrator moves the event through compare-and-set transitions and creates or destroys its four resources. Deletion is verified per resource. The receipt shown is illustrative of the format described in docs/deletion-receipts.md, not a real signed receipt.</figcaption>
+</figure>
+
+<div class="col">
+  <h2><span class="n">§2</span>Decisions</h2>
+  <div id="decs"></div>
+</div>
+
+<figure class="col chart" aria-labelledby="f2c">
+  <div class="row"><span>Typical provisioning, before</span><div class="bar"><i class="old" style="left:0;width:49%"></i></div><span class="v">4.9 s</span></div>
+  <div class="row"><span>Typical provisioning, after</span><div class="bar"><i class="rng" style="left:15%;width:22%"></i></div><span class="v">1.5–3.7 s</span></div>
+  <div class="row"><span>Under two fsync-heavy writers</span><div class="bar"><i style="left:24%;width:29%;background:var(--mut)"></i></div><span class="v">24–53 s</span></div>
+  <figcaption id="f2c"><b>Figure 2</b>Provisioning is disk-bound. Controlled trials showed CPU and memory barely mattered; fixing polling latency and starting the worker in parallel brought typical provisioning down. Scale 0–10 s for the first two rows; the third row is compressed (it runs off this scale). Source: docs/CASE-STUDY.md.</figcaption>
+</figure>
+
+<div class="col">
+  <h2><span class="n">§3</span>What went wrong</h2>
+  <ul class="wrong">
+    <li><b>A full-size event broke the background jobs.</b> 100 devices for 72 hours at one reading every 10 s is about 2.6 million readings. Analytics, the PDF report and the archive on it caused a chain of out-of-memory kills. The fixes were structural — short-lived connections per heavy job, one heavy job at a time, a streaming hull, a point budget for figures — and the memory limits stayed the same. Live ingestion p99 held at 37 ms throughout.</li>
+    <li><b>The adversarial suite found a real crash.</b> A JSON payload nested about 20,000 levels deep passed the parser and then crashed the API while being stored as a rejected message. Messages nested deeper than 32 levels are now refused with an iterative depth check.</li>
+    <li><b>Production found what the laptop couldn't.</b> Only the apex certificate was issued, so every event subdomain was refused; a local test with a static certificate had hidden it.</li>
+  </ul>
+  <figure style="margin:32px 0"><img class="shot" id="shot" alt="Conspectus live operating picture: a dark map with device markers, a filter panel and an alerts list" loading="lazy"><figcaption><b>Figure 3</b>The live operating picture, from the repository's screenshots.</figcaption></figure>
+
+  <h2><span class="n">§4</span>AI note</h2>
+  <div class="ai"><h3>Working with an AI coding agent</h3><dl>
+    <dt>Helped</dt><dd>Claude Code did most of the implementation, milestone by milestone, against a written specification with an owner-decisions section that overrides everything else.</dd>
+    <dt>Was wrong</dt><dd>Its first fix for a symptom was sometimes the wrong one — raising timeouts instead of finding the disk bottleneck. That became explicit root-cause work.</dd>
+    <dt>Checked by</dt><dd>Acceptance criteria per milestone; nothing called tested unless the test ran; an ADR for every significant decision; anything touching DNS, certificates or SSH needed me in the loop.</dd>
+  </dl></div>
+
+  <h2><span class="n">§5</span>Status</h2>
+  <p>Live at conspectus.cyclebyte.dev. The iOS guest app was submitted to App Store review on 2026-12-05. A load benchmark on the production Droplet is still open.</p>
+  <div class="bridge">
+    <a href="https://github.com/ba5eem/Conspectus"><span class="mono" style="color:var(--mut)">Repository</span><b>46 ADRs, threat model, tests →</b></a>
+    <a href="#"><span class="mono" style="color:var(--mut)">cyclebyte.dev · CB-005</span><b>Product page: who it's for →</b></a>
+  </div>
+</div>
+<script src="../shared/projects.js"></script>
+<script>
+{
+document.getElementById("g").innerHTML=glyph("CB-005",96);
+document.getElementById("shot").src=IMG("cons-map-dark");
+const S=["draft","scheduled","provisioning","preflight","active","post-event","destroying","destroyed"];
+const EV=["The researcher drafts an event: window, schema, devices.","Admission control checks capacity for the window.","The orchestrator creates the stack. Typical: 1.5–3.7 s.","Test data flows and can be cleared before going live.","Devices stream over REST, WebSocket, MQTT or LoRaWAN. Each acknowledgement follows the commit.","Playback, analytics, report and the full archive download.","Each resource is removed and checked: it must return 404.","Nothing is left. The receipt is signed and verifies offline."];
+const RES=["PostGIS database","Processing worker","Private network · no egress","Volume"];
+let k=0,timer=null;
+const st=document.getElementById("states"),res=document.getElementById("res"),ev=document.getElementById("ev"),rc=document.getElementById("rcpt");
+st.innerHTML=S.map((s,i)=>`<button role="tab" data-i="${i}">${s}</button>`).join("");
+function draw(){
+ st.querySelectorAll("button").forEach((b,i)=>{b.className=(i<k?"done":"")+(i===k?" cur":"")+(i>=6&&i===k?" kill":"");b.setAttribute("aria-selected",i===k)});
+ const live=k>=2&&k<=5,dying=k>=6;
+ res.innerHTML=RES.map((r,i)=>{let cls="res",stt="—";if(live){cls+=" on";stt=k===2?"creating":"running"}if(dying){cls+=" gone";stt=(k===7||i<2)?"404 ✓":"removing"}return `<div class="${cls}">${r}<span class="st">${stt}</span></div>`}).join("");
+ ev.innerHTML=`<b>${S[k]}</b> — ${EV[k]}`;
+ rc.classList.toggle("on",k===7);
+ rc.textContent=k===7?`event     coastal-drone-survey (demo)\nresources 4\n  postgis   404 ✓\n  worker    404 ✓\n  network   404 ✓\n  volume    404 ✓\nalgorithm Ed25519\nsignature (illustrative)\n\nVerifies offline with the\nplatform's public key.`:"Issued when the event is destroyed.";
+}
+const step=()=>{k=(k+1)%S.length;draw()};
+document.getElementById("next").onclick=()=>{clearInterval(timer);timer=null;step()};
+document.getElementById("reset").onclick=()=>{clearInterval(timer);timer=null;k=0;draw()};
+document.getElementById("play").onclick=()=>{clearInterval(timer);k=0;draw();timer=setInterval(()=>{if(k===7){clearInterval(timer);return}step()},matchMedia("(prefers-reduced-motion: reduce)").matches?400:1300)};
+st.onclick=e=>{const b=e.target.closest("button");if(b){clearInterval(timer);k=+b.dataset.i;draw()}};
+draw();
+const DEC=[
+ ["A real container stack per event","Measurement settled it early: a stack (PostGIS about 112 MiB, worker about 30 MiB) fits twice beside the control plane. Deletion becomes simple and verifiable — remove four resources and check each returns 404.","One shared PostGIS with a database per event"],
+ ["The API never touches Docker","The API writes desired state; a separate orchestrator, the only process with the Docker socket, drives a state machine with compare-and-set transitions and leases. The internet-facing service can't reach the socket, and work survives restarts.","API creates containers directly"],
+ ["One ingestion core, acknowledged only after commit","REST, WebSocket, MQTT and LoRaWAN share one core. An HTTP 200, WebSocket ack or MQTT PUBACK is sent only after the event database commits, and (device, message_id) is unique, so retries are safe.","Acknowledge on receipt"],
+ ["One wildcard certificate, no per-event routing","Every host goes to the API, which maps the subdomain to an event itself. Creating an event needs no DNS record, route or certificate.","Per-event routes and certificates"],
+ ["Measure before tuning, and label where numbers came from","Capacity defaults come from a k6 benchmark suite; every number in the docs says whether it was measured on the laptop or the server.","Guessing defaults"]];
+document.getElementById("decs").innerHTML=DEC.map((d,i)=>`<div class="dec"><span class="n">D${i+1}</span><div><h3>${d[0]}</h3><p>${d[1]}</p><p class="alt">Rejected: <s>${d[2]}</s></p></div></div>`).join("");
+}
+</script>
+</body>
+</html>

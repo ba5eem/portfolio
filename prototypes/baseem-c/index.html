@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseem — System Atlas</title>
+<meta name="description" content="Prototype C for baseem.dev: a body of work drawn as a single technical drawing sheet, with projects on a time axis and lineage lines between them.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  exact, confident, quiet
+   IDEA   an engineering drawing sheet: border, zones, title block, revision table
+   PICTURE the atlas: years across, domains down, every project a drawn component with lineage lines
+   COLOUR white drawing paper, black ink, drafting blue, one orange for "live"
+   TYPE   IBM Plex Sans Condensed (lettering) + IBM Plex Mono (dimensions)
+   LAYOUT the sheet fills the screen; title block bottom right; on phones the axis turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#111214);--ink:light-dark(#0E1116,#E6E6E1);--mut:light-dark(#6A717B,#8F959D);--fine:light-dark(#E7E9EC,#24262A);--blue:light-dark(#1F4FBF,#7FA3FF);--live:light-dark(#D9480F,#FF8A4C);--panel:light-dark(#F6F7F9,#18191C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Condensed",Arial Narrow,sans-serif;overflow-x:clip}
+.mono{font-family:"IBM Plex Mono",monospace}
+.sheet{position:relative;margin:12px;border:2px solid var(--ink);min-height:calc(100svh - 24px);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.sheet::before{content:"";position:absolute;inset:6px;border:1px solid var(--ink);pointer-events:none}
+.zones{position:absolute;inset:0;pointer-events:none;font:500 10px "IBM Plex Mono",monospace;color:var(--mut)}
+.zones span{position:absolute}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:26px 30px 0;flex-wrap:wrap;position:relative}
+h1{font-weight:600;font-size:clamp(34px,4.4vw,60px);line-height:1;letter-spacing:-.02em;margin:0;view-transition-name:title}
+h1 small{display:block;font-weight:400;font-size:clamp(16px,1.6vw,20px);letter-spacing:0;color:var(--mut);margin-top:8px}
+.lens{display:flex;border:1.5px solid var(--ink)}
+.lens button{all:unset;cursor:pointer;padding:10px 14px;font:500 13px "IBM Plex Mono",monospace;min-height:24px}
+.lens button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lens button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.fig{position:relative;min-height:470px;margin:8px 30px 0}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"IBM Plex Sans Condensed",sans-serif;fill:var(--ink)}
+svg .m{font:500 11px "IBM Plex Mono",monospace;fill:var(--mut)}
+svg .lane{font:600 12px "IBM Plex Mono",monospace;fill:var(--mut)}
+svg .grid{stroke:var(--fine)}
+svg .axis{stroke:var(--ink);stroke-width:1.2}
+svg .edge{stroke:var(--blue);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+svg .node{cursor:pointer}
+svg .node .halo{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+svg .node.live .halo{stroke:var(--live);stroke-width:2}
+svg .node:hover .halo,svg .node:focus .halo,svg .node.sel .halo{stroke:var(--blue);stroke-width:2.5}
+svg .node:focus{outline:none}
+svg .node .nm{font-weight:600;font-size:15px;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+svg .node .sb{font:500 10.5px "IBM Plex Mono",monospace;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .dot{fill:var(--ink)}
+svg .dot.t{font:500 10px "IBM Plex Mono",monospace;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+svg .lead{stroke:var(--blue);stroke-width:1}
+.call{position:absolute;width:300px;background:var(--bg);border:1.5px solid var(--ink);padding:14px 16px;font-size:15px;box-shadow:6px 6px 0 var(--fine);pointer-events:auto;transition:opacity .2s;z-index:3}
+.call[hidden]{display:none}
+.call h3{margin:0 0 2px;font-size:22px}
+.call .k{font:500 11px "IBM Plex Mono",monospace;color:var(--mut)}
+.call p{margin:8px 0}
+.call a{color:var(--blue);font-weight:600}
+.call ul{margin:6px 0 0;padding-left:16px;font-size:14px}
+.over{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 92%,transparent);display:grid;place-items:center;padding:20px;z-index:4;backdrop-filter:blur(2px)}
+.over[hidden]{display:none}
+.over .card{max-width:720px;border:1.5px solid var(--ink);background:var(--bg);padding:24px 28px}
+.over h2{margin:0 0 10px;font-size:30px;font-weight:600}
+.over dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px 14px;margin:0 0 16px}
+.over dt{font:500 12px "IBM Plex Mono",monospace;color:var(--mut);padding-top:3px}.over dd{margin:0}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;align-items:end;padding:0 30px 26px;position:relative}
+.notes{font:500 11.5px/1.6 "IBM Plex Mono",monospace;color:var(--mut);max-width:60ch;padding-right:20px}
+.tb{border:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(4,auto);font-size:14px;background:var(--bg)}
+.tb div{border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:6px 10px}
+.tb div:nth-child(4n){border-right:0}
+.tb div:nth-last-child(-n+4){border-bottom:0}
+.tb b{display:block;font:500 9.5px "IBM Plex Mono",monospace;color:var(--mut);font-weight:500}
+.tb .big{grid-column:span 2;font-size:20px;font-weight:600}
+.tb .st{color:var(--live);font-weight:600}
+.tb a{color:inherit}
+@media(max-width:900px){.foot{grid-template-columns:1fr;gap:14px}.tb{grid-template-columns:repeat(2,auto)}.tb div:nth-child(4n){border-right:1px solid var(--ink)}.tb div:nth-child(2n){border-right:0}.tb div:nth-last-child(-n+4){border-bottom:1px solid var(--ink)}.tb div:nth-last-child(-n+2){border-bottom:0}.tb .big{grid-column:span 2}}
+@media(max-width:700px){.sheet{margin:6px}.head{padding:20px 18px 0}.fig{margin:8px 14px 0;min-height:1080px}.foot{padding:0 18px 20px}.call{width:auto;left:12px!important;right:12px}.over dl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="zones" id="zones" aria-hidden="true"></div>
+  <div class="head">
+    <h1>Baseem Missaghi <small>Software engineer. Every project I can show you, drawn as one system.</small></h1>
+    <div class="lens" role="group" aria-label="View">
+      <button id="lensO" aria-pressed="false">Overview</button><button id="lensD" aria-pressed="true">Drawing</button>
+      <button onclick="toggleTheme()" aria-label="Toggle light or dark">◐</button>
+    </div>
+  </div>
+  <div class="fig" id="fig">
+    <svg id="atlas" role="img" aria-label="Projects plotted by year and domain, with lineage lines"></svg>
+    <div class="call" id="call" hidden role="dialog" aria-live="polite"></div>
+    <div class="over" id="over" hidden>
+      <div class="card">
+        <h2>The short version</h2>
+        <dl>
+          <dt>Role</dt><dd>Software engineer — product, backend, data, mobile, infrastructure</dd>
+          <dt>Status</dt><dd>Open to full-time roles · US citizen · Cebu, UTC+8</dd>
+          <dt>Works in</dt><dd>JavaScript, TypeScript, Node.js, React, PostgreSQL, Swift, bash</dd>
+          <dt>Flagships</dt><dd>Conspectus (isolated IoT research platform, live) · Matchroom (offline backgammon with a real engine) · Logreader (ship radio to AR, 2018)</dd>
+          <dt>Contact</dt><dd>hello@baseem.dev (placeholder) · github.com/ba5eem</dd>
+        </dl>
+        <button class="mono" id="closeO" style="font-size:13px;padding:12px 16px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer">Show me the drawing →</button>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <p class="notes">Notes. 1 — Positions are by year of the public repository or release; employment history is omitted until dates are confirmed; the break mark on the axis compresses 2021–22. 2 — Small dots are public learning repositories. 3 — Dashed lines are documented lineage. 4 — Orange outline: live today. Select any component.</p>
+    <div class="tb mono">
+      <div class="big">BASEEM MISSAGHI<b>Drawn by</b></div><div><b>Sheet</b>01 of 06</div><div><b>Scale</b>1 yr : col</div>
+      <div><b>Status</b><span class="st">Open to roles</span></div><div><b>Work</b>US citizen</div><div><b>Zone</b>UTC+8</div><div><b>Rev</b>2026-12</div>
+      <div><b>Contact</b>hello@baseem.dev</div><div><b>Code</b><a href="https://github.com/ba5eem">ba5eem</a></div><div><b>Also</b>Cyclebyte →</div><div><b>CV</b>PDF</div>
+    </div>
+  </div>
+</div>
+<script src="../shared/projects.js"></script>
+<script>
+{
+const SHORT=["Sea/AR","IoT","Games","Health","Tools","Web"];
+const LANES=["Maritime & AR","IoT & data","Games","Nutrition & health","Careers & tools","Web & learning"];
+const N=[
+ {id:"CB-001",lane:0,y:2018.5,live:0},{id:"CB-005",lane:1,y:2026.3,live:1},{id:"CB-004",lane:2,y:2026.0,live:1},
+ {id:"CB-006",lane:2,y:2026.75,dy:.42},{id:"CB-002",lane:3,y:2026.5},{id:"CB-003",lane:4,y:2026.15,live:1},
+ {id:"X-PWA",lane:3,y:2025.9,name:"Portion Size",sub:"PWA · predecessor of Nouri",small:1},
+ {id:"X-EXH",lane:0,y:2026.6,name:"aisToAR",sub:"2026 exhibition rebuild",small:1}
+];
+const DOTS=[/* name, lane, year, side (-1 above, 1 below), anchor end? */
+ ["JavaScript30",5,2017.9,1,0],["Socket.IO app",5,2017.6,-1,0],["React Native chat",5,2017.3,1,1],["DumbCoin",5,2017.05,-1,1],
+ ["helloArduino",1,2018.2,-1,0],["phone GPS",1,2018.7,1,0],["mapOffset",1,2020.1,-1,1],["viznearme",1,2020.6,1,0],
+ ["AR & VR projects",0,2018.1,1,1],["Marine debris app",0,2018.8,1,0],
+ ["node-perf-tests",5,2023.3,-1,0],["urlshortner",5,2023.2,1,0],["FFQ services (to confirm)",3,2024.0,1,1]];
+const E=[["CB-001","X-EXH"],["X-EXH","CB-006"],["X-PWA","CB-002"]];
+const svg=document.getElementById("atlas"),fig=document.getElementById("fig"),call=document.getElementById("call");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let sel=null,pos={};
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight,V=W<700;
+ const y0=2016.8,y1=2027.2;
+ /* compress the quiet years so 2026 gets room: piecewise scale */
+ const t=y=>{const k=[[2016.8,0],[2019.2,.30],[2022.6,.40],[2025.6,.52],[2027.2,1]];for(let i=1;i<k.length;i++)if(y<=k[i][0]){const a=k[i-1],b=k[i];return a[1]+(y-a[0])/(b[0]-a[0])*(b[1]-a[1])}return 1};
+ const padA=V?40:150,padB=V?20:30;
+ const X=y=>V?0:padA+t(y)*(W-padA-padB), Yt=y=>V?40+t(y)*(H-80):0;
+ const laneP=i=>V?(70+i*(W-90)/5):(62+i*(H-122)/5);
+ let o="";
+ /* lanes */
+ LANES.forEach((l,i)=>{const p=laneP(i);o+=V?`<line class="grid" x1="${p}" y1="30" x2="${p}" y2="${H-20}"/><text class="lane" x="${p}" y="22" text-anchor="middle" style="font-size:10px">${SHORT[i]}</text>`:`<line class="grid" x1="${padA}" y1="${p}" x2="${W-padB}" y2="${p}"/><text class="lane" x="0" y="${p+4}">${l}</text>`});
+ /* years */
+ [2017,2018,2019,2020,2023,2024,2025,2026].forEach(y=>{if(V){const yy=Yt(y);o+=`<line class="grid" x1="30" y1="${yy}" x2="${W}" y2="${yy}"/><text class="m" x="0" y="${yy+4}">${y}</text>`}else{const x=X(y);o+=`<line class="grid" x1="${x}" y1="20" x2="${x}" y2="${H-26}"/><text class="m" x="${x+4}" y="${H-10}">${y}</text>`}});
+ o+=V?`<line class="axis" x1="30" y1="30" x2="30" y2="${H-20}"/>`:`<line class="axis" x1="${padA}" y1="${H-26}" x2="${W-padB}" y2="${H-26}"/>`;
+ if(!V){const bx=X(2021.6);o+=`<path class="axis" d="M${bx-7} ${H-20} l6 -12 M${bx-1} ${H-20} l6 -12" /><title>2021–22 compressed</title>`}
+ /* dots */
+ DOTS.forEach(([n,l,y,sd,en])=>{const cx=V?laneP(l)+sd*14:X(y),cy=V?Yt(y):laneP(l)+sd*14;o+=`<circle class="dot" cx="${cx}" cy="${cy}" r="3"/>`;if(!V||W>500)o+=`<text class="dot t" x="${en?cx-6:cx+6}" y="${cy+3}" text-anchor="${en?"end":"start"}">${esc(n)}</text>`});
+ /* nodes positions */
+ N.forEach(n=>{pos[n.id]=V?[laneP(n.lane)+(n.dy?28:0),Yt(n.y)]:[X(n.y),laneP(n.lane)+(n.dy?(H-70)/5*n.dy:0)]});
+ E.forEach(([a,b])=>{const p=pos[a],q=pos[b];const mx=(p[0]+q[0])/2;o+=V?`<path class="edge" d="M${p[0]} ${p[1]} C${p[0]} ${(p[1]+q[1])/2} ${q[0]} ${(p[1]+q[1])/2} ${q[0]} ${q[1]}"/>`:`<path class="edge" d="M${p[0]} ${p[1]} C${mx} ${p[1]} ${mx} ${q[1]} ${q[0]} ${q[1]}"/>`});
+ N.forEach(n=>{const [x,y]=pos[n.id],P=PROJECT(n.id),r=n.small?10:22;const name=n.name||P.name,sub=n.sub||(P.id+" · "+P.years);
+  o+=`<g class="node${n.live?" live":""}${sel===n.id?" sel":""}" tabindex="0" role="button" data-id="${n.id}" aria-label="${esc(name)}">`;
+  o+=n.small?`<rect class="halo" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}"/>`:`<circle class="halo" cx="${x}" cy="${y}" r="${r+6}"/><g transform="translate(${x-r} ${y-r})" style="color:var(--ink)">${glyph(P.id,2*r)}</g>`;
+  const need=Math.max(name.length*8,sub.length*6.6),flip=V&&x+r+10+need>W;const lx=V?(flip?x-r-10:x+r+10):x,ly=V?y+4:y-r-(n.small?8:14),anchor=V?(flip?"end":"start"):"middle";
+  o+=`<text class="nm" x="${lx}" y="${ly-(V?0:12)}" text-anchor="${anchor}">${esc(name)}</text><text class="sb" x="${lx}" y="${ly+(V?14:0)}" text-anchor="${anchor}">${esc(sub)}</text></g>`});
+ svg.innerHTML=o;
+ const Z=document.getElementById("zones");Z.innerHTML="ABCDEF".split("").map((c,i)=>`<span style="left:-1px;top:${8+i*16}%">${c}</span>`).join("")+[1,2,3,4,5,6,7,8].map(i=>`<span style="top:-1px;left:${(i-.5)*12.5}%">${i}</span>`).join("");
+}
+function open(id){
+ sel=id;const n=N.find(x=>x.id===id);draw();
+ const [x,y]=pos[id],W=fig.clientWidth;
+ let html;
+ if(id.startsWith("X-")){html=`<span class="k">${id==="X-PWA"?"Predecessor":"Exhibition"}</span><h3>${n.name}</h3><p>${n.sub}.</p>`}
+ else{const P=PROJECT(id);html=`<span class="k">${P.id} · ${esc(P.kindLabel)} · ${esc(P.years)}</span><h3>${esc(P.name)}</h3><p>${esc(P.line)}</p><ul>${P.facts.slice(0,3).map(f=>`<li><b>${esc(f[0])}:</b> ${esc(f[1])}</li>`).join("")}</ul><p class="k">AI: ${esc(P.ai)}</p>${P.slug==="matchroom"?`<a href="project.html">Open sheet 04 — Matchroom →</a>`:`<span class="k">Only the Matchroom sheet is drawn in this prototype.</span>`}`}
+ call.innerHTML=html+`<button aria-label="Close" style="position:absolute;top:8px;right:8px;border:0;background:none;color:var(--ink);font-size:18px;cursor:pointer" id="cx">×</button>`;
+ call.hidden=false;
+ const cw=300;let left=x+30;if(left+cw>W-10)left=x-cw-30;if(left<10)left=10;
+ call.style.left=left+"px";call.style.top=Math.max(10,Math.min(y-60,fig.clientHeight-call.offsetHeight-10))+"px";
+ document.getElementById("cx").onclick=()=>{call.hidden=true;sel=null;draw()};
+}
+svg.addEventListener("click",e=>{const g=e.target.closest(".node");if(g)open(g.dataset.id)});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(g.dataset.id)}});
+addEventListener("keydown",e=>{if(e.key==="Escape"){call.hidden=true;sel=null;draw()}});
+const ro=new ResizeObserver(()=>{draw();if(sel)open(sel)});ro.observe(svg);
+const over=document.getElementById("over"),lo=document.getElementById("lensO"),ld=document.getElementById("lensD");
+const lens=o=>{over.hidden=!o;lo.setAttribute("aria-pressed",o);ld.setAttribute("aria-pressed",!o)};
+lo.onclick=()=>lens(true);ld.onclick=()=>lens(false);document.getElementById("closeO").onclick=()=>lens(false);
+}
+</script>
+</body>
+</html>

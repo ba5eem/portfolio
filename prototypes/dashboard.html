@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparison — Baseem & Cyclebyte Prototypes</title>
+<meta name="description" content="Comparison dashboard: twelve criteria scored for six prototype concepts, plus the three ecosystem pairings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/ex.css">
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;padding:48px 0 10px}
+.intro p{font-size:19px;margin:0;max-width:36em}
+.totals{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:10px}
+.tot{background:var(--card);border:1px solid var(--fine);border-radius:10px;padding:14px 16px;text-decoration:none;display:block}
+.tot b{display:block;font-size:44px;letter-spacing:-.04em;line-height:1}
+.tot .bar{height:6px;background:var(--fine);border-radius:3px;margin:10px 0 8px;overflow:hidden}
+.tot .bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.tot.best .bar i{background:var(--acc)}
+.tot h3{margin:0;font-size:17px}
+.cell{display:inline-grid;place-items:center;width:34px;height:28px;border-radius:4px;font:700 13px "JetBrains Mono",monospace}
+table.sc td.tl{font-weight:600}
+.legend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.legend .cell{width:26px;height:20px;font-size:11px}
+.toggle{display:flex;gap:0;margin-left:auto}
+.toggle button{background:none;border:1.5px solid var(--ink);padding:6px 12px;font:500 12px "JetBrains Mono",monospace;cursor:pointer;min-height:36px}
+.toggle button+button{border-left:0}
+.toggle button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+tr.hl td{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+@media(max-width:1000px){.totals{grid-template-columns:repeat(3,minmax(0,1fr))}.intro{grid-template-columns:1fr}}
+@media(max-width:560px){.totals{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="top"><a class="mono" href="index.html">← Exhibition</a><nav class="mono"><a href="critique.html">Critique</a><a href="critique.html#rec">Recommendation</a><button class="btn mono" onclick="toggleTheme()" aria-label="Toggle light and dark">◐</button></nav></header>
+  <section class="intro"><h1 class="big" style="font-size:clamp(48px,7vw,110px)">Comparison</h1><p>Each concept scored 1–10 on twelve criteria after reviewing its desktop and phone renders in Chromium. These are judgements, not test results: use them to argue with, not to decide by.</p></section>
+
+  <h2 class="h2"><span>Totals · out of 120</span></h2>
+  <div class="totals" id="tot"></div>
+
+  <h2 class="h2"><span>By criterion</span><span class="toggle" role="group" aria-label="Sort"><button data-s="order" aria-pressed="true">Concept order</button><button data-s="total" aria-pressed="false">By total</button></span></h2>
+  <div class="scroll"><table class="sc" id="tbl"></table></div>
+  <div class="legend"><span class="cell" style="background:var(--lo)">5</span>weak <span class="cell" style="background:var(--md)">7</span>good <span class="cell" style="background:var(--hi);color:#fff">9</span>strong · ★ best in brand for the criterion</div>
+
+  <h2 class="h2"><span>Ecosystem pairings · out of 50</span></h2>
+  <div class="scroll"><table class="sc" id="eco"></table></div>
+
+  <h2 class="h2"><span>Reading the scores</span></h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;font-size:16px">
+    <p style="margin:0"><b>Baseem.</b> The Design Doc wins on the criteria that matter most in a job search: credibility, audience fit, mobile and feasibility. Field Notes and the Atlas win on originality and memorability, and lose on mobile and accessibility.</p>
+    <p style="margin:0"><b>Cyclebyte.</b> The three are within three points. The Capability Statement is the most credible and fastest; The Cycle is the most memorable and tells the best story. The Catalogue is the safest and the least distinctive.</p>
+    <p style="margin:0"><b>What the totals hide.</b> Weighting changes the order. If originality and memorability counted double, the Atlas and The Cycle would lead. <a href="critique.html#rec">The recommendation</a> combines strengths instead of picking a winner on totals.</p>
+  </div>
+  <footer><div><b>Method</b>One reviewer, rendered pages at 1440 × 900 and 390 × 844, light theme, plus spot checks in dark.</div><div><b>Not measured</b>No user testing, no Lighthouse runs, no screen-reader audit. Performance and accessibility are estimates from the code.</div><div><b>Next</b>Test the shortlisted direction with three recruiters and two potential clients before production.</div></footer>
+</div>
+<script src="shared/projects.js"></script>
+<script src="shared/review.js"></script>
+<script>
+{
+const R=document.documentElement.style;R.setProperty("--lo","light-dark(#F3D9CC,#4A2A1E)");R.setProperty("--md","light-dark(#E4E8F6,#24294A)");R.setProperty("--hi","light-dark(#2B48C9,#5A72E6)");
+const tot=a=>a.reduce((x,y)=>x+y,0);
+const best={};["Baseem","Cyclebyte"].forEach(b=>{const t=CONCEPTS.filter(c=>c.brand===b);best[b]=Math.max(...t.map(c=>tot(c.scores)))});
+document.getElementById("tot").innerHTML=CONCEPTS.map(c=>`<a class="tot${tot(c.scores)===best[c.brand]?" best":""}" href="view.html#${c.key}"><span class="mono mut">${c.brand}</span><b>${tot(c.scores)}</b><div class="bar"><i style="width:${tot(c.scores)/120*100}%"></i></div><h3>${c.name}</h3></a>`).join("");
+const bg=v=>v>=9?"background:var(--hi);color:#fff":v>=7?"background:var(--md)":"background:var(--lo)";
+let sort="order";
+function table(){let rows=CONCEPTS.slice();if(sort==="total")rows.sort((a,b)=>tot(b.scores)-tot(a.scores));
+ const star=(c,i)=>{const peers=CONCEPTS.filter(x=>x.brand===c.brand);return c.scores[i]===Math.max(...peers.map(p=>p.scores[i]))};
+ document.getElementById("tbl").innerHTML=`<thead><tr><th>Concept</th>${CRITERIA.map(k=>`<th>${k}</th>`).join("")}<th>Total</th></tr></thead><tbody>`+rows.map(c=>`<tr class="${tot(c.scores)===best[c.brand]?"hl":""}"><td class="tl"><a href="view.html#${c.key}">${c.brand} · ${c.name}</a></td>${c.scores.map((v,i)=>`<td><span class="cell" style="${bg(v)}" title="${CRITERIA[i]}: ${v}">${v}</span>${star(c,i)?'<span aria-label="best in brand">★</span>':""}</td>`).join("")}<td><b>${tot(c.scores)}</b></td></tr>`).join("")+"</tbody>"}
+table();
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{sort=b.dataset.s;document.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x===b));table()});
+document.getElementById("eco").innerHTML=`<thead><tr><th>Pairing</th>${ECO_SCORES.criteria.map(k=>`<th>${k}</th>`).join("")}<th>Total</th><th style="text-align:left">Note</th></tr></thead><tbody>`+ECO_SCORES.rows.map(e=>`<tr><td class="tl"><a href="ecosystems/${e.key}.html">${e.name}</a><br><span class="mono mut">${e.pair}</span></td>${e.scores.map(v=>`<td><span class="cell" style="${bg(v)}">${v}</span></td>`).join("")}<td><b>${tot(e.scores)}</b></td><td style="text-align:left;min-width:16em">${e.note}</td></tr>`).join("")+"</tbody>";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewer — Baseem & Cyclebyte Prototypes</title>
+<meta name="description" content="Full-screen viewer for the six prototype concepts, with home and project pages, desktop, tablet and phone frames, and light and dark themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/ex.css">
+<style>
+html,body{height:100%}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:10px max(2vw,12px);border-bottom:1px solid var(--fine);flex-wrap:wrap}
+.bar a.home{text-decoration:none;font-weight:700}
+.seg{display:flex}.seg button{background:none;border:1.5px solid var(--ink);padding:6px 11px;cursor:pointer;min-height:36px;font:500 12px "JetBrains Mono",monospace}
+.seg button+button{border-left:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.title{display:flex;align-items:center;gap:8px;margin-right:auto}
+.title b{font-size:19px;letter-spacing:-.02em}
+.title select{font:500 12.5px "JetBrains Mono",monospace;background:var(--card);color:var(--ink);border:1.5px solid var(--ink);padding:6px 8px;min-height:36px}
+.nav button{width:38px}
+.stage{position:relative;overflow:hidden;display:grid;place-items:center;background:repeating-linear-gradient(45deg,transparent 0 12px,color-mix(in srgb,var(--fine) 40%,transparent) 12px 13px)}
+.dev{position:relative;background:var(--card);box-shadow:0 30px 60px -30px rgba(0,0,0,.55);overflow:hidden;transition:width .35s,height .35s,border-radius .35s}
+.dev.tab{border:10px solid var(--ink);border-radius:24px}
+.dev.mob{border:9px solid var(--ink);border-radius:40px}
+.dev iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0;background:#fff}
+.foot{display:flex;justify-content:space-between;gap:12px;padding:8px max(2vw,12px);border-top:1px solid var(--fine);font-size:14px;color:var(--mut);flex-wrap:wrap}
+.foot b{color:var(--ink)}
+@media(max-width:700px){.seg.devs{display:none}.title b{display:none}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="home mono" href="index.html">← Exhibition</a>
+  <div class="title"><b id="nm"></b><label class="sr" for="pick" style="position:absolute;left:-9999px">Concept</label><select id="pick"></select></div>
+  <div class="seg nav"><button id="pv" aria-label="Previous concept">←</button><button id="nx" aria-label="Next concept">→</button></div>
+  <div class="seg" role="group" aria-label="Page"><button data-p="home" aria-pressed="true">Home</button><button data-p="project" aria-pressed="false">Project</button></div>
+  <div class="seg devs" role="group" aria-label="Device"><button data-d="desk" aria-pressed="true">Desktop</button><button data-d="tab" aria-pressed="false">Tablet</button><button data-d="mob" aria-pressed="false">Phone</button></div>
+  <div class="seg" role="group" aria-label="Theme"><button data-t="light" aria-pressed="true">Light</button><button data-t="dark" aria-pressed="false">Dark</button></div>
+  <a class="btn mono" id="full" href="#" style="min-height:36px;padding:6px 11px">Full screen ↗</a>
+</div>
+<div class="stage" id="stage"><div class="dev" id="dev"><iframe id="fr" title="Prototype preview"></iframe></div></div>
+<div class="foot"><span id="tag"></span><span class="mono">← → change concept · P toggles page</span></div>
+<script src="shared/projects.js"></script>
+<script src="shared/review.js"></script>
+<script>
+{
+const C=CONCEPTS,fr=document.getElementById("fr"),dev=document.getElementById("dev"),stage=document.getElementById("stage");
+const D={desk:[1440,900],tab:[834,1112],mob:[390,844]};
+let st={k:C[0].key,p:"home",d:innerWidth<700?"mob":"desk",t:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"};
+document.getElementById("pick").innerHTML=C.map(c=>`<option value="${c.key}">${c.brand} ${c.key.slice(-1).toUpperCase()} · ${c.name}</option>`).join("");
+function read(){const [k,p]=location.hash.slice(1).split("/");if(C.some(c=>c.key===k))st.k=k;st.p=p==="project"?"project":"home"}
+function fit(){const [W,H]=D[st.d];const pad=st.d==="desk"?24:60,b=st.d==="desk"?0:(st.d==="tab"?20:18);const s=Math.min(1,(stage.clientWidth-pad)/(W+b),(stage.clientHeight-pad)/(H+b));dev.className="dev "+st.d;dev.style.width=(W*s+b)+"px";dev.style.height=(H*s+b)+"px";fr.style.width=W+"px";fr.style.height=H+"px";fr.style.transform=`scale(${s})`}
+function render(load=true){const c=C.find(x=>x.key===st.k);const url=(st.p==="home"?c.home:c.project);
+ if(load)fr.src=url+"?theme="+st.t;document.getElementById("full").href=url;document.getElementById("nm").textContent=c.name;document.getElementById("pick").value=c.key;
+ document.getElementById("tag").innerHTML=`<b>${c.brand} · ${c.name}</b> — ${st.p==="home"?c.tag:c.projectName}`;
+ document.title=c.name+" — Viewer";
+ document.querySelectorAll("[data-p]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===st.p));
+ document.querySelectorAll("[data-d]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===st.d));
+ document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===st.t));
+ document.documentElement.dataset.theme=st.t;fit()}
+const go=(k,p)=>{location.hash=k+(p==="project"?"/project":"")};
+const step=d=>{const i=C.findIndex(c=>c.key===st.k);go(C[(i+d+C.length)%C.length].key,st.p)};
+addEventListener("hashchange",()=>{read();render()});
+document.getElementById("pick").onchange=e=>go(e.target.value,st.p);
+document.getElementById("pv").onclick=()=>step(-1);document.getElementById("nx").onclick=()=>step(1);
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>go(st.k,b.dataset.p));
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{st.d=b.dataset.d;render(false)});
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{st.t=b.dataset.t;fr.contentWindow&&fr.contentWindow.postMessage({theme:st.t},"*");render(false)});
+addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);if(e.key==="p"||e.key==="P")go(st.k,st.p==="home"?"project":"home")});
+new ResizeObserver(fit).observe(stage);
+read();render();
+}
+</script>
+</body>
+</html>

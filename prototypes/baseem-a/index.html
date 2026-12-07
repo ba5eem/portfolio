@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseem — The Design Doc</title>
+<meta name="description" content="Prototype A for baseem.dev: a personal site written as a living engineering design document with a revision history.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  reflective, precise, a little wry
+   IDEA   an engineering design doc (RFD) about a person, under revision
+   PICTURE the revision scrubber: the Context section rewrites itself, diffed word by word
+   COLOUR near-white paper, black ink, editor's blue pencil for insertions, red for deletions
+   TYPE   Newsreader (optical sizes) + JetBrains Mono for metadata only
+   LAYOUT TOC | 66ch text | margin notes on desktop; one column with inline notes on phones */
+:root{color-scheme:light dark;--bg:light-dark(#FCFCFA,#0F1013);--ink:light-dark(#121212,#ECECE6);--mut:light-dark(#5B5B57,#A3A39C);--rule:light-dark(#E2E2DC,#2A2B30);--blue:light-dark(#2337C6,#93A1FF);--red:light-dark(#B3261E,#FF8A80);--hl:light-dark(#E9ECFF,#1C2140)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Newsreader,Georgia,serif;font-optical-sizing:auto;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--blue);text-underline-offset:3px}
+a:hover{color:var(--blue)}
+.mono{font:500 12.5px/1.5 "JetBrains Mono",ui-monospace,monospace;letter-spacing:0}
+.wrap{display:grid;grid-template-columns:200px minmax(0,66ch) minmax(0,1fr);gap:0 56px;max-width:1360px;margin:0 auto;padding:0 max(4vw,16px)}
+.toc{position:sticky;top:0;align-self:start;padding-top:40px;height:100svh}
+.toc a{display:block;text-decoration:none;color:var(--mut);padding:5px 0;font-size:15px}
+.toc a b{font:600 12px "JetBrains Mono",monospace;color:var(--ink);display:inline-block;width:2.4em}
+.toc a.on{color:var(--ink)}
+.toc .me{font-size:15px;line-height:1.35;margin-bottom:28px}
+.toc .me span{display:block;color:var(--mut)}
+main{padding:40px 0 120px}
+.meta{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:56px}
+.meta div{padding:10px 12px 12px 0}
+.meta dt{color:var(--mut)}.meta dd{margin:2px 0 0;font-size:16px}
+.meta .live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:7px;vertical-align:1px;animation:pulse 2.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-weight:400;font-size:clamp(56px,9vw,128px);line-height:.92;letter-spacing:-.035em;margin:0 0 18px;view-transition-name:title}
+h1 em{font-style:italic;font-weight:300}
+.sub{font-size:clamp(22px,2.4vw,28px);line-height:1.3;max-width:24em;margin:0 0 56px;color:var(--ink)}
+h2{font-weight:500;font-size:30px;letter-spacing:-.015em;margin:72px 0 16px;display:flex;gap:14px;align-items:baseline}
+h2 .n{font:600 14px "JetBrains Mono",monospace;color:var(--blue)}
+p{margin:0 0 18px}
+.rev{border:1px solid var(--rule);border-radius:2px;padding:18px 20px 20px;margin:0 0 20px;background:light-dark(#fff,#14151A)}
+.rev label{display:flex;justify-content:space-between;color:var(--mut)}
+.rev input{width:100%;margin:14px 0 6px;accent-color:var(--blue);height:28px}
+.ticks{display:flex;justify-content:space-between}
+.ticks button{all:unset;cursor:pointer;font:500 12px "JetBrains Mono",monospace;color:var(--mut);padding:6px 2px}
+.ticks button[aria-pressed=true]{color:var(--blue)}
+.ticks button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#ctx{font-size:21px;line-height:1.55;min-height:7.5em}
+#ctx ins{text-decoration:none;background:var(--hl);color:var(--blue);border-radius:2px;padding:0 1px;animation:ins .9s ease-out}
+#ctx del{color:var(--red);text-decoration-thickness:1.5px;opacity:.7}
+@keyframes ins{from{background:var(--blue);color:var(--bg)}}
+.revnote{color:var(--mut);font-size:15px}
+.note{position:relative;margin:0 0 18px}
+.fn{font:600 11px "JetBrains Mono",monospace;color:var(--blue);vertical-align:super;cursor:pointer;border:0;background:none;padding:0 2px}
+aside.mn{position:absolute;left:calc(100% + 56px);width:min(280px,26vw);font-size:15px;line-height:1.45;color:var(--mut);border-left:2px solid var(--blue);padding-left:12px;transition:transform .5s,opacity .5s}
+aside.mn b{color:var(--ink);font:600 11px "JetBrains Mono",monospace;display:block;margin-bottom:2px}
+.goals{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
+.goals h3,.app h3{font:600 12.5px "JetBrains Mono",monospace;margin:0 0 8px;color:var(--mut);font-weight:600}
+.goals ul{margin:0;padding-left:1.1em}.goals li{margin-bottom:8px}
+.goals .non li::marker{content:"✕  ";color:var(--red)}
+.app{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;padding:26px 0;border-top:1px solid var(--rule);text-decoration:none}
+.app:hover h4{color:var(--blue)}
+.app .fig{width:120px;height:120px;border:1px solid var(--rule);display:grid;place-items:center;color:var(--ink);position:relative;background:light-dark(#fff,#14151A)}
+.app .fig .lbl{position:absolute;bottom:-20px;left:0;color:var(--mut)}
+.app h4{font-size:28px;font-weight:500;margin:0 0 4px;letter-spacing:-.01em;transition:color .2s}
+.app p{margin:0 0 8px}
+.app .k{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font:600 12px "JetBrains Mono",monospace;color:var(--mut);padding:8px 10px 8px 0;border-bottom:1px solid var(--ink)}
+td{padding:12px 10px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td s{color:var(--red);text-decoration-thickness:1px}
+td.id{font:500 12px "JetBrains Mono",monospace;white-space:nowrap;color:var(--blue)}
+.scroll{overflow-x:auto}
+.q{font-style:italic;font-size:22px;line-height:1.45;border-left:2px solid var(--ink);padding-left:20px;margin:0 0 20px}
+footer{border-top:2px solid var(--ink);padding-top:16px;margin-top:80px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;font-size:16px}
+footer b{display:block;font:600 12px "JetBrains Mono",monospace;color:var(--mut);margin-bottom:4px}
+.themeb{all:unset;cursor:pointer;color:var(--mut);font:500 12px "JetBrains Mono",monospace;margin-top:24px;display:inline-block;padding:8px 0}
+.themeb:focus-visible{outline:2px solid var(--blue)}
+@media(max-width:1100px){.wrap{grid-template-columns:minmax(0,66ch);justify-content:center}.toc{display:none}aside.mn{position:static;width:auto;margin:6px 0 14px;display:none}aside.mn.open{display:block}}
+@media(max-width:600px){body{font-size:17px}.meta{grid-template-columns:1fr 1fr}#ctx{font-size:19px}.goals{grid-template-columns:1fr}.app{grid-template-columns:72px minmax(0,1fr);gap:16px}.app .fig{width:72px;height:72px}.app .fig .lbl{display:none}.app h4{font-size:23px}footer{grid-template-columns:1fr}h2{margin-top:56px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="toc" aria-label="Sections">
+    <div class="me">Baseem Missaghi<span>Software engineer</span></div>
+    <a href="#s1"><b>§1</b>Context</a><a href="#s2"><b>§2</b>Goals</a><a href="#s3"><b>§3</b>Selected work</a><a href="#s4"><b>§4</b>Decision log</a><a href="#s5"><b>§5</b>How I work</a><a href="#s6"><b>§6</b>Open questions</a>
+    <button class="themeb" onclick="toggleTheme()">Light / dark</button>
+  </nav>
+  <main>
+    <dl class="meta mono">
+      <div><dt>Document</dt><dd>RFD 0001</dd></div>
+      <div><dt>Author</dt><dd>Baseem Missaghi</dd></div>
+      <div><dt>State</dt><dd class="live">Open to full-time roles</dd></div>
+      <div><dt>Work</dt><dd>US citizen · UTC+8</dd></div>
+    </dl>
+    <h1>Baseem<br><em>Missaghi</em></h1>
+    <p class="sub">A software engineer who writes things down. This page is a design document about me, and like any good one it's still being revised.</p>
+
+    <h2 id="s1"><span class="n">§1</span>Context</h2>
+    <div class="rev">
+      <label class="mono" for="rv"><span>Revision <b id="rvn">r2026</b></span><span id="rvd">diff vs previous</span></label>
+      <input id="rv" type="range" min="0" max="5" step="1" value="5" aria-describedby="rvd">
+      <div class="ticks" id="ticks"></div>
+    </div>
+    <p id="ctx" aria-live="polite"></p>
+    <p class="revnote">Revisions are reconstructed from public repository dates, not job titles. Professional roles and dates will be added once confirmed.</p>
+
+    <h2 id="s2"><span class="n">§2</span>Goals and non-goals</h2>
+    <div class="goals">
+      <div><h3>Goals</h3><ul>
+        <li>Join a team that ships software people depend on, and own a meaningful part of it end to end.</li>
+        <li>Work across the stack — product, backend, data, mobile, infrastructure — where it helps the system.</li>
+        <li>Keep evidence honest: nothing called tested unless the test ran.</li></ul></div>
+      <div class="non"><h3>Non-goals</h3><ul>
+        <li>Calling myself passionate. You can judge that from §3.</li>
+        <li>A skills bar chart.</li>
+        <li>Pretending AI tools wrote nothing, or that they wrote everything.</li></ul></div>
+    </div>
+
+    <h2 id="s3"><span class="n">§3</span>Selected work</h2>
+    <p>Three appendices, each a short design doc of its own. The same projects appear on cyclebyte.dev from the product side, under the same catalogue numbers.</p>
+    <div id="apps"></div>
+
+    <h2 id="s4"><span class="n">§4</span>Decision log</h2>
+    <div class="note">Every project is a pile of decisions. These are the ones I'd defend in an interview, with the option I didn't take.<button class="fn" data-n="1" aria-expanded="false">1</button>
+      <aside class="mn" id="mn1"><b>Note 1</b>Each decision links to its record. Conspectus alone has 46 architecture decision records in its repository.</aside></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Project</th><th>Decision</th><th>Rejected</th></tr></thead>
+      <tbody id="dlog"></tbody>
+    </table></div>
+
+    <h2 id="s5"><span class="n">§5</span>How I work</h2>
+    <div class="note">I start from the constraint that hurts most and design around it: a single-core Pi in 2018, a $16 server in 2026. I measure before I tune, and I label where every number came from.<button class="fn" data-n="2" aria-expanded="false">2</button>
+      <aside class="mn" id="mn2"><b>Note 2</b>Conspectus provisioning went from 4.9 s to 1.5–3.7 s after the slow path was traced to disk, not CPU. Raising timeouts had been the wrong first fix.</aside></div>
+    <div class="note">I use AI coding agents heavily, and I treat them like a fast, literal colleague: a written spec, acceptance criteria, hard rules they can't negotiate, and review of everything. Generating code isn't the same as owning the result; I own the result.<button class="fn" data-n="3" aria-expanded="false">3</button>
+      <aside class="mn" id="mn3"><b>Note 3</b>Each appendix carries an AI note: where it helped, where it was wrong, how it was checked.</aside></div>
+
+    <h2 id="s6"><span class="n">§6</span>Open questions</h2>
+    <p class="q">How far can one engineer and a set of AI agents go while keeping every claim verifiable?</p>
+    <p class="q">What's the smallest honest system that still survives production?</p>
+    <p>If you're working on either, I'd like to hear from you.</p>
+
+    <footer>
+      <div><b>Contact</b>hello@baseem.dev <span class="mono" style="color:var(--mut)">(placeholder)</span></div>
+      <div><b>Elsewhere</b><a href="https://github.com/ba5eem">GitHub</a> · LinkedIn · Résumé (PDF)</div>
+      <div><b>Also</b>Founder of <a href="#" title="cyclebyte.dev">Cyclebyte</a> →</div>
+    </footer>
+  </main>
+</div>
+<script src="../shared/projects.js"></script>
+<script>
+{
+const R=[
+ ["r2017","I'm learning JavaScript in public: thirty small browser exercises, a Socket.IO chat, a React Native messaging app and a toy blockchain. Mostly I'm learning how things break."],
+ ["r2018","I'm building with hardware and JavaScript: an Arduino, AR and VR experiments, a phone GPS tool, and Logreader, which decodes live ship radio on a Raspberry Pi and puts the ships into an iPhone AR view. Mostly I'm learning how things break in the field."],
+ ["r2020","I'm building data and map software with JavaScript: map offset tools, visualizations, and several private projects whose details I'll publish once confirmed. Mostly I'm learning how data breaks in the field."],
+ ["r2023","I'm building backend services with Node.js and PostgreSQL: performance tests, a URL shortener, and production systems I'll describe once dates are confirmed. Mostly I'm learning how load breaks systems."],
+ ["r2024","I'm contributing to research software with teams, questionnaire services and sensor maps (details to confirm), alongside backend work in Node.js and PostgreSQL. Mostly I'm learning how teams and systems break together."],
+ ["r2026","I founded Cyclebyte and shipped a year of independent software: an isolated IoT research platform, an offline backgammon app with a real engine, a nutrition diary, a resume tool and a maritime game grown from Logreader. Mostly I'm learning how one engineer and AI agents can build systems that hold up in production."]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function diff(a,b){a=a.split(" ");b=b.split(" ");const m=a.length,n=b.length,L=Array.from({length:m+1},()=>new Int16Array(n+1));
+ for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ let i=0,j=0,o=[];while(i<m&&j<n){if(a[i]===b[j]){o.push(esc(a[i]));i++;j++}else if(L[i+1][j]>=L[i][j+1]){o.push("<del>"+esc(a[i])+"</del>");i++}else{o.push("<ins>"+esc(b[j])+"</ins>");j++}}
+ while(i<m)o.push("<del>"+esc(a[i++])+"</del>");while(j<n)o.push("<ins>"+esc(b[j++])+"</ins>");return o.join(" ").replace(/<\/del> <del>/g," ").replace(/<\/ins> <ins>/g," ");}
+const rv=document.getElementById("rv"),ctx=document.getElementById("ctx"),ticks=document.getElementById("ticks");
+ticks.innerHTML=R.map((r,i)=>`<button data-i="${i}" aria-pressed="false">${r[0]}</button>`).join("");
+let showDel=true;
+function show(i){i=+i;rv.value=i;document.getElementById("rvn").textContent=R[i][0];
+ ctx.innerHTML=i?diff(R[i-1][1],R[i][1]):esc(R[0][1]);
+ document.getElementById("rvd").textContent=i?"diff vs "+R[i-1][0]:"first revision";
+ ticks.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));}
+rv.addEventListener("input",e=>show(e.target.value));
+ticks.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.i)});
+show(5);
+
+const picks=["conspectus","logreader","matchroom"],letters="ABC";
+document.getElementById("apps").innerHTML=picks.map((s,i)=>{const p=PROJECT(s);return `<a class="app" href="${s==="conspectus"?"project.html":"#s3"}">
+ <div class="fig" style="view-transition-name:${s==="conspectus"?"g-cons":"g-"+s}">${glyph(p.id,84)}<span class="lbl mono">Fig. ${letters[i]}</span></div>
+ <div><span class="mono k">Appendix ${letters[i]} · ${p.id} · ${esc(p.years)} · ${esc(p.kindLabel)}</span><h4>${esc(p.name)}</h4><p>${esc(p.line)}</p>
+ <span class="mono k">${s==="conspectus"?"Read the design doc →":"Design doc in this prototype: Appendix A only"}</span></div></a>`}).join("");
+
+const D=[
+ ["CB-005","Conspectus","A real container stack per research event","One shared PostGIS with a database per event"],
+ ["CB-005","Conspectus","The API never touches Docker; an orchestrator owns the socket","Let the API create containers directly"],
+ ["CB-005","Conspectus","Acknowledge a reading only after the database commit","Acknowledge on receipt and write asynchronously"],
+ ["CB-004","Matchroom","Pure TypeScript rules with explicit dice, so every position is reproducible","Rules inside UI components with live randomness"],
+ ["CB-002","Nouri","Bundle the USDA food database and work fully offline","Call a nutrition API per search"],
+ ["CB-003","Elevé","The engine never invents experience; it only selects and words what you supplied","Generate achievements to fill gaps"],
+ ["CB-001","Logreader","Shard a 64,119-vessel registry into 14 country-prefix modules on a 1 GHz Pi","One lookup table loaded into memory"]];
+document.getElementById("dlog").innerHTML=D.map(d=>`<tr><td class="id">${d[0]}<br>${esc(d[1])}</td><td>${esc(d[2])}</td><td><s>${esc(d[3])}</s></td></tr>`).join("");
+
+document.querySelectorAll(".fn").forEach(b=>{const n=document.getElementById("mn"+b.dataset.n);
+ const place=()=>{if(innerWidth>1100){const p=b.closest(".note");n.style.top=(b.offsetTop-6)+"px"}};place();addEventListener("resize",place);
+ b.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});});
+
+const links=[...document.querySelectorAll(".toc a")],secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"0px 0px -70% 0px"});
+secs.forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>

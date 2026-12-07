@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critique — Baseem & Cyclebyte Prototypes</title>
+<meta name="description" content="Written critique of six prototype concepts: what works, what blocks each from being award-worthy, what was fixed after review, and a recommendation grounded in the renders.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/ex.css">
+<style>
+.lede{font:400 clamp(22px,2.2vw,30px)/1.35 Newsreader,serif;max-width:34em;margin:20px 0 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 0}
+.toc a{font:500 12px "JetBrains Mono",monospace;border:1px solid var(--fine);padding:5px 10px;border-radius:99px;text-decoration:none}
+article.c{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:40px;padding:48px 0;border-top:1px solid var(--fine);scroll-margin-top:10px}
+article.c img{width:100%;border-radius:10px;border:1px solid var(--fine);display:block}
+article.c .pics{position:relative}
+article.c .pics .m{position:absolute;right:-8px;bottom:-16px;width:30%;border-radius:14px;border:3px solid var(--ink)}
+article.c h2{font:700 clamp(34px,3.6vw,52px)/1 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:6px 0 6px}
+article.c .tag{font:italic 400 21px Newsreader,serif;margin:0 0 18px;color:var(--mut)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.cols h3,.aw h3,.fx h3{font:700 11.5px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 8px}
+.cols ul,.fx ul{margin:0;padding-left:18px}.cols li,.fx li{margin-bottom:8px}
+.aw{margin-top:22px;border-left:3px solid var(--acc);padding:4px 0 4px 16px}
+.aw p{margin:0;font:400 20px/1.45 Newsreader,serif}
+.fx{margin-top:22px;font-size:14.5px;color:var(--mut)}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.links a{font-size:13.5px;padding:7px 11px;min-height:36px}
+#rec{background:var(--ink);color:var(--bg);border-radius:14px;padding:clamp(22px,4vw,56px);margin-top:40px;scroll-margin-top:10px}
+#rec .k{font:700 12px "JetBrains Mono",monospace;letter-spacing:.06em;opacity:.7}
+#rec h2{font:700 clamp(36px,4.6vw,72px)/.95 "Inter Tight",sans-serif;letter-spacing:-.04em;margin:10px 0 24px;max-width:16em}
+#rec .pick{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:26px}
+#rec .pick div{border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:10px;padding:18px}
+#rec .pick b{display:block;font-size:24px;letter-spacing:-.02em;margin:4px 0}
+#rec ol{padding-left:20px;max-width:56em;font-size:17px}#rec li{margin-bottom:12px}
+#rec a{color:inherit}
+@media(max-width:860px){article.c,.cols,#rec .pick{grid-template-columns:1fr}article.c .pics .m{right:6px}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="top"><a class="mono" href="index.html">← Exhibition</a><nav class="mono"><a href="dashboard.html">Compare</a><a href="#rec">Recommendation</a><button class="btn mono" onclick="toggleTheme()" aria-label="Toggle light and dark">◐</button></nav></header>
+  <section style="padding:48px 0 30px"><h1 class="big" style="font-size:clamp(48px,7vw,110px)">Critique</h1>
+  <p class="lede">Every concept was rendered at desktop and phone sizes, reviewed, fixed and rendered again. What follows is what held up, what didn't, and what each would need to be remarkable rather than merely good.</p>
+  <div class="toc" id="toc"></div></section>
+  <div id="list"></div>
+  <section id="rec"></section>
+  <footer><div><b>Honesty checks applied</b>Unverified claims were removed during review, the Logreader contribution is marked "to be confirmed", and AI involvement is labelled on every project.</div><div><b>Known gaps</b>No user testing; no automated accessibility audit; dark-theme renders were spot-checked rather than reviewed page by page.</div><div><b>Decision</b>Nothing is final until you have reviewed the prototypes.</div></footer>
+</div>
+<script src="shared/projects.js"></script>
+<script src="shared/review.js"></script>
+<script>
+{
+const tot=a=>a.reduce((x,y)=>x+y,0);
+document.getElementById("toc").innerHTML=CONCEPTS.map(c=>`<a href="#${c.key}">${c.brand} · ${c.name}</a>`).join("")+`<a href="#rec">Recommendation</a>`;
+document.getElementById("list").innerHTML=CONCEPTS.map(c=>`<article class="c" id="${c.key}">
+ <div class="pics"><img src="screenshots/${c.key}-project-desktop.webp" alt="${c.name}: ${c.projectName} on desktop" loading="lazy"><img class="m" src="screenshots/${c.key}-home-mobile.webp" alt="${c.name} home on a phone" loading="lazy"></div>
+ <div><span class="mono mut">${c.brand} · ${tot(c.scores)}/120</span><h2>${c.name}</h2><p class="tag">${c.tag}</p>
+  <div class="cols"><div><h3>What works</h3><ul>${c.works.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h3>What blocks it</h3><ul>${c.blocks.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
+  <div class="aw"><h3>What would make it award-worthy</h3><p>${c.award}</p></div>
+  ${c.fixed.length?`<div class="fx"><h3>Fixed after the render review</h3><ul>${c.fixed.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:""}
+  <div class="links"><a class="btn p" href="view.html#${c.key}">View</a><a class="btn" href="view.html#${c.key}/project">${c.projectName}</a></div></div></article>`).join("");
+const R=RECOMMENDATION;
+document.getElementById("rec").innerHTML=`<span class="k">RECOMMENDATION · FOR REVIEW</span><h2>The engineer writes it up; the company shows the cycle.</h2>
+ <div class="pick"><div><span class="mono" style="opacity:.7">baseem.dev</span><b>${R.baseem}</b><a href="view.html#baseem-a">Design Doc</a> · <a href="view.html#baseem-c">System Atlas</a></div><div><span class="mono" style="opacity:.7">cyclebyte.dev</span><b>${R.cyclebyte}</b><a href="view.html#cyclebyte-c">The Cycle</a> · <a href="view.html#cyclebyte-b">Capability Statement</a></div></div>
+ <ol>${R.why.map(x=>`<li>${x}</li>`).join("")}</ol><p class="mono" style="opacity:.75;margin:20px 0 0">${R.caveat}</p>`;
+}
+</script>
+</body>
+</html>

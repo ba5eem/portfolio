@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elevé — The Cycle</title>
+<meta name="description" content="Prototype C project page: the Elevé resume app told through six phases of the Cyclebyte cycle, with a sticky phase meter and real engineering evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a product story told as a method
+   IDEA   one turn of the cycle for one product
+   PICTURE a sticky six-segment phase meter that fills as you read; each phase owns a colour band
+   COLOUR paper or night; six phase colours
+   TYPE   Schibsted Grotesk + JetBrains Mono
+   LAYOUT hero with product shots; phases alternate text and evidence; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#F7F7F4,#0C0D0D);--ink:light-dark(#111312,#EDEDE8);--mut:light-dark(#5F6462,#9A9F9C);--fine:light-dark(#D9DBD6,#262928);--card:light-dark(#FFFFFF,#151716)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font:500 12.5px/1.5 "JetBrains Mono",monospace}
+.meter{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);padding:10px max(3vw,16px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
+.meter a{text-decoration:none;font-weight:900;display:flex;gap:8px;align-items:center}
+.segs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.segs button{all:unset;cursor:pointer;display:block;position:relative;height:30px}
+.segs button::before{content:"";position:absolute;left:0;right:0;top:4px;height:5px;background:var(--fine);border-radius:3px}
+.segs button i{position:absolute;left:0;top:4px;height:5px;border-radius:3px;background:var(--c);width:0}
+.segs button span{position:absolute;top:13px;left:0;font:500 11px "JetBrains Mono",monospace;color:var(--mut);white-space:nowrap}
+.segs button.on span{color:var(--c)}
+.segs button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.w{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:44px;align-items:center;padding:50px 0 60px}
+.hero h1{font-weight:900;font-size:clamp(64px,9vw,140px);line-height:.85;letter-spacing:-.05em;margin:10px 0 18px}
+.hero p{font-size:21px;margin:0 0 18px;max-width:28em}
+.hero .stage{position:relative;aspect-ratio:16/11}
+.hero .stage img{position:absolute;border-radius:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.hero .stage .a{left:0;top:0;width:86%;border:1px solid var(--fine)}
+.hero .stage .b{right:0;bottom:-6%;width:27%;border-radius:22px}
+.facts{display:flex;gap:10px;flex-wrap:wrap}
+.facts span{border:1.5px solid var(--fine);padding:6px 12px;border-radius:999px;font-size:14.5px}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;padding:70px 0;border-top:1px solid var(--fine);scroll-margin-top:60px}
+.ph .k{font:700 13px "JetBrains Mono",monospace;color:var(--c)}
+.ph h2{font-weight:900;font-size:clamp(44px,5.4vw,80px);line-height:.9;letter-spacing:-.045em;margin:6px 0 16px;color:var(--c)}
+.ph p{font-size:19px;max-width:32em}
+.ev{background:var(--card);border-top:5px solid var(--c);padding:20px 22px}
+.ev h3{margin:0 0 10px;font-size:22px}
+.ev ul{margin:0;padding-left:18px}.ev li{margin-bottom:8px}
+.ev .src{font:500 11.5px "JetBrains Mono",monospace;color:var(--mut);margin-top:10px;display:block}
+.num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+.num div{background:var(--card);padding:16px;border-top:5px solid var(--c)}
+.num b{display:block;font-weight:900;font-size:clamp(40px,4.4vw,64px);line-height:.9;letter-spacing:-.04em}
+.num span{font-size:15px;color:var(--mut)}
+.shot{width:100%;border-radius:12px;border:1px solid var(--fine);display:block}
+.end{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:50px 0 90px;border-top:1px solid var(--fine)}
+.end a{background:var(--card);padding:20px;border-radius:16px;text-decoration:none}
+.end b{display:block;font-size:21px;margin-top:4px}
+@media(max-width:900px){.hero,.ph{grid-template-columns:1fr;gap:26px}.end{grid-template-columns:1fr}.segs button span{display:none}.segs button.on span{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="meter"><a href="index.html" id="brand">Cyclebyte</a><div class="segs" id="segs" role="tablist" aria-label="Phases"></div><button onclick="toggleTheme()" style="all:unset;cursor:pointer" aria-label="Toggle theme">◐</button></div>
+<div class="w">
+  <section class="hero">
+    <div>
+      <span class="mono" style="color:var(--mut)">CB-003 · Cyclebyte App · live</span>
+      <h1>Elevé</h1>
+      <p>Found a job you want? Paste the description, find the experience you already have that fits, answer a few questions about the gaps, and leave with a targeted, ATS-friendly resume.</p>
+      <div class="facts"><span>Free</span><span>No ads</span><span>No account</span><span>MIT licence</span><span>Web + iPhone</span></div>
+    </div>
+    <div class="stage"><img class="a" id="i1" alt="Elevé landing page with a job description and match preview"><img class="b" id="i2" alt="Elevé matches on iPhone"></div>
+  </section>
+  <div id="phases"></div>
+  <div class="end">
+    <a href="https://eleve.cyclebyte.dev/"><span class="mono" style="color:var(--mut)">Live</span><b>Open Elevé →</b></a>
+    <a href="#"><span class="mono" style="color:var(--mut)">baseem.dev · CB-003</span><b>Engineering notes →</b></a>
+    <a href="index.html#company"><span class="mono" style="color:var(--mut)">Services</span><b>Run this cycle on your project →</b></a>
+  </div>
+</div>
+<script src="../shared/projects.js"></script>
+<script src="../shared/cyclebyte.js"></script>
+<script>
+{
+document.getElementById("brand").insertAdjacentHTML("afterbegin",cbMark(24));
+document.getElementById("i1").src=IMG("eleve-landing");document.getElementById("i2").src=IMG("eleve-iphone");
+const C=[["#2F5BD3","#7FA2FF"],["#7A3FC7","#C4A0FF"],["#C4561C","#FF9A5C"],["#14805A","#5FD6A1"],["#B8324F","#FF8CA3"],["#8A6A00","#E3C04D"]];
+const P=[
+ ["Understand","Resume editors start from a blank page. People applying for a job start from the job. So the product starts there too: paste the posting first, and build from what you already have.",`<h3>The journey, defined first</h3><ul><li>Home → Job → Matches → Story → Refine → Review</li><li>The career library grows across applications; each application is one job</li></ul><span class="src">docs/ENGINEERING.md §1</span>`],
+ ["Design","Two kinds of data are kept apart on purpose: canonical career facts, and tailored applications that point back to them. Tailoring never overwrites a fact.",`<h3>Principles that shaped the code</h3><ul><li><b>Nothing is invented.</b> The engine only selects, orders and words what you supplied.</li><li><b>The score informs and never blocks.</b> Export works at any score; every change has a plain reason.</li><li><b>Keyword stuffing earns nothing.</b></li></ul><span class="src">docs/ENGINEERING.md §1</span>`],
+ ["Build","One matching and scoring engine shared by the web app and the native iPhone app, so both give the same answer for the same input.",`<img class="shot" id="i3" alt="Elevé step 2: evidence-backed matches for each job requirement"><span class="src">Screenshot from the repository · fictional sample profile</span>`],
+ ["Verify","Tests at every layer, including the one that catches what unit tests miss: real browser journeys against the exported site.",`<div class="num"><div><b>55</b><span>unit tests: parsing, matching, scoring, stuffing, migration, restore</span></div><div><b>12</b><span>Playwright journeys in CI on every push</span></div><div><b>51</b><span>golden cases, byte-identical in JavaScriptCore and Node</span></div><div><b>5</b><span>iPhone UI journeys through the real screens</span></div></div><span class="src">docs/ENGINEERING.md §10 · counts as documented, not re-run for this prototype</span>`],
+ ["Operate","Live on the web with no account and no server-side storage: the library lives in the browser's IndexedDB, and the iPhone app saves the same JSON as files.",`<h3>A failure caught in operation</h3><p>IndexedDB writes are asynchronous, so an edit made just before a tab closed could be lost. Each write is now copied synchronously to a pending key and cleared once IndexedDB commits. A browser journey caught it.</p><span class="src">docs/ENGINEERING.md §8</span>`],
+ ["Evolve","Version 1 stored a list of resumes. Version 2 is a library plus applications. Upgrading users lose nothing.",`<h3>Migration without loss</h3><ul><li>Every legacy resume merges into one library, duplicates removed</li><li>Resumes with a posting become applications with the same id</li><li>Legacy keys are left in place, so nothing is lost if something goes wrong</li></ul><span class="src">docs/ENGINEERING.md §9</span>`]];
+const dark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const box=document.getElementById("phases"),segs=document.getElementById("segs");
+box.innerHTML=P.map((p,i)=>`<section class="ph" id="p${i}" data-i="${i}"><div><span class="k">${i+1} / 6</span><h2>${p[0]}</h2><p>${p[1]}</p></div><div class="ev">${p[2]}</div></section>`).join("");
+segs.innerHTML=P.map((p,i)=>`<button role="tab" data-i="${i}" aria-label="${p[0]}"><i></i><span>${p[0]}</span></button>`).join("");
+document.getElementById("i3").src=IMG("eleve-matches");
+const secs=[...box.children],bs=[...segs.children];
+const col=()=>{const d=dark();secs.forEach((s,i)=>s.style.setProperty("--c",C[i][d?1:0]));bs.forEach((b,i)=>b.style.setProperty("--c",C[i][d?1:0]))};col();
+new MutationObserver(col).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+function upd(){const vh=innerHeight;secs.forEach((s,i)=>{const r=s.getBoundingClientRect();const f=Math.min(1,Math.max(0,(vh*.6-r.top)/r.height));bs[i].querySelector("i").style.width=(f*100)+"%";bs[i].classList.toggle("on",r.top<vh*.6&&r.bottom>vh*.6);bs[i].setAttribute("aria-selected",bs[i].classList.contains("on"))})}
+addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});upd();
+segs.onclick=e=>{const b=e.target.closest("button");if(b)secs[+b.dataset.i].scrollIntoView({behavior:"smooth"})};
+}
+</script>
+</body>
+</html>

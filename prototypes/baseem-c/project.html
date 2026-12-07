@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matchroom — System Atlas</title>
+<meta name="description" content="Prototype C project sheet: Matchroom's architecture as an exploded isometric drawing you can pull apart, with screenshots and evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a drawing that explains itself
+   IDEA   sheet 04 of the atlas: an exploded axonometric of the app's layers
+   PICTURE seven stacked plates — UI to engine to storage — that pull apart on a slider
+   COLOUR white paper, ink, drafting blue, orange for the selected plate
+   TYPE   IBM Plex Sans Condensed + IBM Plex Mono
+   LAYOUT drawing left, callout + spec right; screenshots and evidence below; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#111214);--ink:light-dark(#0E1116,#E6E6E1);--mut:light-dark(#6A717B,#8F959D);--fine:light-dark(#E7E9EC,#24262A);--blue:light-dark(#1F4FBF,#7FA3FF);--live:light-dark(#D9480F,#FF8A4C);--plate:light-dark(#F4F6FA,#1A1C20);--side:light-dark(#DCE3EE,#2A2E36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Condensed",sans-serif;overflow-x:clip}
+.sheet{margin:12px;border:2px solid var(--ink);position:relative;padding:24px clamp(16px,3vw,34px) 30px}
+.sheet::before{content:"";position:absolute;inset:6px;border:1px solid var(--ink);pointer-events:none}
+.top{display:flex;justify-content:space-between;gap:12px;font:500 12px "IBM Plex Mono",monospace;color:var(--mut);position:relative}
+.top a{color:inherit}.top button{all:unset;cursor:pointer}
+h1{font-size:clamp(40px,5.4vw,72px);line-height:1;margin:14px 0 6px;letter-spacing:-.02em;font-weight:600;view-transition-name:title}
+.lead{font-size:20px;max-width:46em;margin:0 0 20px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;position:relative}
+.fig{position:relative;min-height:560px;border:1px solid var(--fine)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"IBM Plex Sans Condensed",sans-serif;fill:var(--ink)}
+.pl{cursor:pointer}
+.pl .top{fill:var(--plate);stroke:var(--ink);stroke-width:1.3}
+.pl .sd{fill:var(--side);stroke:var(--ink);stroke-width:1.3}
+.pl.sel .top{fill:color-mix(in srgb,var(--live) 18%,var(--plate));stroke:var(--live);stroke-width:2}
+.pl:hover .top{stroke:var(--blue);stroke-width:2}
+.pl:focus{outline:none}.pl:focus .top{stroke:var(--blue);stroke-width:2.5}
+.pl .lbl{font-weight:600;font-size:14px;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.pl .lb2{font:500 10.5px "IBM Plex Mono",monospace;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.lead-l{stroke:var(--blue);stroke-width:1}
+.ctrl{display:flex;align-items:center;gap:12px;font:500 12px "IBM Plex Mono",monospace;color:var(--mut);margin:10px 0}
+.ctrl input{flex:1;accent-color:var(--blue);height:28px}
+.callout{border:1.5px solid var(--ink);padding:16px 18px;background:var(--bg);box-shadow:6px 6px 0 var(--fine)}
+.callout .k{font:500 11.5px "IBM Plex Mono",monospace;color:var(--live)}
+.callout h2{margin:2px 0 8px;font-size:26px}
+.callout code{font:500 13px "IBM Plex Mono",monospace;background:var(--fine);padding:1px 5px}
+.spec{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.spec td{border:1px solid var(--ink);padding:7px 10px;vertical-align:top}
+.spec td:first-child{font:500 11px "IBM Plex Mono",monospace;color:var(--mut);width:8.5em}
+h3{font-size:22px;margin:40px 0 12px;font-weight:600;display:flex;gap:10px;align-items:baseline}
+h3 span{font:500 12px "IBM Plex Mono",monospace;color:var(--blue)}
+.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.phones figure{flex:0 0 190px;margin:0;scroll-snap-align:start}
+.phones img{width:100%;display:block;border:1.5px solid var(--ink);border-radius:22px}
+.phones figcaption{font:500 11px "IBM Plex Mono",monospace;color:var(--mut);margin-top:6px}
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1.5px solid var(--ink)}
+.ev div{padding:14px 16px;border-right:1px solid var(--ink)}
+.ev div:last-child{border-right:0}
+.ev b{display:block;font-size:30px;font-weight:600;line-height:1.1}
+.ev span{font:500 11.5px "IBM Plex Mono",monospace;color:var(--mut)}
+.ai{border-left:3px solid var(--blue);padding:4px 0 4px 16px;max-width:60em}
+.bridge{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.bridge a{border:1.5px solid var(--ink);padding:12px 16px;color:var(--ink);text-decoration:none;font-weight:600}
+.bridge a:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.fig{min-height:520px}.ev{grid-template-columns:1fr}.ev div{border-right:0;border-bottom:1px solid var(--ink)}.ev div:last-child{border-bottom:0}}
+@media(max-width:600px){.sheet{margin:6px}.fig{min-height:470px}.lead{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top"><a href="index.html">← Sheet 01 · atlas</a><span>Sheet 04 of 06 · CB-004</span><button onclick="toggleTheme()">◐</button></div>
+  <h1>Matchroom</h1>
+  <p class="lead">An offline backgammon app for iPhone: 100 fictional opponents, a rated Career, Practice, tournaments, history and replay, all running on-device against a bundled engine.</p>
+  <div class="grid">
+    <div>
+      <div class="fig"><svg id="iso" role="img" aria-label="Exploded drawing of Matchroom's seven layers"></svg></div>
+      <div class="ctrl"><label for="ex">Explode</label><input id="ex" type="range" min="0" max="100" value="70"><span id="exv">70%</span></div>
+    </div>
+    <div>
+      <div class="callout" id="call" aria-live="polite"></div>
+      <table class="spec">
+        <tr><td>Platform</td><td>iPhone (React Native + native TurboModule); web version with WebAssembly</td></tr>
+        <tr><td>Engine</td><td>Open Sage by Mark Higgins, Mozilla Public License 2.0</td></tr>
+        <tr><td>Status</td><td>iOS release candidate · web live at matchroom.cyclebyte.dev</td></tr>
+        <tr><td>Role</td><td>Independently developed, AI-assisted</td></tr>
+        <tr><td>Source</td><td>github.com/ba5eem/backgammon</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3><span>A</span>Evidence recorded in the repository</h3>
+  <div class="ev">
+    <div><b>169 / 27</b><span>tests / suites passing at release-candidate preparation (VALIDATION.md)</span></div>
+    <div><b>100</b><span>fictional opponents in the calibrated roster (phase-5 evidence)</span></div>
+    <div><b>8,472</b><span>archived match files integrity-checked for calibration (phase-1 evidence; dataset CC BY 4.0)</span></div>
+  </div>
+
+  <h3><span>B</span>Screens</h3>
+  <div class="phones" id="phones"></div>
+
+  <h3><span>C</span>AI note</h3>
+  <p class="ai">AI-assisted development: the repository keeps agent instructions, requirements with IDs, a progress table and validation evidence, so every claim of "done" points at a test or a device check. What's still open is listed openly — simulator accessibility, extreme Dynamic Type, a device reboot matrix.</p>
+  <div class="bridge"><a href="https://github.com/ba5eem/backgammon">Repository →</a><a href="#">cyclebyte.dev · CB-004 product page →</a></div>
+</div>
+<script src="../shared/projects.js"></script>
+<script>
+{
+const L=[
+ ["Match UI","src/ui/match","React Native components render the board, checkers, dice, cube and turn controls. Selection and animation live in the view; it only dispatches the player's intent."],
+ ["Game domain","src/game","Pure TypeScript: legal checker sequences, dice consumption, turns, outcomes and match rules. Rules consume explicit rolls, so any position can be reproduced in a test."],
+ ["Opponents","src/opponents","A calibrated roster of 100 fictional opponents plus the original Open Sage opponent. Their moves return through the same rules path as the player's."],
+ ["Engine client","src/engine","A typed client that checks request IDs and result kinds before trusting an answer from the native side."],
+ ["Native module","TurboModule","Loads bundled engine models and bear-off data and evaluates asynchronously on a serial queue, off the UI thread."],
+ ["Open Sage","MPL-2.0","The bundled backgammon engine by Mark Higgins. A preparation script downloads the pinned, hash-checked source."],
+ ["Storage","SQLite journal V3","A versioned accepted-action journal with tested V1/V2 migration. A restart resumes from the last successful write, draft turn included."]];
+let sel=1,ex=.7;
+const svg=document.getElementById("iso"),call=document.getElementById("call");
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight,narrow=W<520;
+ const pw=Math.min(W*(narrow?.5:.5),300),ph=pw*.5,th=10;
+ const gap=ph*.22+ex*ph*.5,total=gap*(L.length-1)+ph+th;
+ const cx=narrow?W*.31:W*.4,y0=(H-total)/2;
+ let o="";
+ for(let i=L.length-1;i>=0;i--){
+  const y=y0+i*gap,x=cx;
+  const T=`${x},${y} ${x+pw/2},${y+ph/2} ${x},${y+ph} ${x-pw/2},${y+ph/2}`;
+  const SL=`${x-pw/2},${y+ph/2} ${x},${y+ph} ${x},${y+ph+th} ${x-pw/2},${y+ph/2+th}`;
+  const SR=`${x},${y+ph} ${x+pw/2},${y+ph/2} ${x+pw/2},${y+ph/2+th} ${x},${y+ph+th}`;
+  const lx=x+pw/2+18,ly=y+ph/2;
+  o+=`<g class="pl${i===sel?" sel":""}" tabindex="0" role="button" data-i="${i}" aria-label="${L[i][0]}"><polygon class="sd" points="${SL}"/><polygon class="sd" points="${SR}"/><polygon class="top" points="${T}"/>
+   <line class="lead-l" x1="${x+pw/4}" y1="${y+ph*.75}" x2="${lx-4}" y2="${ly}"/>
+   <text class="lbl" x="${lx}" y="${ly}">${L[i][0]}</text><text class="lb2" x="${lx}" y="${ly+14}">${L[i][1]}</text>
+   <text class="lb2" x="${x}" y="${y+ph/2+4}" text-anchor="middle">${String(i+1).padStart(2,"0")}</text></g>`;
+ }
+ svg.innerHTML=o;
+ call.innerHTML=`<span class="k">Layer ${sel+1} of ${L.length}</span><h2>${L[sel][0]}</h2><p><code>${L[sel][1]}</code></p><p>${L[sel][2]}</p>`;
+}
+svg.addEventListener("click",e=>{const g=e.target.closest(".pl");if(g){sel=+g.dataset.i;draw()}});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".pl");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();sel=+g.dataset.i;draw();svg.querySelector(`[data-i="${sel}"]`).focus()}});
+document.getElementById("ex").addEventListener("input",e=>{ex=e.target.value/100;document.getElementById("exv").textContent=e.target.value+"%";draw()});
+const ro=new ResizeObserver(draw);ro.observe(svg);
+const P=PROJECT("matchroom"),cap={"mr-board":"Match on the wood board","mr-career":"Career dashboard","mr-training":"Opening lesson","mr-review":"Match review","mr-ivory":"Ivory theme"};
+document.getElementById("phones").innerHTML=P.images.map(k=>`<figure><img src="${IMG(k)}" alt="Matchroom: ${cap[k]}" loading="lazy"><figcaption>${cap[k]}</figcaption></figure>`).join("");
+}
+</script>
+</body>
+</html>

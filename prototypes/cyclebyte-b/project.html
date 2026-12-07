@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conspectus — Capability Record</title>
+<meta name="description" content="Prototype B project page: Conspectus as a past-performance record with scope, measured results, compliance-relevant features and sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a past-performance record a procurement officer can file
+   IDEA   one sheet of the capability statement, expanded
+   PICTURE the results band: big measured figures with their sources printed under them
+   COLOUR white, black, Swiss red
+   TYPE   Archivo expanded + JetBrains Mono
+   LAYOUT 12-col grid; record table, results band, compliance matrix, screenshot */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0E0E0E);--ink:light-dark(#0A0A0A,#F2F2F0);--mut:light-dark(#6B6B6B,#9C9C98);--red:light-dark(#D7001F,#FF5468);--fine:light-dark(#E3E3E3,#2A2A2A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@view-transition{navigation:auto}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font:500 12.5px/1.5 "JetBrains Mono",monospace}
+.bar{border-bottom:3px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(3vw,16px)}
+.bar b{font-stretch:125%;font-weight:800}
+.bar button{all:unset;cursor:pointer}
+.w{max-width:1440px;margin:0 auto;padding:0 max(3vw,16px)}
+.head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;padding:34px 0 20px;border-bottom:3px solid var(--ink)}
+.head .ref{grid-column:1/4;font-stretch:125%;font-weight:900;font-size:clamp(48px,6vw,96px);line-height:.85;color:var(--red)}
+.head h1{grid-column:4/-1;font-stretch:125%;font-weight:900;font-size:clamp(48px,8vw,128px);line-height:.85;letter-spacing:-.04em;margin:0}
+.head p{grid-column:4/-1;font-size:clamp(19px,1.8vw,24px);max-width:36em;margin:18px 0 0;font-weight:500}
+.flag{grid-column:4/-1;margin-top:14px;display:inline-block;justify-self:start;font:700 12.5px "JetBrains Mono",monospace;border:2px solid var(--red);color:var(--red);padding:6px 10px}
+.rec{width:100%;border-collapse:collapse;margin:0}
+.rec td{border-bottom:1px solid var(--fine);padding:12px 12px 12px 0;vertical-align:top}
+.rec td:first-child{font:700 11.5px "JetBrains Mono",monospace;width:15em;padding-top:15px}
+.band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);margin:30px 0}
+.band div{padding:18px 18px 20px 0;border-right:1px solid var(--fine)}
+.band div:last-child{border-right:0}
+.band b{display:block;font-stretch:125%;font-weight:900;font-size:clamp(36px,4.4vw,64px);line-height:.9;letter-spacing:-.03em}
+.band b small{font-size:.4em;letter-spacing:0;font-weight:700;margin-left:4px}
+.band span{display:block;font-size:15px;margin-top:8px}
+.band em{display:block;font:500 11px "JetBrains Mono",monospace;font-style:normal;color:var(--mut);margin-top:6px}
+h2{font-stretch:110%;font-weight:800;font-size:28px;margin:44px 0 14px;display:flex;gap:16px;align-items:baseline}
+h2 span{font-stretch:125%;color:var(--red);font-weight:900}
+.mx{width:100%;border-collapse:collapse;font-size:15.5px}
+.mx th{text-align:left;font:700 11.5px "JetBrains Mono",monospace;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
+.mx td{border-bottom:1px solid var(--fine);padding:11px 10px 11px 0;vertical-align:top}
+.mx td.r{font:700 12px "JetBrains Mono",monospace;white-space:nowrap}
+.scroll{overflow-x:auto}
+.shot{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:end;margin:30px 0}
+.shot img{width:100%;display:block;border:1px solid var(--ink)}
+.shot p{font-size:14.5px;color:var(--mut);margin:0}
+.end{display:flex;gap:0;border:2px solid var(--ink);margin:40px 0 60px;flex-wrap:wrap}
+.end a{flex:1 1 220px;padding:18px;text-decoration:none;border-right:1px solid var(--ink);font-weight:700}
+.end a:last-child{border-right:0}
+.end a:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.head .ref,.head h1,.head p,.flag{grid-column:1/-1}.band{grid-template-columns:1fr 1fr}.band div:nth-child(2){border-right:0}.shot{grid-template-columns:1fr}.rec td:first-child{width:9em}}
+@media(max-width:520px){.band{grid-template-columns:1fr}.band div{border-right:0;border-bottom:1px solid var(--fine)}.rec td{display:block;padding:4px 0}.rec td:first-child{padding-top:12px;width:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="index.html" style="text-decoration:none"><b>Cyclebyte</b> <span class="mono">← Capability statement / 04 Past performance</span></a><button onclick="toggleTheme()">◐</button></div>
+<div class="w">
+  <div class="head"><div class="ref">PP-01</div><h1>Conspectus</h1>
+    <p>A platform that gives field researchers a temporary, isolated live map for their devices, then their complete data, then verified deletion.</p>
+    <span class="flag">Independent product · not a client engagement</span></div>
+  <table class="rec">
+    <tr><td>Catalogue number</td><td>CB-005</td></tr>
+    <tr><td>Period</td><td>2026 · milestones recorded in the repository</td></tr>
+    <tr><td>Scope</td><td>Specification, architecture, implementation, deployment and operation of a self-hostable platform: control plane, per-event stacks, four ingestion protocols, live map, alerts, playback, analytics, PDF reports, archives, iOS guest app.</td></tr>
+    <tr><td>Delivery model</td><td>Founder as owner and engineer; an AI coding agent (Claude Code) performed most implementation under a written specification, milestone acceptance criteria and non-negotiable rules.</td></tr>
+    <tr><td>Technologies</td><td>TypeScript · Fastify · PostGIS · Redis/Valkey · Docker · Traefik · MQTT · LoRaWAN webhooks · MapLibre · Prometheus/Grafana · k6</td></tr>
+    <tr><td>Status</td><td>Live at conspectus.cyclebyte.dev · iOS guest app submitted to App Store review 2026-12-05</td></tr>
+  </table>
+
+  <div class="band">
+    <div><b>1.5–3.7<small>s</small></b><span>typical event provisioning, down from 4.9 s</span><em>docs/CASE-STUDY.md</em></div>
+    <div><b>37<small>ms</small></b><span>live ingestion p99 while full-scale jobs ran</span><em>docs/CASE-STUDY.md</em></div>
+    <div><b>2.6<small>M</small></b><span>readings in the full-size test event (100 devices · 72 h · 10 s)</span><em>docs/CASE-STUDY.md</em></div>
+    <div><b>$16<small>/mo</small></b><span>production host: 1 vCPU, 2 GiB</span><em>docs/CASE-STUDY.md</em></div>
+  </div>
+
+  <h2><span>A</span>Compliance-relevant features</h2>
+  <div class="scroll"><table class="mx">
+    <thead><tr><th>Concern</th><th>How it's handled</th><th>Record</th></tr></thead>
+    <tbody>
+      <tr><td>Data isolation</td><td>Each event has its own database container, worker, private network without egress, volume and credentials.</td><td class="r">ADR 0002 · 0007</td></tr>
+      <tr><td>Data deletion</td><td>Resources removed at expiry and each verified gone; receipt signed with Ed25519 and verifiable offline.</td><td class="r">docs/deletion-receipts.md</td></tr>
+      <tr><td>Data integrity</td><td>Acknowledgement only after commit; idempotent on message ID; original payloads kept.</td><td class="r">ADR 0003 · 0008 · 0009</td></tr>
+      <tr><td>Security review</td><td>Threat model; adversarial test suite on every untrusted surface; security release gate.</td><td class="r">THREAT-MODEL · ADR 0043</td></tr>
+      <tr><td>Participant privacy</td><td>Rules for participant attribution and public alert disclosure.</td><td class="r">ADR 0044 · 0045</td></tr>
+      <tr><td>Network exposure</td><td>Production firewall defaults; internet-facing API has no Docker socket.</td><td class="r">ADR 0046 · 0002</td></tr>
+      <tr><td>Accessibility</td><td>Not yet assessed against WCAG; no ACR available.</td><td class="r" style="color:var(--red)">Gap</td></tr>
+    </tbody></table></div>
+
+  <div class="shot"><img id="img" alt="Conspectus dashboard: a list of research events with status, and a scheduling form with a calendar" loading="lazy"><p>Researcher dashboard: events, scheduling with admission control. Screenshot from the project repository.</p></div>
+  <div class="end"><a href="https://github.com/ba5eem/Conspectus">Repository and 46 ADRs →</a><a href="#">Engineering case study · baseem.dev →</a><a href="index.html#s7">Discuss a similar project →</a></div>
+</div>
+<script src="../shared/projects.js"></script>
+<script>document.getElementById("img").src=IMG("cons-dash")</script>
+</body>
+</html>

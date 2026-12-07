@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseem & Cyclebyte — Prototype Exhibition</title>
+<meta name="description" content="Phase 2 prototype exhibition: six interactive website concepts for baseem.dev and cyclebyte.dev, three ecosystem pairings, a scored comparison and a written critique.">
+<meta name="claude:search" content="Baseem Missaghi and Cyclebyte website prototypes: six concepts (Design Doc, Field Notes, System Atlas, Catalogue, Capability Statement, The Cycle), three brand ecosystems, scores, critique and recommendation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/ex.css">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;padding:56px 0 20px}
+.hero p{font-size:clamp(18px,1.6vw,22px);margin:0 0 14px;max-width:34em}
+.hero .marks{display:flex;gap:14px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.lane{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--fine);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(0,0,0,.5)}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--fine);display:block}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.shot .ph{position:absolute;right:12px;bottom:-30px;width:22%;border-radius:12px;border:3px solid var(--ink);box-shadow:0 18px 30px -14px rgba(0,0,0,.5);transition:bottom .3s;height:auto}
+.card:hover .shot .ph{bottom:10px}
+.meta{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta h3{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.meta p{margin:0;color:var(--mut)}
+.meta .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.meta .row a{font-size:13.5px;padding:7px 11px;min-height:36px}
+.score{font:700 12px "JetBrains Mono",monospace;color:var(--mut)}
+.score b{color:var(--ink);font-size:15px}
+.eco .shot{aspect-ratio:16/9}
+.pairs{display:flex;gap:6px;flex-wrap:wrap}.pairs span{font:500 11.5px "JetBrains Mono",monospace;border:1px solid var(--fine);padding:2px 7px;border-radius:99px}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.next a{border:1.5px solid var(--ink);border-radius:12px;padding:22px;text-decoration:none;display:block}
+.next a:hover{background:var(--ink);color:var(--bg)}
+.next b{display:block;font-size:26px;letter-spacing:-.02em;margin:4px 0}
+@media(max-width:1000px){.lane,.next{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.lane,.next,.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="top"><span class="mono">Phase 2 · Prototype exhibition · 2026-12</span><nav class="mono"><a href="dashboard.html">Compare</a><a href="critique.html">Critique</a><a href="view.html#baseem-a">Viewer</a><button class="btn mono" onclick="toggleTheme()" aria-label="Toggle light and dark">◐</button></nav></header>
+  <section class="hero">
+    <div><h1 class="big">Two brands.<br>Six directions.</h1></div>
+    <div>
+      <p>Three ways to present <b>Baseem</b>, the engineer, and three ways to present <b>Cyclebyte</b>, the company, all built on the same project record. Each concept has a home page and one project page, in light and dark, on desktop and phone.</p>
+      <p class="mut" style="font-size:16px">Temporary prototypes for review. Nothing here is a production decision.</p>
+      <div class="marks"><a class="btn p" href="view.html#baseem-a">Start the walkthrough →</a><a class="btn" href="critique.html#rec">Jump to the recommendation</a></div>
+    </div>
+  </section>
+
+  <h2 class="h2"><span>baseem.dev · the person</span><span>for hiring managers and collaborators</span></h2>
+  <div class="lane" id="lb"></div>
+  <h2 class="h2"><span>cyclebyte.dev · the company</span><span>for clients, buyers and app users</span></h2>
+  <div class="lane" id="lc"></div>
+
+  <h2 class="h2"><span>Ecosystems · the two sites together</span><span>side-by-side previews and brand boards</span></h2>
+  <div class="lane" id="le"></div>
+
+  <h2 class="h2"><span>Review</span></h2>
+  <div class="next">
+    <a href="dashboard.html"><span class="mono">12 criteria × 6 concepts</span><b>Comparison dashboard →</b>Scores, totals and the ecosystem pairings.</a>
+    <a href="critique.html"><span class="mono">What works, what blocks it</span><b>Critique →</b>Per concept, with what was fixed after the render review.</a>
+    <a href="critique.html#rec"><span class="mono">Grounded in the renders</span><b>Recommendation →</b>Which direction to take forward, and why.</a>
+  </div>
+
+  <footer>
+    <div><b>Sources</b>Every project fact comes from the owner's repositories. Screenshots are the products' own; no third-party reference images are used.</div>
+    <div><b>Placeholders</b>Email addresses, the CV link and the cross-site URLs are placeholders. Privacy labels are marked "verification pending".</div>
+    <div><b>Still to confirm</b>Exact professional dates, the Logreader contribution, ownership arrangements and each product's no-data claim.</div>
+  </footer>
+</div>
+<script src="shared/projects.js"></script>
+<script src="shared/review.js"></script>
+<script>
+{
+const tot=a=>a.reduce((x,y)=>x+y,0);
+const card=c=>`<article class="card"><a class="shot" href="view.html#${c.key}" aria-label="View ${c.name}"><img src="screenshots/${c.key}-home-desktop.webp" alt="${c.name} home page on desktop" loading="lazy"><img class="ph" src="screenshots/${c.key}-home-mobile.webp" alt="" loading="lazy"></a>
+ <div class="meta"><span class="score">${c.brand} · <b>${tot(c.scores)}</b>/120</span><h3>${c.name}</h3><p>${c.tag}</p>
+ <div class="row"><a class="btn p" href="view.html#${c.key}">View</a><a class="btn" href="view.html#${c.key}/project">${c.projectName}</a><a class="btn" href="${c.home}" aria-label="Open ${c.name} full screen">Full ↗</a></div></div></article>`;
+document.getElementById("lb").innerHTML=CONCEPTS.filter(c=>c.brand==="Baseem").map(card).join("");
+document.getElementById("lc").innerHTML=CONCEPTS.filter(c=>c.brand==="Cyclebyte").map(card).join("");
+document.getElementById("le").innerHTML=ECO_SCORES.rows.map(e=>`<article class="card eco"><a class="shot" href="ecosystems/${e.key}.html" aria-label="${e.name}"><img src="screenshots/eco-${e.key}-desktop.webp" alt="${e.name} side-by-side preview" loading="lazy"></a>
+ <div class="meta"><span class="score">Ecosystem · <b>${tot(e.scores)}</b>/50</span><h3>${e.name}</h3><div class="pairs"><span>${e.pair}</span></div><p>${e.note}</p><div class="row"><a class="btn p" href="ecosystems/${e.key}.html">Open preview</a>${e.key==="workshop-logbook"?`<a class="btn" href="workshop/index.html">Open Workshop page</a>`:""}</div></div></article>`).join("");
+}
+</script>
+</body>
+</html>
