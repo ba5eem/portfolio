@@ -1,0 +1,180 @@
+{
+ "kb": {
+  "baseem-a/index.html": [
+   "A \"§1Context\" outline:yes",
+   "A \"§2Goals\" outline:yes",
+   "A \"§3Selected work\" outline:yes",
+   "A \"§4Decision log\" outline:yes",
+   "A \"§5How I work\" outline:yes",
+   "A \"§6Open questions\" outline:yes",
+   "BUTTON \"Light / dark\" outline:yes",
+   "INPUT#rv \"\" outline:yes",
+   "BUTTON \"r2017\" outline:yes",
+   "BUTTON \"r2018\" outline:yes",
+   "BUTTON \"r2020\" outline:yes",
+   "BUTTON \"r2023\" outline:yes",
+   "BUTTON \"r2024\" outline:yes",
+   "BUTTON \"r2026\" outline:yes"
+  ],
+  "baseem-b/index.html": [
+   "BUTTON \"Cover\" outline:yes",
+   "BUTTON \"Honolulu 2018\" outline:yes",
+   "BUTTON \"Isolation\" outline:yes",
+   "BUTTON \"Matchroom\" outline:yes",
+   "BUTTON \"Nouri\" outline:yes",
+   "BUTTON \"Specimens\" outline:yes",
+   "BUTTON \"Questions\" outline:yes",
+   "BUTTON \"day / night\" outline:no",
+   "MAIN#book \"kept since 2017\nField \" outline:yes",
+   "DIV \"ships talk on 162 MHz\n\" outline:yes",
+   "A \"Read the full entry →\" outline:yes",
+   "DIV \"dAISy radio\nPi Zero W\n\" outline:yes",
+   "DIV \"control plane — always\" outline:yes",
+   "A \"Logreader\nCB-001 · 201\" outline:yes"
+  ],
+  "baseem-c/index.html": [
+   "BUTTON#lensO \"Overview\" outline:yes",
+   "BUTTON#lensD \"Drawing\" outline:yes",
+   "BUTTON \"◐\" outline:yes",
+   "g \"Logreader\" outline:no",
+   "g \"Conspectus\" outline:no",
+   "g \"Matchroom\" outline:no",
+   "g \"Pelorus\" outline:no",
+   "g \"Nouri\" outline:no",
+   "g \"Elevé\" outline:no",
+   "g \"Portion Size\" outline:no",
+   "g \"aisToAR\" outline:no",
+   "A \"ba5eem\" outline:yes",
+   "BODY \"A\nB\nC\nD\nE\nF\n1\n2\n3\n4\n5\n\" outline:no",
+   "BUTTON#lensO \"Overview\" outline:yes"
+  ],
+  "cyclebyte-a/index.html": [
+   "A#brand \"Cyclebyte\" outline:yes",
+   "A \"Services\" outline:yes",
+   "A \"Apps\" outline:yes",
+   "A \"Work\" outline:yes",
+   "A \"Company\" outline:yes",
+   "A \"Contact\" outline:yes",
+   "BUTTON \"◐\" outline:no",
+   "A \"Services\nFor organisat\" outline:yes",
+   "A \"Cyclebyte Apps\nFor eve\" outline:yes",
+   "BUTTON \"CB-001\" outline:yes",
+   "BUTTON \"CB-002\" outline:yes",
+   "BUTTON \"CB-003\" outline:yes",
+   "BUTTON \"CB-004\" outline:yes",
+   "BUTTON \"CB-005\" outline:yes"
+  ],
+  "cyclebyte-b/index.html": [
+   "A \"Capabilities\" outline:yes",
+   "A \"Performance\" outline:yes",
+   "A \"Vendor checklist\" outline:yes",
+   "A \"Contact\" outline:yes",
+   "BUTTON#mw \"Web\" outline:yes",
+   "BUTTON#ma \"A4 document\" outline:yes",
+   "BUTTON \"◐\" outline:yes",
+   "A \"Evidence: CB-005 Consp\" outline:yes",
+   "A \"Evidence: CB-004, CB-0\" outline:yes",
+   "A \"Evidence: CB-005\" outline:yes",
+   "A \"Evidence: CB-003 Elevé\" outline:yes",
+   "A \"Evidence: CB-005\" outline:yes",
+   "A \"Conspectus\" outline:yes",
+   "BODY \"Cyclebyte\nCapabilities\" outline:no"
+  ],
+  "cyclebyte-c/index.html": [
+   "A#brand \"Cyclebyte\" outline:yes",
+   "A \"How it works\" outline:yes",
+   "A \"Apps\" outline:yes",
+   "A \"Company\" outline:yes",
+   "A \"Contact\" outline:yes",
+   "BUTTON \"◐\" outline:no",
+   "A \"Walk the cycle\" outline:yes",
+   "A \"Cyclebyte Apps\" outline:yes",
+   "A \"See the cycle on Elevé\" outline:yes",
+   "A \"Logreader\nCB-001 · Arc\" outline:yes",
+   "A \"Nouri\nCB-002 · In deve\" outline:yes",
+   "A \"Elevé\nCB-003 · Live (w\" outline:yes",
+   "A \"Matchroom\nCB-004 · iOS\" outline:yes",
+   "A \"Conspectus\nCB-005 · Li\" outline:yes"
+  ],
+  "workshop/index.html": [
+   "A#brand \"Cyclebyte\" outline:yes",
+   "A \"Bench\" outline:yes",
+   "A \"Logbook\" outline:yes",
+   "A \"Bring a project\" outline:yes",
+   "BUTTON \"◐\" outline:no",
+   "A \"0\n0\n1\nL\nO\nG\nR\nE\nA\nD\nE\n\" outline:yes",
+   "A \"0\n0\n2\nN\nO\nU\nR\nI\nIn dev\" outline:yes",
+   "A \"0\n0\n3\nE\nL\nE\nV\nE\nLive a\" outline:yes",
+   "A \"0\n0\n4\nM\nA\n8\nC\nH\nR\nO\nZ\n\" outline:yes",
+   "A \"0\nN\nH\nC\nO\n5\n7\nO\nE\nC\nC\n\" outline:yes",
+   "A \"0\nE\nE\nY\nE\nL\n3\n6\nS\nS\nIn\" outline:yes",
+   "A \"baseem.dev\nThe enginee\" outline:yes",
+   "A \"Source\nPublic reposito\" outline:yes",
+   "A \"projects@cyclebyte.dev\" outline:yes"
+  ]
+ },
+ "rm": {
+  "baseem-b/index.html": 0,
+  "cyclebyte-c/index.html": 0,
+  "workshop/index.html": 0,
+  "baseem-a/index.html": 1
+ },
+ "wt": {
+  "baseem-a/index.html": {
+   "kb": 340,
+   "reqs": 6,
+   "fontsKb": 310,
+   "jsKb": 13,
+   "lcpMs": 268,
+   "idleMs": 1031
+  },
+  "baseem-b/index.html": {
+   "kb": 340,
+   "reqs": 10,
+   "fontsKb": 267,
+   "jsKb": 13,
+   "lcpMs": 212,
+   "idleMs": 876
+  },
+  "baseem-c/index.html": {
+   "kb": 124,
+   "reqs": 8,
+   "fontsKb": 96,
+   "jsKb": 13,
+   "lcpMs": 208,
+   "idleMs": 861
+  },
+  "cyclebyte-a/index.html": {
+   "kb": 239,
+   "reqs": 11,
+   "fontsKb": 102,
+   "jsKb": 16,
+   "lcpMs": 228,
+   "idleMs": 890
+  },
+  "cyclebyte-b/index.html": {
+   "kb": 152,
+   "reqs": 5,
+   "fontsKb": 125,
+   "jsKb": 13,
+   "lcpMs": 200,
+   "idleMs": 861
+  },
+  "cyclebyte-c/index.html": {
+   "kb": 116,
+   "reqs": 6,
+   "fontsKb": 85,
+   "jsKb": 16,
+   "lcpMs": 204,
+   "idleMs": 867
+  },
+  "index.html": {
+   "kb": 779,
+   "reqs": 22,
+   "fontsKb": 89,
+   "jsKb": 22,
+   "lcpMs": 232,
+   "idleMs": 1001
+  }
+ }
+}
