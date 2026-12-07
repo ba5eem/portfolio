@@ -1,0 +1,3556 @@
+{
+ "captured": "2026-12-07",
+ "method": "Headless Chromium (Playwright), 1440x900 then 390x844 viewport, 4s settle after load. fonts/colors = computed styles weighted by text length/area. kb counts only responses with content-length (undercount). libs = heuristic detection of script URLs/globals; treat as indicative.",
+ "sites": [
+  {
+   "id": "active-theory",
+   "url": "https://activetheory.net",
+   "status": 200,
+   "dcl_ms": 165,
+   "load_ms": 1023,
+   "finalUrl": "https://activetheory.net/unsupported",
+   "title": "Not Supported",
+   "h1": "Your browser is not supported",
+   "bodyBg": "#000000",
+   "fonts": [
+    "nbarchitekt"
+   ],
+   "textColors": [
+    "#ffffff"
+   ],
+   "bgColors": [],
+   "maxFont": 18,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 922,
+   "requests": 15,
+   "mobileOverflow": false,
+   "verification": "NOT VERIFIED: redirected headless Chromium to /unsupported"
+  },
+  {
+   "id": "aesop",
+   "url": "https://www.aesop.com/us/",
+   "status": 403,
+   "dcl_ms": 583,
+   "load_ms": 1423,
+   "finalUrl": "https://www.aesop.com/us/",
+   "title": "Just a moment...",
+   "h1": "www.aesop.com",
+   "bodyBg": null,
+   "fonts": [
+    "system-ui",
+    "monospace"
+   ],
+   "textColors": [
+    "#313131",
+    "#0000ee"
+   ],
+   "bgColors": [],
+   "maxFont": 40,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en-us",
+   "kb": 1,
+   "requests": 11,
+   "mobileOverflow": false,
+   "verification": "NOT VERIFIED: 403 bot challenge"
+  },
+  {
+   "id": "antfu",
+   "url": "https://antfu.me",
+   "status": 200,
+   "dcl_ms": 1240,
+   "load_ms": 1788,
+   "finalUrl": "https://antfu.me/",
+   "title": "Anthony Fu",
+   "desc": "Anthony Fu's Portfolio",
+   "h1": "Anthony Fu",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Inter",
+    "Roboto Condensed",
+    "ui-serif",
+    "DM Mono"
+   ],
+   "textColors": [
+    "#555555",
+    "#000000",
+    "#888888",
+    "#374151"
+   ],
+   "bgColors": [
+    "#000000",
+    "#374151",
+    "#555555"
+   ],
+   "maxFont": 36,
+   "canvas": 1,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 1259,
+   "navLinks": [
+    "Blog",
+    "Projects",
+    "Talks",
+    "Sponsors"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 658,
+   "requests": 46,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "apple-airpods",
+   "url": "https://www.apple.com/airpods-pro/",
+   "status": 200,
+   "dcl_ms": 2844,
+   "load_ms": 3410,
+   "finalUrl": "https://www.apple.com/airpods-pro/",
+   "title": "AirPods Pro 3 - Apple",
+   "h1": "AirPods Pro 3",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "SF Pro Text",
+    "SF Pro Display"
+   ],
+   "textColors": [
+    "#1d1d1f",
+    "#000000",
+    "#6e6e73",
+    "#333336"
+   ],
+   "bgColors": [
+    "#f5f5f7",
+    "#ffffff",
+    "#fafafc"
+   ],
+   "maxFont": 96,
+   "canvas": 0,
+   "webgl": false,
+   "video": 16,
+   "scrollH": 28936,
+   "navLinks": [
+    "Apple",
+    "Store",
+    "Mac",
+    "iPad",
+    "iPhone",
+    "Watch",
+    "Vision",
+    "AirPods",
+    "Home",
+    "Entertainment"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en-US",
+   "kb": 7709,
+   "requests": 47,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "are-na",
+   "url": "https://www.are.na",
+   "status": 200,
+   "dcl_ms": 817,
+   "load_ms": 818,
+   "finalUrl": "https://www.are.na/",
+   "title": "Are.na",
+   "desc": "Are.na is a platform for connecting ideas and building knowledge.",
+   "h1": "Are.na is",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "areal",
+    "Times New Roman"
+   ],
+   "textColors": [
+    "#333333",
+    "#000000",
+    "#696969"
+   ],
+   "bgColors": [
+    "#f7f7f7",
+    "#ffffff",
+    "#00075f",
+    "#ffffff"
+   ],
+   "maxFont": 19.2,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 6014,
+   "navLinks": [
+    "Log in",
+    "Explore",
+    "Search",
+    "Are.na Editorial",
+    "Community projects",
+    "Annual books",
+    "Gift Shop",
+    "About & features",
+    "Pricing & plans",
+    "Roadmap"
+   ],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 16502,
+   "requests": 86,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "awwwards",
+   "url": "https://www.awwwards.com/websites/portfolio/",
+   "status": 502,
+   "dcl_ms": 520,
+   "load_ms": 521,
+   "finalUrl": "https://www.awwwards.com/websites/portfolio/",
+   "title": "",
+   "h1": null,
+   "bodyBg": null,
+   "fonts": [
+    "monospace"
+   ],
+   "textColors": [
+    "#000000"
+   ],
+   "bgColors": [],
+   "maxFont": 13,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "",
+   "kb": 0,
+   "requests": 1,
+   "mobileOverflow": false,
+   "verification": "NOT VERIFIED: 502 to headless browser"
+  },
+  {
+   "id": "basement",
+   "url": "https://basement.studio",
+   "status": 200,
+   "dcl_ms": 570,
+   "load_ms": 2963,
+   "finalUrl": "https://basement.studio/",
+   "title": "basement.studio | We make cool shit that performs.",
+   "desc": "basement.studio is a digital studio crafting brands, websites, 3D experiences, and products. We design and engineer cool shit that actually performs.",
+   "h1": "A digital studio & branding powerhouse making cool shit that performs",
+   "bodyBg": "#000000",
+   "fonts": [
+    "Geist",
+    "flauta",
+    "Geist Mono"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#c4c4c4",
+    "#e6e6e6",
+    "#000000"
+   ],
+   "bgColors": [
+    "#000000",
+    "#000000",
+    "#2e2e2e",
+    "#1a1a1a"
+   ],
+   "maxFont": 87,
+   "canvas": 3,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 6714,
+   "navLinks": [
+    "Home",
+    "Services",
+    "Showcase",
+    "People",
+    "Blog",
+    "Lab",
+    "MACHINE"
+   ],
+   "libs": [
+    "three",
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 9609,
+   "requests": 234,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "big",
+   "url": "https://big.dk",
+   "status": 200,
+   "dcl_ms": 786,
+   "load_ms": 2329,
+   "finalUrl": "https://big.dk/",
+   "title": "BIG | Bjarke Ingels Group",
+   "desc": "Bjarke Ingels Group (BIG) is a global group of architects, designers and engineers working across architecture, interiors, landscape, planning and products.",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "everett"
+   ],
+   "textColors": [
+    "#000000",
+    "#767676",
+    "#6b6b6b",
+    "#898989"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#000000"
+   ],
+   "maxFont": 18,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 120312,
+   "navLinks": [
+    "PROJECTS",
+    "NEWS",
+    "ABOUT",
+    "SUSTAINABILITY",
+    "PEOPLE",
+    "CAREERS"
+   ],
+   "libs": [
+    "three",
+    "lenis",
+    "next.js"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 2436,
+   "requests": 73,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "brittany-chiang",
+   "url": "https://brittanychiang.com",
+   "status": 200,
+   "dcl_ms": 1542,
+   "load_ms": 2003,
+   "finalUrl": "https://brittanychiang.com/",
+   "title": "Brittany Chiang",
+   "desc": "Brittany Chiang is a software engineer who builds accessible, inclusive products and digital experiences for the web.",
+   "h1": "Brittany Chiang",
+   "bodyBg": "#0f172a",
+   "fonts": [
+    "__inter_20b187",
+    "Times New Roman"
+   ],
+   "textColors": [
+    "#94a3b8",
+    "#e2e8f0",
+    "#5eead4",
+    "#64748b"
+   ],
+   "bgColors": [
+    "#eab308",
+    "#0f172a",
+    "#e2e8f0"
+   ],
+   "maxFont": 48,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 3860,
+   "navLinks": [
+    "Brittany Chiang",
+    "ABOUT",
+    "EXPERIENCE",
+    "PROJECTS",
+    "GitHub",
+    "LinkedIn",
+    "CodePen",
+    "Instagram",
+    "Goodreads"
+   ],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 2747,
+   "requests": 45,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "bruno-simon",
+   "url": "https://bruno-simon.com",
+   "status": 200,
+   "dcl_ms": 2103,
+   "load_ms": 2105,
+   "finalUrl": "https://bruno-simon.com/",
+   "title": "Bruno's",
+   "desc": "Bruno Simon's creative portfolio",
+   "h1": null,
+   "bodyBg": null,
+   "fonts": [
+    "Nunito",
+    "Amatic SC"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#ff87a2",
+    "#ffffff",
+    "#ffceca"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#251f2b",
+    "#ff0000",
+    "#141414"
+   ],
+   "maxFont": 64,
+   "canvas": 1,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [
+    "three"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 2803,
+   "requests": 68,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "cassie-evans",
+   "url": "https://www.cassie.codes",
+   "status": 200,
+   "dcl_ms": 1410,
+   "load_ms": 1755,
+   "finalUrl": "https://cassie.codes/",
+   "title": "Cassie Evans",
+   "h1": "Thanks for reading.",
+   "bodyBg": "#000000",
+   "fonts": [
+    "Courier New"
+   ],
+   "textColors": [
+    "#000000",
+    "#aaaaaa",
+    "#eeeeee",
+    "#ffdfa7"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#080808"
+   ],
+   "maxFont": 16,
+   "canvas": 1,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [
+    "linkedin",
+    "Discord"
+   ],
+   "libs": [
+    "three"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 348,
+   "requests": 5,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "ciechanowski",
+   "url": "https://ciechanow.ski",
+   "status": 200,
+   "dcl_ms": 4931,
+   "load_ms": 5641,
+   "finalUrl": "https://ciechanow.ski/",
+   "title": "Bartosz Ciechanowski",
+   "desc": "Interactive articles about science and engineering.",
+   "h1": "Moon",
+   "bodyBg": "#f8f8f8",
+   "fonts": [
+    "IBM Plex Sans",
+    "Inter"
+   ],
+   "textColors": [
+    "#dddddd",
+    "#444444",
+    "#0181eb",
+    "#efc540"
+   ],
+   "bgColors": [
+    "#000000",
+    "#2052bb",
+    "#777777"
+   ],
+   "maxFont": 44.8,
+   "canvas": 120,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 106894,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 5802,
+   "requests": 23,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "cooper-hewitt",
+   "url": "https://www.cooperhewitt.org",
+   "status": 200,
+   "dcl_ms": 1461,
+   "load_ms": 2825,
+   "finalUrl": "https://www.cooperhewitt.org/",
+   "title": "Cooper Hewitt, Smithsonian Design Museum | 2 East 91st St New York NY 10128",
+   "desc": "Cooper Hewitt, Smithsonian Design Museum located in New York City (2 East 91st St). Open 10:00 a.m. to 6:00 p.m. daily",
+   "h1": "WELCOME TO COOPER HEWITT\nPLAN YOUR VISIT",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "CooperHewitt",
+    "CooperHewittDisplay"
+   ],
+   "textColors": [
+    "#000000",
+    "#ffffff",
+    "#333333",
+    "#ff5700"
+   ],
+   "bgColors": [
+    "#000000",
+    "#6122ee",
+    "#006eb6",
+    "#ffffff"
+   ],
+   "maxFont": 42,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 2021,
+   "navLinks": [
+    "MENU",
+    "VISIT",
+    "EXHIBITIONS",
+    "LEARNING",
+    "NATIONAL DESIGN AWARDS",
+    "CALENDAR",
+    "VISIT",
+    "Reserve Tickets",
+    "Plan Your Visit",
+    "What\u2019s On"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en-US",
+   "kb": 4915,
+   "requests": 126,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "craig-mod",
+   "url": "https://craigmod.com",
+   "status": 200,
+   "dcl_ms": 1055,
+   "load_ms": 1262,
+   "finalUrl": "https://craigmod.com/",
+   "title": "Craig Mod \u2014 Writer + Photographer",
+   "desc": "The homepage of author and photographer Craig Mod \u2014 long walks across Japan, pizza toast, books, photography, literature, and more.",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "ff-meta-web-pro-1",
+    "ff-meta-serif-web-pro-1",
+    "Arial",
+    "-apple-system"
+   ],
+   "textColors": [
+    "#333333",
+    "#666666",
+    "#ffffff",
+    "#000000"
+   ],
+   "bgColors": [
+    "#000000",
+    "#efefef",
+    "#000000"
+   ],
+   "maxFont": 32,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 5836,
+   "navLinks": [
+    "ABOUT CRAIG",
+    "BOOKS",
+    "ESSAYS",
+    "Membership",
+    "SHOP!",
+    "\u201cSPECIAL PROJECTS\u201d MEMBERSHIP",
+    "ON MARGINS",
+    "SW945",
+    "NEWSLETTERS",
+    "RODEN"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en-us",
+   "kb": 1027,
+   "requests": 34,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "cssda",
+   "url": "https://www.cssdesignawards.com",
+   "status": 502,
+   "dcl_ms": 668,
+   "load_ms": 670,
+   "finalUrl": "https://www.cssdesignawards.com/",
+   "title": "502 Bad Gateway",
+   "h1": "502 Bad Gateway",
+   "bodyBg": null,
+   "fonts": [
+    "Times New Roman"
+   ],
+   "textColors": [
+    "#000000"
+   ],
+   "bgColors": [],
+   "maxFont": 32,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "",
+   "kb": 1,
+   "requests": 1,
+   "mobileOverflow": false,
+   "verification": "NOT VERIFIED: 502 to headless browser"
+  },
+  {
+   "id": "dan-luu",
+   "url": "https://danluu.com",
+   "status": 200,
+   "dcl_ms": 548,
+   "load_ms": 549,
+   "finalUrl": "https://danluu.com/",
+   "title": "",
+   "h1": null,
+   "bodyBg": null,
+   "fonts": [
+    "Times New Roman"
+   ],
+   "textColors": [
+    "#0000ee",
+    "#000000"
+   ],
+   "bgColors": [],
+   "maxFont": 16,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 6812,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "",
+   "kb": 0,
+   "requests": 4,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "darkroom",
+   "url": "https://darkroom.engineering",
+   "status": 200,
+   "dcl_ms": 856,
+   "load_ms": 1005,
+   "finalUrl": "https://darkroom.engineering/",
+   "title": "where things get developed - darkroom.engineering",
+   "desc": "We're a global design and development studio shipping fast, motion-rich, and scalable digital work. WebGL, headless builds, and open source tools.",
+   "h1": "WHERE\nTHINGS\nGET\nDEVELOPED",
+   "bodyBg": "#000000",
+   "fonts": [
+    "Replica Mono",
+    "AS Therma",
+    "AS Module"
+   ],
+   "textColors": [
+    "#00001b",
+    "#000000",
+    "#000000"
+   ],
+   "bgColors": [
+    "#000000",
+    "#00001b",
+    "#000018"
+   ],
+   "maxFont": 251,
+   "canvas": 0,
+   "webgl": false,
+   "video": 7,
+   "scrollH": 8846,
+   "navLinks": [
+    "DARKROOM.ENGINEERING",
+    "WORK",
+    "ABOUT",
+    "CONTACT",
+    "Open Source",
+    "Work",
+    "About",
+    "Contact",
+    "Become an open source sponsor",
+    "HOME"
+   ],
+   "libs": [
+    "three"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 210,
+   "requests": 15,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "distill",
+   "url": "https://distill.pub",
+   "status": 200,
+   "dcl_ms": 478,
+   "load_ms": 1367,
+   "finalUrl": "https://distill.pub/",
+   "title": "Distill \u2014 Latest articles about machine learning",
+   "h1": null,
+   "bodyBg": null,
+   "fonts": [
+    "-apple-system"
+   ],
+   "textColors": [
+    "#000000",
+    "#000000",
+    "#000000"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#0f2e3d",
+    "#0f2e3d"
+   ],
+   "maxFont": 26,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 8080,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 4662,
+   "requests": 37,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "dogstudio",
+   "url": "https://dogstudio.co",
+   "status": 200,
+   "dcl_ms": 2383,
+   "load_ms": 5633,
+   "finalUrl": "https://dogstudio.co/",
+   "title": "Dogstudio. Multidisciplinary Creative Studio.",
+   "desc": "We are at the intersection of art, design and technology. Our goal is to deliver amazing experiences.",
+   "h1": "Dogstudio",
+   "bodyBg": "#131419",
+   "fonts": [
+    "Heebo",
+    "Calibri",
+    "Gilroy",
+    "GT Sectra Display"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#000000",
+    "#a0a8dc"
+   ],
+   "bgColors": [
+    "#000000",
+    "#131419",
+    "#0e101a",
+    "#131419"
+   ],
+   "maxFont": 80,
+   "canvas": 1,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 3881,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en-US",
+   "kb": 7401,
+   "requests": 68,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "emil-kowalski",
+   "url": "https://emilkowal.ski",
+   "status": 200,
+   "dcl_ms": 483,
+   "load_ms": 1120,
+   "finalUrl": "https://emilkowal.ski/",
+   "title": "Emil Kowalski",
+   "desc": "Design engineer working on AI for UI.",
+   "h1": null,
+   "bodyBg": "#fdfdfc",
+   "fonts": [
+    "Sans"
+   ],
+   "textColors": [
+    "#000000",
+    "#63635e",
+    "#21201c"
+   ],
+   "bgColors": [
+    "#f9f9f8"
+   ],
+   "maxFont": 16,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 1849,
+   "navLinks": [
+    "Emil Kowalski"
+   ],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 1058,
+   "requests": 50,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "explorables",
+   "url": "https://explorabl.es",
+   "status": 200,
+   "dcl_ms": 610,
+   "load_ms": 820,
+   "finalUrl": "https://explorabl.es/",
+   "title": "Explorable Explanations",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Open Sans"
+   ],
+   "textColors": [
+    "#222222",
+    "#ffffff",
+    "#000000",
+    "#909090"
+   ],
+   "bgColors": [
+    "#f0f0f0",
+    "#222222",
+    "#bbbbbb",
+    "#ffffff"
+   ],
+   "maxFont": 130.2,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 2859,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "",
+   "kb": 459,
+   "requests": 21,
+   "mobileOverflow": true,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "fly-io",
+   "url": "https://fly.io",
+   "status": 200,
+   "dcl_ms": 845,
+   "load_ms": 1495,
+   "finalUrl": "https://fly.io/",
+   "title": "Fly.io | Deploy apps and agents on hardware-isolated VMs",
+   "desc": "Deploy apps, agents, and databases on hardware-isolated VMs. Pay only for the seconds they run. Sign up free.",
+   "h1": "Computers for agents,\nfrom sandboxes to production",
+   "bodyBg": null,
+   "fonts": [
+    "Fricolage Grotesque",
+    "Mackinac",
+    "ui-monospace"
+   ],
+   "textColors": [
+    "#5b4f78",
+    "#281950",
+    "#4a3f6b",
+    "#a39ac1"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#faf8ff",
+    "#f1f2f9",
+    "#191034"
+   ],
+   "maxFont": 52,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 6143,
+   "navLinks": [
+    "Docs",
+    "Customers",
+    "Pricing",
+    "Blog",
+    "Infra Log",
+    "Changelog",
+    "Status",
+    "Community",
+    "Log In",
+    "Sign Up"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en-US",
+   "kb": 1324,
+   "requests": 48,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "fourteen-islands",
+   "url": "https://14islands.com",
+   "status": 200,
+   "dcl_ms": 1493,
+   "load_ms": 2436,
+   "finalUrl": "https://www.14islands.com/",
+   "title": "14islands | Creative design & technology agency",
+   "desc": "We're a nimble team of designers and developers crafting premium products, brands, and experiences \u2014 with offices in Stockholm and Reykjav\u00edk.",
+   "h1": "",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "BentonSans",
+    "AftenScreen"
+   ],
+   "textColors": [
+    "#070707",
+    "#a2a2a9",
+    "#797979"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#f2f2f2",
+    "#a2a2a9"
+   ],
+   "maxFont": 180,
+   "canvas": 1,
+   "webgl": true,
+   "video": 1,
+   "scrollH": 10221,
+   "navLinks": [
+    "Work",
+    "Services",
+    "Culture",
+    "Journal",
+    "AI",
+    "Contact",
+    "WORK",
+    "SERVICES",
+    "CULTURE",
+    "JOURNAL"
+   ],
+   "libs": [
+    "three",
+    "lenis",
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 12931,
+   "requests": 100,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "godly",
+   "url": "https://godly.website",
+   "status": 200,
+   "dcl_ms": 2111,
+   "load_ms": 2592,
+   "finalUrl": "https://recent.design/?ref=godly",
+   "title": "Recent \u2014 Design Inspiration",
+   "desc": "The best design inspiration on the Internet.",
+   "h1": "Design",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Inter"
+   ],
+   "textColors": [
+    "#0b0b0b",
+    "#000000",
+    "#010000"
+   ],
+   "bgColors": [
+    "#010000",
+    "#000000"
+   ],
+   "maxFont": 16,
+   "canvas": 0,
+   "webgl": false,
+   "video": 18,
+   "scrollH": 2249,
+   "navLinks": [
+    "Design",
+    "Launch Videos\nnew",
+    "Websites",
+    "OG Images",
+    "App Screenshots",
+    "App Icons",
+    "Tools",
+    "Skills",
+    "Jobs",
+    "Sponsor"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 4671,
+   "requests": 152,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "gwern",
+   "url": "https://gwern.net",
+   "status": 200,
+   "dcl_ms": 1259,
+   "load_ms": 1674,
+   "finalUrl": "https://gwern.net/",
+   "title": "Essays \u00b7 Gwern.net",
+   "desc": "Personal website of Gwern Branwen (writer, self-experimenter, and programmer): topics: psychology, statistics, technology, deep learning, anime. This index page",
+   "h1": "Essays",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Source Serif 4",
+    "Source Sans 3",
+    "IBM Plex Mono"
+   ],
+   "textColors": [
+    "#333333",
+    "#000000",
+    "#666666"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#bf1722",
+    "#aaaaaa",
+    "#f8f8f8"
+   ],
+   "maxFont": 50,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 10541,
+   "navLinks": [
+    "SITE",
+    "ME",
+    "NEW",
+    "BLOG",
+    "LINKS",
+    "PATREON",
+    "SUBSTACK"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en-us",
+   "kb": 373,
+   "requests": 28,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "hello-monday",
+   "url": "https://www.hellomonday.com",
+   "status": 200,
+   "dcl_ms": 1136,
+   "load_ms": 3094,
+   "finalUrl": "https://www.hellomonday.com/",
+   "title": "Hello Monday",
+   "desc": "Hello Monday is a creative studio in New York, Copenhagen, and Aarhus that handcrafts digital (and magical) products, brands, and experiences.",
+   "h1": "Branding",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "nb_internationalproregular",
+    "ClarendonBTWXX-Light",
+    "nb_internationalprolight"
+   ],
+   "textColors": [
+    "#000000",
+    "#ffffff",
+    "#2c2d2e"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#000000",
+    "#f8f6f5",
+    "#191919"
+   ],
+   "maxFont": 90,
+   "canvas": 2,
+   "webgl": true,
+   "video": 2,
+   "scrollH": 2944,
+   "navLinks": [
+    "Work",
+    "Services",
+    "About",
+    "Stories",
+    "Product",
+    "Facebook",
+    "Instagram",
+    "Twitter"
+   ],
+   "libs": [
+    "three",
+    "lenis"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 10820,
+   "requests": 40,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "hermes",
+   "url": "https://www.hermes.com/us/en/",
+   "status": 200,
+   "dcl_ms": 1051,
+   "load_ms": 4166,
+   "finalUrl": "https://www.hermes.com/us/en/",
+   "title": "The official Hermes online store | Herm\u00e8s USA",
+   "desc": "Discover all the collections of Herm\u00e8s, fashion accessories, scarves and ties, belts and ready-to-wear, perfumes, watches and jewelry.",
+   "h1": "THE OFFICIAL HERMES ONLINE STORE - HOMEPAGE",
+   "bodyBg": "#fcf7f1",
+   "fonts": [
+    "Manrope",
+    "Arial",
+    "Overpass Mono",
+    "EBGaramond"
+   ],
+   "textColors": [
+    "#000000",
+    "#ffffff",
+    "#2c2d2c",
+    "#444444"
+   ],
+   "bgColors": [
+    "#fffcf7",
+    "#fcf7f1",
+    "#ffffff",
+    "#f6f1eb"
+   ],
+   "maxFont": 34,
+   "canvas": 0,
+   "webgl": false,
+   "video": 2,
+   "scrollH": 4858,
+   "navLinks": [
+    "Go to main content",
+    "Go to product browsing",
+    "Accessibility",
+    "Homepage Herm\u00e8s Paris",
+    "Account\n,\noffline",
+    "Women's shoes",
+    "Fall-Winter 2026 Collection",
+    "Spring-Summer 2027 Collection",
+    "Coats and jackets",
+    "Leather"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en-us",
+   "kb": 11263,
+   "requests": 110,
+   "mobileOverflow": false,
+   "verification": "NOT VERIFIED: 200 but bot-block page (\"Access is temporarily restricted\")"
+  },
+  {
+   "id": "igloo",
+   "url": "https://www.igloo.inc",
+   "status": 200,
+   "dcl_ms": 598,
+   "load_ms": 599,
+   "finalUrl": "https://www.igloo.inc/",
+   "title": "Igloo Inc.",
+   "desc": "Our mission is to create the largest onchain community, driving the consumer crypto revolution.",
+   "h1": null,
+   "bodyBg": "#a0a5b1",
+   "fonts": [
+    "Times New Roman"
+   ],
+   "textColors": [
+    "#000000"
+   ],
+   "bgColors": [
+    "#a0a5b1"
+   ],
+   "maxFont": 16,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 8123,
+   "requests": 74,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "immersive-garden",
+   "url": "https://immersive-g.com",
+   "status": 200,
+   "dcl_ms": 1568,
+   "load_ms": 1597,
+   "finalUrl": "https://immersive-g.com/",
+   "title": "Immersive Garden",
+   "desc": "Immersive Garden, Innovative digital experience studio.",
+   "h1": "",
+   "bodyBg": "#e8e8e8",
+   "fonts": [
+    "sans-serif",
+    "PSTimes",
+    "HelveticaNeueRegular"
+   ],
+   "textColors": [
+    "#030303",
+    "#0000ee",
+    "#e8e8e8",
+    "#000000"
+   ],
+   "bgColors": [
+    "#e8e8e8",
+    "#030303",
+    "#000000"
+   ],
+   "maxFont": 56,
+   "canvas": 6,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [
+    "three",
+    "nuxt"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 16961,
+   "requests": 116,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "ink-switch",
+   "url": "https://www.inkandswitch.com",
+   "status": 200,
+   "dcl_ms": 863,
+   "load_ms": 1584,
+   "finalUrl": "https://www.inkandswitch.com/",
+   "title": "Ink & Switch",
+   "desc": "An independent research lab exploring the future of tools for thought.",
+   "h1": "An independent research lab exploring the future of tools for thought.",
+   "bodyBg": "#fcfcfc",
+   "fonts": [
+    "Merriweather Sans",
+    "Merriweather",
+    "ui-monospace",
+    "Geogrotesque"
+   ],
+   "textColors": [
+    "#000000",
+    "#ffffff",
+    "#ff8855",
+    "#999999"
+   ],
+   "bgColors": [
+    "#000000",
+    "#fcfcfc",
+    "#ffffff",
+    "#000000"
+   ],
+   "maxFont": 32,
+   "canvas": 1,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 4247,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 157,
+   "requests": 28,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "jhey",
+   "url": "https://jhey.dev",
+   "status": 200,
+   "dcl_ms": 1829,
+   "load_ms": 1951,
+   "finalUrl": "https://www.jhey.dev/",
+   "title": "Jhey Tompkins",
+   "desc": "Designer, Engineer, Tastemaker. Brand Design Studio @ Shopify. Prototypes, notes and experiments in CSS, motion and interface craft by Jhey Tompkins.",
+   "h1": "Jhey Tompkins",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "ui-sans-serif",
+    "ui-monospace"
+   ],
+   "textColors": [
+    "#1d0000",
+    "#270000"
+   ],
+   "bgColors": [
+    "#ffffff"
+   ],
+   "maxFont": 71.7344,
+   "canvas": 1,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [
+    "jhey.dev"
+   ],
+   "libs": [
+    "astro"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 8,
+   "requests": 22,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "josh-comeau",
+   "url": "https://www.joshwcomeau.com",
+   "status": 200,
+   "dcl_ms": 1057,
+   "load_ms": 1929,
+   "finalUrl": "https://www.joshwcomeau.com/",
+   "title": "Josh W. Comeau",
+   "desc": "Friendly articles and tutorials for front-end web developers. \u2764\ufe0f",
+   "h1": "Josh W Comeau homepage",
+   "bodyBg": "#a0d4ee",
+   "fonts": [
+    "Wotfard",
+    "Cartograph CF"
+   ],
+   "textColors": [
+    "#0a0c10",
+    "#294e60",
+    "#5a6072",
+    "#e60067"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#a0d4ee",
+    "#ffffff",
+    "#b1dff6"
+   ],
+   "maxFont": 32,
+   "canvas": 1,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 4112,
+   "navLinks": [
+    "Josh\nW\nComeau",
+    "About",
+    "RSS Feed"
+   ],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 472,
+   "requests": 97,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "joshua-wootonn",
+   "url": "https://www.joshuawootonn.com",
+   "status": 200,
+   "dcl_ms": 1832,
+   "load_ms": 2248,
+   "finalUrl": "https://www.joshuawootonn.com/",
+   "title": "Josh Wootonn",
+   "desc": "Founder of Type the Word, building Bible typing and memorization software for Christian schools.",
+   "h1": "Josh Wootonn",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Times New Roman",
+    "__DM_Sans_0d7163",
+    "__Space_Grotesk_c22fe1"
+   ],
+   "textColors": [
+    "#333333"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#ffffff",
+    "#000000"
+   ],
+   "maxFont": 96,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 2316,
+   "navLinks": [],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 92,
+   "requests": 39,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "land-book",
+   "url": "https://land-book.com",
+   "status": 200,
+   "dcl_ms": 2125,
+   "load_ms": 3017,
+   "finalUrl": "https://land-book.com/",
+   "title": "Landbook - website design inspiration gallery",
+   "desc": "Find the best hand-picked website design inspiration. We're a curated website design gallery for Creatives, updated daily.",
+   "h1": "Landbook - website design inspiration gallery",
+   "bodyBg": "#f7f6f5",
+   "fonts": [
+    "Inter"
+   ],
+   "textColors": [
+    "#2b2a2a",
+    "#1d1c1c",
+    "#62615f",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#eae9e7",
+    "#f0efed",
+    "#151414",
+    "#ffffff"
+   ],
+   "maxFont": 24.5,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 6591,
+   "navLinks": [
+    "Websites",
+    "Experts",
+    "Templates",
+    "Sign in",
+    "Get Pro",
+    "Sign up",
+    "Industry",
+    "Style",
+    "Type",
+    "Typography"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 514,
+   "requests": 62,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "lee-robinson",
+   "url": "https://leerob.com",
+   "status": 200,
+   "dcl_ms": 588,
+   "load_ms": 1208,
+   "finalUrl": "https://leerob.com/",
+   "title": "Lee Robinson",
+   "desc": "Developer and writer.",
+   "h1": "@leerob",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Iowan Old Style Local",
+    "ui-sans-serif"
+   ],
+   "textColors": [
+    "#282828",
+    "#676767"
+   ],
+   "bgColors": [
+    "#f3f3f2"
+   ],
+   "maxFont": 42.4,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 1220,
+   "navLinks": [],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 54,
+   "requests": 54,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "linear",
+   "url": "https://linear.app",
+   "status": 200,
+   "dcl_ms": 2232,
+   "load_ms": 2240,
+   "finalUrl": "https://linear.app/",
+   "title": "Linear \u2013 The system for product development",
+   "desc": "Purpose-built for planning and building products with AI agents.",
+   "h1": "The product development\nsystem for teams and agents\nThe product development system for teams and age",
+   "bodyBg": "#08090a",
+   "fonts": [
+    "Inter Variable",
+    "Berkeley Mono"
+   ],
+   "textColors": [
+    "#8a8f98",
+    "#d0d6e0",
+    "#f7f8f8",
+    "#62666d"
+   ],
+   "bgColors": [
+    "#0f1011",
+    "#08090a",
+    "#090a0b",
+    "#101112"
+   ],
+   "maxFont": 72,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 9990,
+   "navLinks": [
+    "Customers",
+    "Pricing",
+    "Now",
+    "Contact",
+    "Docs",
+    "Open app",
+    "Log in",
+    "Sign up"
+   ],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 763,
+   "requests": 247,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "locomotive",
+   "url": "https://locomotive.ca/en",
+   "status": 200,
+   "dcl_ms": 1244,
+   "load_ms": 1727,
+   "finalUrl": "https://locomotive.ca/en",
+   "title": "Locomotive | Montreal web agency",
+   "desc": "Locomotive\u00ae offers a wide range of creative and strategic services for remarkable brands, companies and organizations. Over the 15 years, Locomotive\u00ae has become",
+   "h1": "\ud83d\udd36 Locomotive\u00ae\nDigital-first Design Agency\ud83c\udf7a\ud83d\udd1e",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "HelveticaNowDisplay",
+    "LocomotiveNew"
+   ],
+   "textColors": [
+    "#000000",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#000000",
+    "#312dfb"
+   ],
+   "maxFont": 115.2,
+   "canvas": 2,
+   "webgl": true,
+   "video": 1,
+   "scrollH": 6598,
+   "navLinks": [
+    "Locomotive\u00ae",
+    "Work",
+    "Agency",
+    "Careers",
+    "Store",
+    "Let's talk",
+    "Work",
+    "Agency",
+    "Careers",
+    "Let's talk"
+   ],
+   "libs": [
+    "three",
+    "lenis"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 19015,
+   "requests": 36,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "lusion",
+   "url": "https://lusion.co",
+   "status": 200,
+   "dcl_ms": 721,
+   "load_ms": 7934,
+   "finalUrl": "https://lusion.co/",
+   "title": "Lusion - Award Winning 3D and Interactive Web Studio",
+   "desc": "We design and produce 3D visual storytelling, immersive websites, and interactive digital experiences that help brands stand out online.",
+   "h1": "We create 3D visual storytelling and interactive web experiences that help brands stand out",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Aeonik",
+    "Helvetica"
+   ],
+   "textColors": [
+    "#000000",
+    "#ffffff",
+    "#f0f1fa"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#121416",
+    "#0016ec",
+    "#f0f1fa"
+   ],
+   "maxFont": 144,
+   "canvas": 3,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [
+    "HOME\nHOME",
+    "ABOUT US\nABOUT US",
+    "PROJECTS\nPROJECTS",
+    "LABS\nLABS"
+   ],
+   "libs": [
+    "three",
+    "astro"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 28489,
+   "requests": 115,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "lynn-fisher",
+   "url": "https://lynnandtonic.com",
+   "status": 200,
+   "dcl_ms": 992,
+   "load_ms": 1172,
+   "finalUrl": "https://lynnandtonic.com/",
+   "title": "Lynn Fisher",
+   "desc": "Lynn Fisher is a web designer, CSS developer, and artist from Phoenix, Arizona.",
+   "h1": "Lynn\nFisher",
+   "bodyBg": "#e4e2d7",
+   "fonts": [
+    "SydoniaAtramentiquaLight",
+    "SydoniaAtramentiquaBold",
+    "Hubano-Rough",
+    "SydoniaAtramentiquaRegular"
+   ],
+   "textColors": [
+    "#000000",
+    "#e4e2d7"
+   ],
+   "bgColors": [],
+   "maxFont": 96,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [
+    "ABOUT",
+    "WORK",
+    "THOUGHTS",
+    "ARCHIVE",
+    "RSS",
+    "GIFS"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 383,
+   "requests": 10,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "maxime-heckel",
+   "url": "https://blog.maximeheckel.com",
+   "status": 200,
+   "dcl_ms": 1129,
+   "load_ms": 1133,
+   "finalUrl": "https://blog.maximeheckel.com/",
+   "title": "The Blog of Maxime Heckel",
+   "desc": "Hi I'm Maxime, and this is my blog. In here, you'll find all the articles I wished I had when I was learning about web development, shaders, real-time 3D on the",
+   "h1": "Experiments and essays on the modern web.",
+   "bodyBg": "#0000106",
+   "fonts": [
+    "inter",
+    "DepartureMono"
+   ],
+   "textColors": [
+    "#0000106",
+    "#0000106",
+    "#0000106",
+    "#0000106"
+   ],
+   "bgColors": [
+    "#0000106",
+    "#0000106",
+    "#0000106"
+   ],
+   "maxFont": 24,
+   "canvas": 1,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 5775,
+   "navLinks": [],
+   "libs": [
+    "three",
+    "framer/motion",
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 742,
+   "requests": 35,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "met-museum",
+   "url": "https://www.metmuseum.org",
+   "status": 429,
+   "dcl_ms": 219,
+   "load_ms": 220,
+   "finalUrl": "https://www.metmuseum.org/",
+   "title": "Vercel Security Checkpoint",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "-apple-system",
+    "ui-monospace"
+   ],
+   "textColors": [
+    "#666666",
+    "#0070f3",
+    "#000000"
+   ],
+   "bgColors": [],
+   "maxFont": 19.2,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 189,
+   "requests": 7,
+   "mobileOverflow": false,
+   "verification": "NOT VERIFIED: 429 Vercel security checkpoint"
+  },
+  {
+   "id": "mit-senseable",
+   "url": "https://senseable.mit.edu",
+   "status": 502,
+   "dcl_ms": 288,
+   "load_ms": 290,
+   "finalUrl": "https://senseable.mit.edu/",
+   "title": "",
+   "h1": null,
+   "bodyBg": null,
+   "fonts": [
+    "monospace"
+   ],
+   "textColors": [
+    "#000000"
+   ],
+   "bgColors": [],
+   "maxFont": 13,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "",
+   "kb": 0,
+   "requests": 1,
+   "mobileOverflow": false,
+   "verification": "NOT VERIFIED: 502"
+  },
+  {
+   "id": "moma",
+   "url": "https://www.moma.org",
+   "status": 403,
+   "dcl_ms": 531,
+   "load_ms": 1118,
+   "finalUrl": "https://www.moma.org/",
+   "title": "Just a moment...",
+   "h1": "www.moma.org",
+   "bodyBg": null,
+   "fonts": [
+    "system-ui",
+    "monospace"
+   ],
+   "textColors": [
+    "#313131",
+    "#0000ee"
+   ],
+   "bgColors": [],
+   "maxFont": 40,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en-us",
+   "kb": 5,
+   "requests": 12,
+   "mobileOverflow": false,
+   "verification": "NOT VERIFIED: 403 bot challenge"
+  },
+  {
+   "id": "nasa-eyes",
+   "url": "https://eyes.nasa.gov",
+   "status": 200,
+   "dcl_ms": 1858,
+   "load_ms": 2388,
+   "finalUrl": "https://science.nasa.gov/eyes/",
+   "title": "Eyes - NASA Science",
+   "desc": "NASA's Eyes is a suite of 3D visualization applications that allows everyone to explore and understand real NASA data and imagery in a fun and interactive way. ",
+   "h1": "NASA's Eyes",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Public Sans Web",
+    "inter",
+    "dm-mono"
+   ],
+   "textColors": [
+    "#959599",
+    "#1b1b1b",
+    "#ffffff",
+    "#8c8c8c"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#000000",
+    "#17171b",
+    "#f6f6f6"
+   ],
+   "maxFont": 80,
+   "canvas": 0,
+   "webgl": false,
+   "video": 1,
+   "scrollH": 12374,
+   "navLinks": [
+    "News & Events",
+    "Recently Published",
+    "Video Series on NASA+",
+    "Podcasts & Audio",
+    "Blogs",
+    "Newsletters",
+    "Social Media",
+    "Media Resources",
+    "Multimedia",
+    "NASA+"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en-US",
+   "kb": 227105,
+   "requests": 90,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "nicky-case",
+   "url": "https://ncase.me",
+   "status": 200,
+   "dcl_ms": 407,
+   "load_ms": 980,
+   "finalUrl": "https://ncase.me/",
+   "title": "It's Nicky Case!",
+   "h1": "SHTUFF YOU CAN PLAY",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Helvetica"
+   ],
+   "textColors": [
+    "#999999",
+    "#000000",
+    "#333333",
+    "#ff4040"
+   ],
+   "bgColors": [],
+   "maxFont": 40,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 2563,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "",
+   "kb": 1608,
+   "requests": 18,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "nothing",
+   "url": "https://nothing.tech",
+   "status": 200,
+   "dcl_ms": 962,
+   "load_ms": 2212,
+   "finalUrl": "https://nothing.tech/",
+   "title": "Nothing | UK",
+   "desc": "Here at Nothing, we\u2019re building a world where tech is fun again. Remember a time when every new product made you excited? We\u2019re bringing that back.",
+   "h1": "Studio-level precision for our most advanced headphone ever.",
+   "bodyBg": "#f4f4f4",
+   "fonts": [
+    "NType82-Regular",
+    "Arial",
+    "Geist Variable",
+    "Geist Mono Variable"
+   ],
+   "textColors": [
+    "#000000",
+    "#333333",
+    "#040404",
+    "#526e7a"
+   ],
+   "bgColors": [
+    "#040404",
+    "#f4f4f4",
+    "#ffffff"
+   ],
+   "maxFont": 48,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 9096,
+   "navLinks": [
+    "STUDENTS SAVE UP TO 10% WITH UNIDAYS",
+    "NOTHING (R)",
+    "AUDIO",
+    "PHONES",
+    "WATCHES",
+    "CMF",
+    "COMMUNITY",
+    "ACCOUNT",
+    "CONTACT",
+    "CAREERS"
+   ],
+   "libs": [
+    "lenis"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 1132,
+   "requests": 194,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "nullschool",
+   "url": "https://earth.nullschool.net",
+   "status": 200,
+   "dcl_ms": 991,
+   "load_ms": 991,
+   "finalUrl": "https://earth.nullschool.net/",
+   "title": "earth :: a global map of wind, weather, and ocean conditions",
+   "desc": "See current wind, weather, ocean, and pollution conditions, as forecast by supercomputers, on an interactive animated map. Updated every three hours.",
+   "h1": "earth",
+   "bodyBg": "#000005",
+   "fonts": [
+    "MPLUS1-base"
+   ],
+   "textColors": [
+    "#eeeeee",
+    "#979797",
+    "#e7ca7a",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#000005",
+    "#050a1e",
+    "#0000ff",
+    "#474747"
+   ],
+   "maxFont": 18,
+   "canvas": 6,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 752,
+   "requests": 9,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "observable",
+   "url": "https://observablehq.com",
+   "status": 429,
+   "dcl_ms": 297,
+   "load_ms": 298,
+   "finalUrl": "https://observablehq.com/",
+   "title": "Vercel Security Checkpoint",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "-apple-system",
+    "ui-monospace"
+   ],
+   "textColors": [
+    "#666666",
+    "#0070f3",
+    "#000000"
+   ],
+   "bgColors": [],
+   "maxFont": 19.2,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 189,
+   "requests": 7,
+   "mobileOverflow": false,
+   "verification": "NOT VERIFIED: 429 Vercel security checkpoint"
+  },
+  {
+   "id": "obys",
+   "url": "https://obys.agency",
+   "status": 200,
+   "dcl_ms": 1270,
+   "load_ms": 2346,
+   "finalUrl": "https://obys.agency/",
+   "title": "Obys Agency",
+   "desc": "Concept-driven design studio based in the EU. Crafting award-winning brand and web experiences shaped by storytelling and strong visual systems.",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Obys"
+   ],
+   "textColors": [
+    "#000000",
+    "#c9c9c9",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#000000"
+   ],
+   "maxFont": 79.9999,
+   "canvas": 1,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [
+    "Work",
+    "About"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 1545,
+   "requests": 26,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "our-world-in-data",
+   "url": "https://ourworldindata.org",
+   "status": 200,
+   "dcl_ms": 1016,
+   "load_ms": 1440,
+   "finalUrl": "https://ourworldindata.org/",
+   "title": "Our World in Data",
+   "desc": "Research and data to make progress against the world\u2019s largest problems.",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Lato",
+    "Playfair Display"
+   ],
+   "textColors": [
+    "#1d3d63",
+    "#426591",
+    "#98a9bd",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#f0f4fa",
+    "#f7f7f7",
+    "#002147",
+    "#f7c020"
+   ],
+   "maxFont": 32,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 5002,
+   "navLinks": [
+    "Our World\nin Data",
+    "Data",
+    "Latest",
+    "Donate"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 1051,
+   "requests": 41,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "oxide",
+   "url": "https://oxide.computer",
+   "status": 200,
+   "dcl_ms": 3757,
+   "load_ms": 3797,
+   "finalUrl": "https://oxide.computer/",
+   "title": "Oxide Computer Company",
+   "desc": "The cloud you own. Hardware, with the software baked in, for running infrastructure at scale.",
+   "h1": "On-prem that feels like the public cloud",
+   "bodyBg": "#0000104",
+   "fonts": [
+    "SuisseIntl",
+    "GT America Mono"
+   ],
+   "textColors": [
+    "#0000104",
+    "#0000104",
+    "#0000104",
+    "#0000104"
+   ],
+   "bgColors": [
+    "#0000104",
+    "#0000104",
+    "#0000104"
+   ],
+   "maxFont": 65,
+   "canvas": 1,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 9860,
+   "navLinks": [
+    "BLOG",
+    "TRY NOW",
+    "CONTACT SALES"
+   ],
+   "libs": [
+    "three"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 467,
+   "requests": 90,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "paco",
+   "url": "https://paco.me",
+   "status": 200,
+   "dcl_ms": 952,
+   "load_ms": 953,
+   "finalUrl": "https://paco.me/",
+   "title": "Paco Coursey",
+   "h1": "Paco Coursey",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Sohne",
+    "Newsreader",
+    "Inter"
+   ],
+   "textColors": [
+    "#3a3a3a",
+    "#000000"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#3a3a3a"
+   ],
+   "maxFont": 17,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 1424,
+   "navLinks": [],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 354,
+   "requests": 36,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "panic",
+   "url": "https://panic.com",
+   "status": 200,
+   "dcl_ms": 1315,
+   "load_ms": 3271,
+   "finalUrl": "https://panic.com/",
+   "title": "Panic - We code apps, publish games, and make Playdate.",
+   "desc": "Panic codes top-quality apps for developers, publishes games for people who like fun, and, now, we make the Playdate handheld gaming system.",
+   "h1": "Big Walk",
+   "bodyBg": "#1c1c1c",
+   "fonts": [
+    "Booton",
+    "space-mono",
+    "Arial",
+    "monospace"
+   ],
+   "textColors": [
+    "#444444",
+    "#000000",
+    "#808080"
+   ],
+   "bgColors": [
+    "#ebebeb",
+    "#ffffff",
+    "#171717",
+    "#000000"
+   ],
+   "maxFont": 80,
+   "canvas": 1,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 3153,
+   "navLinks": [
+    "Big Walk",
+    "despelote",
+    "Blippo+",
+    "Herdling",
+    "Thank Goodness You're Here!",
+    "Arco",
+    "Time Flies",
+    "Ratcheteer DX",
+    "Prompt 3.5",
+    "Nova"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 5343,
+   "requests": 81,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "planetscale",
+   "url": "https://planetscale.com",
+   "status": 200,
+   "dcl_ms": 656,
+   "load_ms": 2887,
+   "finalUrl": "https://planetscale.com/",
+   "title": "PlanetScale - the world\u2019s fastest and most scalable cloud hosting for Vitess, Neki, and Po",
+   "desc": "PlanetScale offers the world\u2019s fastest and most scalable cloud hosting for Vitess, Neki, and Postgres.",
+   "h1": "The world\u2019s fastest and most scalable cloud databases",
+   "bodyBg": "#fafafa",
+   "fonts": [
+    "ui-monospace"
+   ],
+   "textColors": [
+    "#414141",
+    "#000000",
+    "#0b6ec5",
+    "#737373"
+   ],
+   "bgColors": [
+    "#fafafa",
+    "#fbca00",
+    "#111111",
+    "#f35815"
+   ],
+   "maxFont": 16,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 8101,
+   "navLinks": [
+    "Sign in",
+    "Get in touch",
+    "Blog",
+    "Documentation",
+    "Pricing",
+    "Migrate",
+    "Blog",
+    "Documentation",
+    "Pricing",
+    "Migrate"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 157,
+   "requests": 75,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "polestar",
+   "url": "https://www.polestar.com/us/",
+   "status": 200,
+   "dcl_ms": 710,
+   "load_ms": 1349,
+   "finalUrl": "https://www.polestar.com/us/",
+   "title": "Polestar \u2013 Electric cars | Polestar US",
+   "desc": "We are an electric performance car brand, determined to improve the society we live in. We innovate to drive progress and create a better future.",
+   "h1": "Polestar 3",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Polestar Unica"
+   ],
+   "textColors": [
+    "#000000",
+    "#000000",
+    "#ffffff",
+    "#696969"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#f0f0f0",
+    "#000000",
+    "#000000"
+   ],
+   "maxFont": 110,
+   "canvas": 0,
+   "webgl": false,
+   "video": 1,
+   "scrollH": 4810,
+   "navLinks": [
+    "Ownership",
+    "Home",
+    "Polestar 1",
+    "Polestar 2",
+    "Polestar 3",
+    "Polestar 4",
+    "Polestar 5",
+    "Test drive",
+    "Configure",
+    "Pre-owned"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 8188,
+   "requests": 77,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "porsche",
+   "url": "https://www.porsche.com/usa/",
+   "status": 200,
+   "dcl_ms": 2064,
+   "load_ms": 5760,
+   "finalUrl": "https://www.porsche.com/usa/",
+   "title": "Porsche United States | Official Website",
+   "desc": "Welcome to Porsche! The official source for information on all Porsche vehicles, services, dealers in your area and everything about the Porsche brand.",
+   "h1": null,
+   "bodyBg": null,
+   "fonts": [
+    "Porsche Next"
+   ],
+   "textColors": [
+    "#000000",
+    "#fafbff",
+    "#1a1a1e",
+    "#010205"
+   ],
+   "bgColors": [
+    "#010205",
+    "#000000",
+    "#ffffff"
+   ],
+   "maxFont": 72.512,
+   "canvas": 0,
+   "webgl": false,
+   "video": 1,
+   "scrollH": 8177,
+   "navLinks": [],
+   "libs": [
+    "astro"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en-US",
+   "kb": 5548,
+   "requests": 179,
+   "mobileOverflow": true,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "pudding",
+   "url": "https://pudding.cool",
+   "status": 200,
+   "dcl_ms": 804,
+   "load_ms": 3041,
+   "finalUrl": "https://pudding.cool/",
+   "title": "The Pudding",
+   "desc": "The Pudding explains ideas with visual essays.",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Gooper SemiCondensed",
+    "Atlas Grotesk",
+    "Atlas Typewriter"
+   ],
+   "textColors": [
+    "#262626",
+    "#6d6d6d",
+    "#ffffff",
+    "#000000"
+   ],
+   "bgColors": [
+    "#262626",
+    "#b91c1c",
+    "#e92420",
+    "#d5992a"
+   ],
+   "maxFont": 32,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 6764,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 3903,
+   "requests": 87,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "railway",
+   "url": "https://railway.com",
+   "status": 200,
+   "dcl_ms": 772,
+   "load_ms": 2507,
+   "finalUrl": "https://railway.com/",
+   "title": "Railway | The all-in-one intelligent cloud provider",
+   "desc": "Railway is a full-stack cloud for deploying web apps, servers, databases, and more with automatic scaling, monitoring, and security.",
+   "h1": "Let agents ship products\nas fast as they write code",
+   "bodyBg": "#13111c",
+   "fonts": [
+    "Inter",
+    "JetBrains Mono",
+    "Helvetica",
+    "IBM Plex Serif"
+   ],
+   "textColors": [
+    "#f7f7f8",
+    "#ffffff",
+    "#ffffff",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#13111c",
+    "#1b2132",
+    "#0d0c14"
+   ],
+   "maxFont": 54,
+   "canvas": 1,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 12760,
+   "navLinks": [
+    "Pricing"
+   ],
+   "libs": [
+    "astro"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 3480,
+   "requests": 201,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "rauno",
+   "url": "https://rauno.me",
+   "status": 200,
+   "dcl_ms": 1349,
+   "load_ms": 1573,
+   "finalUrl": "https://rauno.me/",
+   "title": "Rauno Freiberg",
+   "h1": "Rauno Freiberg\nis an Estonian\ninteraction\ndesigner\nworking with Vercel\nand Devouring Details",
+   "bodyBg": "#ededed",
+   "fonts": [
+    "X"
+   ],
+   "textColors": [
+    "#000000",
+    "#171717",
+    "#6f6f6f"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#ffff02",
+    "#8f8f8f"
+   ],
+   "maxFont": 720,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 6108,
+   "navLinks": [],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 51,
+   "requests": 32,
+   "mobileOverflow": true,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "raycast",
+   "url": "https://www.raycast.com",
+   "status": 200,
+   "dcl_ms": 583,
+   "load_ms": 5195,
+   "finalUrl": "https://www.raycast.com/",
+   "title": "Raycast - Your shortcut to everything",
+   "desc": "Raycast is your shortcut to everything on Mac. Launch apps, ask AI and run thousands of free extensions. Also on Windows, plus an AI keyboard for iPhone.",
+   "h1": "Your shortcut to everything.",
+   "bodyBg": "#07080a",
+   "fonts": [
+    "Inter",
+    "GeistMono",
+    "SF Pro Text",
+    "Apple Color Emoji"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#9c9c9d",
+    "#6a6b6c",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#07080a"
+   ],
+   "maxFont": 112,
+   "canvas": 1,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 16028,
+   "navLinks": [],
+   "libs": [
+    "three",
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 2504,
+   "requests": 155,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "readymag",
+   "url": "https://readymag.com",
+   "status": 200,
+   "dcl_ms": 5877,
+   "load_ms": 5904,
+   "finalUrl": "https://readymag.com/",
+   "title": "Readymag \u2013 the design tool for outstanding websites",
+   "desc": "Make the web more like you",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "-apple-system",
+    "custom_190030",
+    "custom_157067",
+    "custom_189785"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#282828",
+    "#1032cf",
+    "#141414"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#000000",
+    "#e4e4e4"
+   ],
+   "maxFont": 69,
+   "canvas": 1,
+   "webgl": true,
+   "video": 6,
+   "scrollH": 6420,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "",
+   "kb": 21299,
+   "requests": 410,
+   "mobileOverflow": true,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "resn",
+   "url": "https://resn.co.nz",
+   "status": 200,
+   "dcl_ms": 1095,
+   "load_ms": 6041,
+   "finalUrl": "https://resn.co.nz/",
+   "title": "Resn - Creative Digital Agency | Ideation, Design, and Development",
+   "desc": "Resn is a creative studio bringing brand, content and digital experiences to life through stories shaped with global brands and emerging innovators.",
+   "h1": null,
+   "bodyBg": "#000000",
+   "fonts": [
+    "sans-serif",
+    "Fort-Medium",
+    "Fort-Book"
+   ],
+   "textColors": [
+    "#000000",
+    "#e3e3e3",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#141214",
+    "#ffffff",
+    "#282828"
+   ],
+   "maxFont": 16,
+   "canvas": 2,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [
+    "three"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "",
+   "kb": 27824,
+   "requests": 139,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "rijksmuseum",
+   "url": "https://www.rijksmuseum.nl/en",
+   "status": 200,
+   "dcl_ms": 2243,
+   "load_ms": 3496,
+   "finalUrl": "https://www.rijksmuseum.nl/en",
+   "title": "Rijksmuseum Amsterdam, home of Dutch master pieces",
+   "desc": "The museum of the Netherlands, in Amsterdam. 800 years of Dutch history, with the great Dutch masters as Rembrandt, Vermeer and Van Gogh.",
+   "h1": "VISIT THE HIGHLIGHTS. BOOK YOUR TICKET TODAY.",
+   "bodyBg": "#40474f",
+   "fonts": [
+    "RijksText"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#000000",
+    "#c2ccce"
+   ],
+   "bgColors": [
+    "#000000",
+    "#000000",
+    "#40474f"
+   ],
+   "maxFont": 21.808,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 4047,
+   "navLinks": [
+    "Login",
+    "Giftshop",
+    "Rijksmuseum",
+    "Plan your visit\n         \n            The museum of Rembrandt, Vermeer and Van Gogh",
+    "Visit and tickets",
+    "Collection",
+    "Stories",
+    "Nederlands (Dutch)",
+    "English (English)",
+    "Besucherinformationen"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 1763,
+   "requests": 47,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "rimac",
+   "url": "https://www.rimac-automobili.com",
+   "status": 200,
+   "dcl_ms": 4275,
+   "load_ms": 6866,
+   "finalUrl": "https://www.rimac-automobili.com/",
+   "title": "Home - Rimac Automobili",
+   "desc": "Rimac Automobili is a technology powerhouse manufacturing electric hypercars and providing full technology solutions to global automotive manufacturers.",
+   "h1": null,
+   "bodyBg": "#0d2936",
+   "fonts": [
+    "Roboto-Regular",
+    "TTSupermolotNeue"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#0a222e",
+    "#ffffff",
+    "#07232e"
+   ],
+   "maxFont": 50,
+   "canvas": 3,
+   "webgl": true,
+   "video": 4,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en-US",
+   "kb": 29413,
+   "requests": 35,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "rivian",
+   "url": "https://rivian.com",
+   "status": 200,
+   "dcl_ms": 2439,
+   "load_ms": 2440,
+   "finalUrl": "https://rivian.com/",
+   "title": "Rivian: Electric Vehicles Designed For Adventure",
+   "desc": "Discover Rivian's long-range electric vehicles, innovative EV trucks, SUVs and vans built for adventure. Join the movement towards a sustainable future.",
+   "h1": "Find your Rivian",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Adventure",
+    "Sohne",
+    "Liga"
+   ],
+   "textColors": [
+    "#151515",
+    "#ffffff",
+    "#000000",
+    "#808080"
+   ],
+   "bgColors": [
+    "#f2f2f2",
+    "#9fa1b8",
+    "#000000",
+    "#212121"
+   ],
+   "maxFont": 360,
+   "canvas": 3,
+   "webgl": false,
+   "video": 5,
+   "scrollH": 16973,
+   "navLinks": [
+    "Demo drive",
+    "https://rivian.com/",
+    "https://rivian.com/en-CA",
+    "https://rivian.com/fr-CA",
+    "https://rivian.com/en-GB",
+    "https://rivian.com/en-BE",
+    "https://rivian.com/en-CH",
+    "https://rivian.com/en-DE",
+    "https://rivian.com/en-NL",
+    "https://rivian.com/fr-FR"
+   ],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en-US",
+   "kb": 11915,
+   "requests": 343,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "robb-owen",
+   "url": "https://robbowen.digital",
+   "status": 200,
+   "dcl_ms": 804,
+   "load_ms": 900,
+   "finalUrl": "https://robbowen.digital/",
+   "title": "Robb Owen | Independent Creative Developer",
+   "desc": "Robb is an independent creative developer from South Wales who loves helping organisations to build ambitious yet accessible web projects. Sometimes, he also wr",
+   "h1": "Hi, my \u200b\nname is Robb.",
+   "bodyBg": "#f4f9fc",
+   "fonts": [
+    "-apple-system",
+    "Bitter",
+    "Times New Roman",
+    "Arial"
+   ],
+   "textColors": [
+    "#0f1b61",
+    "#0000ee",
+    "#7f00e0",
+    "#f4f9fc"
+   ],
+   "bgColors": [
+    "#aadcec",
+    "#f4f9fc"
+   ],
+   "maxFont": 80,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 3469,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 47,
+   "requests": 5,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "rsms",
+   "url": "https://rsms.me",
+   "status": 200,
+   "dcl_ms": 546,
+   "load_ms": 696,
+   "finalUrl": "https://rsms.me/",
+   "title": "rsms",
+   "h1": "Hello, I'm Rasmus",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Inter var",
+    "InterDisplay var"
+   ],
+   "textColors": [
+    "#000000"
+   ],
+   "bgColors": [],
+   "maxFont": 32,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 2212,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 540,
+   "requests": 13,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "samwho",
+   "url": "https://samwho.dev",
+   "status": 200,
+   "dcl_ms": 1016,
+   "load_ms": 1518,
+   "finalUrl": "https://samwho.dev/",
+   "title": "samwho",
+   "desc": "I write visual and interactive guides to programming topics.",
+   "h1": "I'm Sam.",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Seravek",
+    "Iowan Old Style"
+   ],
+   "textColors": [
+    "#000038",
+    "#0072b2",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#00006a",
+    "#000049",
+    "#00006a"
+   ],
+   "maxFont": 32,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 5255,
+   "navLinks": [
+    "Posts",
+    "RSS",
+    "Twitter",
+    "GitHub",
+    "Bluesky"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 121,
+   "requests": 23,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "siteinspire",
+   "url": "https://www.siteinspire.com",
+   "status": 429,
+   "dcl_ms": 339,
+   "load_ms": 340,
+   "finalUrl": "https://www.siteinspire.com/",
+   "title": "Vercel Security Checkpoint",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "-apple-system",
+    "ui-monospace"
+   ],
+   "textColors": [
+    "#666666",
+    "#0070f3",
+    "#000000"
+   ],
+   "bgColors": [],
+   "maxFont": 19.2,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [
+    "astro"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 189,
+   "requests": 7,
+   "mobileOverflow": false,
+   "verification": "NOT VERIFIED: 429 Vercel security checkpoint"
+  },
+  {
+   "id": "snohetta",
+   "url": "https://www.snohetta.com",
+   "status": 200,
+   "dcl_ms": 2398,
+   "load_ms": 3262,
+   "finalUrl": "https://www.snohetta.com/",
+   "title": "Sn\u00f8hetta",
+   "desc": "Sn\u00f8hetta is a global transdisciplinary practice. Creating places for societies to connect with each other and with the world around them is a primary motivation",
+   "h1": "Sn\u00f8hetta is a global transdisciplinary practice, working on projects of all scales.",
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Dovre"
+   ],
+   "textColors": [
+    "#000000",
+    "#949494",
+    "#757575",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#f2f2f2",
+    "#757575",
+    "#ffffff"
+   ],
+   "maxFont": 60,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 5472,
+   "navLinks": [
+    "Sn\u00f8hetta",
+    "Menu",
+    "People",
+    "Process",
+    "Projects",
+    "News",
+    "About",
+    "Sustainability",
+    "Perspectives",
+    "Contact"
+   ],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 830,
+   "requests": 23,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "stripe",
+   "url": "https://stripe.com",
+   "status": 200,
+   "dcl_ms": 3222,
+   "load_ms": 3871,
+   "finalUrl": "https://stripe.com/",
+   "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+   "desc": "Stripe is a financial services platform that helps all types of businesses accept payments, build flexible billing models, and manage money movement.",
+   "h1": "Financial infrastructure to grow your revenue. Accept payments, handle business banking,1 and implem",
+   "bodyBg": null,
+   "fonts": [
+    "sohne-var",
+    "SourceCodePro"
+   ],
+   "textColors": [
+    "#000000",
+    "#64748d",
+    "#061b31",
+    "#50617a"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#e5edf5",
+    "#f8fafd",
+    "#0d1738"
+   ],
+   "maxFont": 56,
+   "canvas": 2,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 15000,
+   "navLinks": [
+    "Pricing",
+    "Sign in",
+    "See all productsExplore our full product catalog",
+    "Start now",
+    "Contact sales",
+    "Sign in\nSign in",
+    "Contact sales",
+    "Stripe for enterprises",
+    "Stripe for startups",
+    "Stripe for platforms"
+   ],
+   "libs": [
+    "three",
+    "next.js"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en-US",
+   "kb": 1024,
+   "requests": 114,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "stripe-press",
+   "url": "https://press.stripe.com",
+   "status": 200,
+   "dcl_ms": 1966,
+   "load_ms": 1966,
+   "finalUrl": "https://stripe.press/",
+   "title": "Stripe Press",
+   "desc": "Ideas for progress",
+   "h1": null,
+   "bodyBg": "#e8e7e0",
+   "fonts": [
+    "Cardinal Fruit",
+    "Suisse",
+    "Suisse Mono",
+    "Ivar Headline"
+   ],
+   "textColors": [
+    "#191715",
+    "#000000",
+    "#f7f7ef",
+    "#000000"
+   ],
+   "bgColors": [
+    "#191715",
+    "#e8e7e0",
+    "#ffffff"
+   ],
+   "maxFont": 137.5,
+   "canvas": 1,
+   "webgl": true,
+   "video": 1,
+   "scrollH": 6650,
+   "navLinks": [],
+   "libs": [
+    "three",
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "",
+   "kb": 3546,
+   "requests": 86,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "tailscale",
+   "url": "https://tailscale.com",
+   "status": 200,
+   "dcl_ms": 547,
+   "load_ms": 1070,
+   "finalUrl": "https://tailscale.com/",
+   "title": "Tailscale | Secure Connectivity for AI, IoT & Multi-Cloud",
+   "desc": "The connectivity platform for devs, IT, and security teams. Zero Trust identity-based access that deploys in minutes and scales to every resource. Start free.",
+   "h1": "Maybe don\u2019t put it on the public internet.",
+   "bodyBg": "#f9f7f6",
+   "fonts": [
+    "inter",
+    "mdio",
+    "Arial"
+   ],
+   "textColors": [
+    "#000000",
+    "#000000",
+    "#2e2d2d",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#2e2d2d"
+   ],
+   "maxFont": 64,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 5699,
+   "navLinks": [
+    "BLOG",
+    "DOCS",
+    "DOWNLOAD",
+    "CONTACT SALES",
+    "How Tailscale Works",
+    "WireGuard\u00ae for Enterprises",
+    "Features",
+    "Integrations",
+    "Docs",
+    "Download"
+   ],
+   "libs": [
+    "three",
+    "next.js"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 1363,
+   "requests": 184,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "teenage-engineering",
+   "url": "https://teenage.engineering",
+   "status": 200,
+   "dcl_ms": 626,
+   "load_ms": 1702,
+   "finalUrl": "https://teenage.engineering/",
+   "title": "teenage engineering",
+   "desc": "teenage engineering creates high quality, well designed, electronic products for all people who love sound and music.",
+   "h1": null,
+   "bodyBg": "#000000",
+   "fonts": [
+    "te-20"
+   ],
+   "textColors": [
+    "#000000",
+    "#f1f2f2",
+    "#f5f5f5",
+    "#272727"
+   ],
+   "bgColors": [
+    "#d3d4d7",
+    "#000000",
+    "#0f0e12",
+    "#b2b2b2"
+   ],
+   "maxFont": 39.6734,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 3295,
+   "navLinks": [
+    "teenage engineering",
+    "product",
+    "instruments",
+    "audio",
+    "designs",
+    "store",
+    "checkout",
+    "deals",
+    "newsletter",
+    "instagram"
+   ],
+   "libs": [],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 1617,
+   "requests": 111,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "tldraw",
+   "url": "https://tldraw.dev",
+   "status": 200,
+   "dcl_ms": 640,
+   "load_ms": 1354,
+   "finalUrl": "https://tldraw.dev/",
+   "title": "tldraw: Infinite Canvas SDK for React",
+   "desc": "The tldraw SDK provides tools, services, and APIs to build beautiful whiteboards and infinite canvas applications with real-time collaboration and a powerful Re",
+   "h1": "Build infinite canvas apps in React with the tldraw SDK",
+   "bodyBg": "#fefefe",
+   "fonts": [
+    "Archivo",
+    "Inter",
+    "Geist Mono"
+   ],
+   "textColors": [
+    "#1d1d1d",
+    "#000000",
+    "#404047",
+    "#155dfc"
+   ],
+   "bgColors": [
+    "#f4f4f5",
+    "#ffffff",
+    "#f9fafb",
+    "#0d0d0d"
+   ],
+   "maxFont": 48,
+   "canvas": 2,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 6233,
+   "navLinks": [
+    "Pricing",
+    "Showcase",
+    "Blog",
+    "Docs",
+    "51.8K",
+    "Quick Start"
+   ],
+   "libs": [
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 3286,
+   "requests": 194,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "unseen",
+   "url": "https://unseen.co",
+   "status": 200,
+   "dcl_ms": 3393,
+   "load_ms": 11290,
+   "finalUrl": "https://unseen.co/",
+   "title": "Unseen Studio\u00ae \u2013 Brand, Digital & Motion",
+   "desc": "We're Unseen Studio, a world-class creative production agency. We help brands transform by blending meaningful branding, compelling digital experiences and moti",
+   "h1": "Home",
+   "bodyBg": null,
+   "fonts": [
+    "Neue Montreal",
+    "Saol Display"
+   ],
+   "textColors": [
+    "#000000",
+    "#424242",
+    "#212121",
+    "#ffffff"
+   ],
+   "bgColors": [
+    "#ffffff",
+    "#212121",
+    "#efded9",
+    "#f1edeb"
+   ],
+   "maxFont": 86.4,
+   "canvas": 1,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [
+    "Index\nIndex",
+    "Projects\nProjects",
+    "Contact\nContact"
+   ],
+   "libs": [
+    "three"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en-GB",
+   "kb": 7505,
+   "requests": 140,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "vercel",
+   "url": "https://vercel.com",
+   "status": 200,
+   "dcl_ms": 837,
+   "load_ms": 2641,
+   "finalUrl": "https://vercel.com/",
+   "title": "Agentic Infrastructure - Vercel",
+   "desc": "The autonomous stack for every app and agent.",
+   "h1": "Agentic Infrastructure",
+   "bodyBg": "#fafafa",
+   "fonts": [
+    "GeistSans",
+    "Geist Mono"
+   ],
+   "textColors": [
+    "#171717",
+    "#4d4d4d",
+    "#ffffff",
+    "#640000"
+   ],
+   "bgColors": [
+    "#fafafa",
+    "#ffffff",
+    "#000000",
+    "#171717"
+   ],
+   "maxFont": 64,
+   "canvas": 1,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 5333,
+   "navLinks": [
+    "Enterprise",
+    "Pricing",
+    "Get a Demo",
+    "Log In",
+    "Sign Up",
+    "Dashboard",
+    "Deploy now",
+    "Talk to sales"
+   ],
+   "libs": [
+    "three",
+    "next.js"
+   ],
+   "reducedMotionCSS": true,
+   "lang": "en",
+   "kb": 305,
+   "requests": 115,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "wattenberger",
+   "url": "https://wattenberger.com",
+   "status": 200,
+   "dcl_ms": 1145,
+   "load_ms": 3187,
+   "finalUrl": "https://wattenberger.com/",
+   "title": "Amelia Wattenberger",
+   "h1": null,
+   "bodyBg": "#ffffff",
+   "fonts": [
+    "Inter",
+    "Parclo"
+   ],
+   "textColors": [
+    "#0f2b3d",
+    "#64748b",
+    "#3730a3",
+    "#075985"
+   ],
+   "bgColors": [
+    "#e0f2fe",
+    "#e0e7ff",
+    "#e5e7eb",
+    "#fce7f3"
+   ],
+   "maxFont": 172.8,
+   "canvas": 0,
+   "webgl": false,
+   "video": 29,
+   "scrollH": 14424,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 75150,
+   "requests": 60,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "windy",
+   "url": "https://www.windy.com",
+   "status": 200,
+   "dcl_ms": 1233,
+   "load_ms": 1322,
+   "finalUrl": "https://www.windy.com/?37.768,-97.822,5,p:favs",
+   "title": "Windy: Wind map & weather forecast",
+   "desc": "Weather radar, wind and waves forecast for kiters, surfers, paragliders, pilots, sailors and anyone else. Worldwide animated weather map, with easy to use layer",
+   "h1": null,
+   "bodyBg": "#888888",
+   "fonts": [
+    "-apple-system"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#fff3e1"
+   ],
+   "bgColors": [
+    "#929292",
+    "#dddddd",
+    "#ffffff",
+    "#7c7c7c"
+   ],
+   "maxFont": 24,
+   "canvas": 1,
+   "webgl": true,
+   "video": 0,
+   "scrollH": 900,
+   "navLinks": [],
+   "libs": [],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 1097,
+   "requests": 259,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  },
+  {
+   "id": "zaha-hadid",
+   "url": "https://www.zaha-hadid.com",
+   "status": 200,
+   "dcl_ms": 1379,
+   "load_ms": 4132,
+   "finalUrl": "https://www.zha.com/?disclaimer=true",
+   "title": "Global Architecture Studio | ZHA Architects",
+   "desc": "Explore ZHA Architects, a global architecture and design studio creating innovative cultural, civic, transport, workplace, and urban projects.\n\n",
+   "h1": "Forever\n\nAdvancing\n\nArchitecture",
+   "bodyBg": "#000000",
+   "fonts": [
+    "ui-sans-serif",
+    "Neue Haas Unica W1G"
+   ],
+   "textColors": [
+    "#ffffff",
+    "#d0d0d0",
+    "#ffffff",
+    "#000000"
+   ],
+   "bgColors": [
+    "#000000",
+    "#000000"
+   ],
+   "maxFont": 120,
+   "canvas": 0,
+   "webgl": false,
+   "video": 0,
+   "scrollH": 7595,
+   "navLinks": [
+    "ENTER TO SEARCH"
+   ],
+   "libs": [
+    "lenis",
+    "next.js"
+   ],
+   "reducedMotionCSS": false,
+   "lang": "en",
+   "kb": 38938,
+   "requests": 110,
+   "mobileOverflow": false,
+   "verification": "loaded and inspected 2026-12-07"
+  }
+ ]
+}
